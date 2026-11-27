@@ -2,4 +2,4 @@
 *.log
 .freebuff/
 ./ruff_cache
-
+./github

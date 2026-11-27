@@ -16,7 +16,7 @@ All add-ons adhere to a 4-part versioning format: `<upstream_version>.<addon_rev
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.21.0 | 0.21.0.0 | 2026-11-21 |
+| `securo/` | v0.23.0 | 0.23.0.0 | 2026-11-27 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -32,7 +32,7 @@ The OmniRoute test add-on (`omniroute-test/`) was removed on 2026-10-17; `omniro
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `memos/` | 26.11.1 | 26.11.1.0 | 2026-11-17 |
+| `memos/` | 26.11.2 | 26.11.2.0 | 2026-11-27 |
 
 The memos add-on wraps the pre-built `neosmemo/memos` image. Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -48,7 +48,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.37 | 0.16.37.0 | 2026-11-21 |
+| `freellmapi/` | v0.16.49 | 0.16.49.0 | 2026-11-27 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -74,22 +74,21 @@ The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd6
 
 | Patch File | Upstream PR / Fork Branch | Target Files | Status |
 |---|---|---|---|
-| [`patches/securo/0002-enable-banking-connection-fingerprint-history.patch`](patches/securo/0002-enable-banking-connection-fingerprint-history.patch) | add-on only (no upstream PR) | `backend/app/core/config.py`<br>`backend/app/providers/enable_banking.py`<br>`backend/app/services/connection_service.py`<br>`backend/tests/test_connection_service.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
+| [`patches/securo/0002-enable-banking-connection-fingerprint-history.patch`](patches/securo/0002-enable-banking-connection-fingerprint-history.patch) | add-on only (no upstream PR) | `backend/app/core/config.py`<br>`backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
 
-### Merged Upstream (PR #1106 in v0.16.5)
+### Merged Upstream (PR #1106 in v0.16.5, PR #1224 in v0.22.0)
 
-Upstream merged PR #1106 (superseding open PR #1074) in v0.16.5:
+Upstream merged PR #1106 in v0.16.5 and PR #1224 in v0.22.0:
 - `accounts.stable_external_id` (migration `097_account_stable_external_id.py`) populated from Enable Banking's `identification_hash`
-- Matched on in `_find_existing_connected_account`
+- Duplicate-connection adoption on OAuth reconnect merged in upstream v0.22.0 via `_connection_holding_these_accounts` (PR #1224) matching on `stable_external_id`
 - `run.sh` contains an automatic PostgreSQL rename for legacy `accounts.stable_id` to `accounts.stable_external_id` for installations upgraded from add-on 0.32/0.33.
 
-Patch `0002` was rebased on v0.21.0 and retains what upstream does not cover:
+Patch `0002` was rebased on v0.23.0 and retains what upstream does not cover:
 
 | Fix | Rationale |
 |---|---|
 | `enable_banking_history_days` (default 999) + `strategy="longest"` | Add-on option; upstream deliberately ships 90 days. The two parts are coupled — dropping `strategy` while keeping 999 would make banks reject the window and fall back to 30 days. |
 | `_txn_fingerprint` excludes the session-scoped `account_uid` | Fixes transaction-level duplication across re-keying/reauthorization sessions. |
-| Duplicate-connection adoption on OAuth reconnect | Adopts existing stale connection row when reconnecting expired consents through the general Connect Bank flow instead of creating a second connection. |
 
 When syncing Securo from upstream:
 1. Check if the upstream release includes the PR/fix.
