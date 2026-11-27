@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.11.2.0
+
+- Sync with upstream Memos 26.11.2 (from 26.11.1)
+- Comments in lists: Option to display comments alongside memos with parent memo header
+- Timeline: Full-width option in timeline display settings
+- Views: Reorder saved Views via Move up and Move down actions
+- Editor & UI: Audience picker clarification, Korean IME composition fixes, request progress indicators, calendar navigation and contrast improvements
+- Compatibility: MariaDB 11.4 compatibility fixes for attachment index creation and JSON boolean filters
+- API & MCP: Comments consolidated under MemoService with parent reference; comment-specific API endpoints removed
+
 ## 26.11.1.0
 
 - Sync with upstream Memos 26.11.1 (from 26.11.0)
