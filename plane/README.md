@@ -27,7 +27,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 - **Collaborative Pages:** Rich text documentation with slash commands, sub-pages, and live co-editing.
 - **Real-Time Live Collaboration:** WebSocket-driven live presence and instant updates.
 - **Self-Contained Architecture:** Embedded PostgreSQL 16, Redis, and MinIO object storage—runs out of the box with zero external dependencies.
-- **Direct Port Access (Zero Ingress):** Accessible directly on port `8090` without Home Assistant Ingress session limitations.
+- **Direct Port Access (Zero Ingress):** Accessible directly on port `8045` without Home Assistant Ingress session limitations.
 
 ## Installation
 
@@ -37,7 +37,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
    ```
 2. Find **Plane** in the add-on store and click **Install**.
 3. (Optional) Configure options under the **Configuration** tab (e.g., your domain or external database/S3).
-4. Start the add-on and open the Web UI at `http://<your-ha-ip>:8090/`.
+4. Start the add-on and open the Web UI at `http://<your-ha-ip>:8045/`.
 
 ## Documentation
 

@@ -8,14 +8,13 @@ set -e
 CONFIG_FILE=/data/options.json
 
 if [ ! -f "${CONFIG_FILE}" ]; then
-    echo '{"domain_name":"homeassistant.local","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
+    echo '{"domain_name":"homeassistant.local","database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
 fi
 
 # ----------------------------------------------------------------------------
 # Read Configuration Options
 # ----------------------------------------------------------------------------
 DOMAIN_NAME_OPT=$(bashio::config 'domain_name')
-PORT_OPT=$(bashio::config 'port')
 DATABASE_URL_OPT=$(bashio::config 'database_url')
 REDIS_URL_OPT=$(bashio::config 'redis_url')
 S3_ENDPOINT_OPT=$(bashio::config 's3_endpoint_url')
@@ -40,7 +39,9 @@ if [[ "${CLEAN_DOMAIN}" == *:* ]]; then
     EFFECTIVE_PORT="${CLEAN_DOMAIN##*:}"
 else
     export DOMAIN_NAME="${CLEAN_DOMAIN}"
-    EFFECTIVE_PORT="${PORT_OPT:-8090}"
+    # Automatically query the mapped host port from Supervisor (Network card), fallback to 8045
+    DETECTED_PORT=$(bashio::addon.port "80" 2>/dev/null || true)
+    EFFECTIVE_PORT="${DETECTED_PORT:-8045}"
 fi
 
 export APP_PROTOCOL="http"

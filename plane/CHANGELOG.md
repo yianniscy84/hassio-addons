@@ -2,6 +2,8 @@
 
 ## 1.5.1-ha3
 
+- Switched default host port from `8090` to `8045` (`80/tcp: 8045`).
+- Removed duplicate `port` option from configuration and schema; `run.sh` now auto-detects the host port directly from the Supervisor Network mapping via `bashio::addon.port`.
 - Auto-redirect `/god-mode` to `/god-mode/` via Caddy reverse proxy to prevent React Router basename mismatch.
 - Export clean bare `DOMAIN_NAME` and explicit `WEB_URL` with port for internal linking.
 

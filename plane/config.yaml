@@ -11,7 +11,7 @@ arch:
 startup: application
 boot: auto
 ports:
-  80/tcp: 8090
+  80/tcp: 8045
 ports_description:
   80/tcp: "Plane web UI, API, and real-time collaboration"
 host_network: false
@@ -26,7 +26,6 @@ stage: stable
 
 options:
   domain_name: "homeassistant.local"
-  port: 8090
   database_url: ""
   redis_url: ""
   s3_endpoint_url: ""
@@ -39,7 +38,6 @@ options:
 
 schema:
   domain_name: str
-  port: port
   database_url: str?
   redis_url: str?
   s3_endpoint_url: str?

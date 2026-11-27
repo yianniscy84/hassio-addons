@@ -22,6 +22,10 @@ except Exception:
 EOF
 }
 
+bashio::addon.port() {
+    echo "8045"
+}
+
 bashio::log.info()  { echo "[INFO]  $*" >&2; }
 bashio::log.warn()  { echo "[WARN]  $*" >&2; }
 bashio::log.error() { echo "[ERROR] $*" >&2; }
