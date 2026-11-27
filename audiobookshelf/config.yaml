@@ -2,7 +2,7 @@ name: "Audiobookshelf"
 description: >-
   Self-hosted audiobook and podcast server with streaming, chapter navigation,
   multi-user support, progress syncing, and native mobile apps.
-version: "2.38.0.0"
+version: "2.38.0.1"
 slug: "audiobookshelf"
 init: false
 arch:

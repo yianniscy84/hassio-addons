@@ -80,7 +80,7 @@ The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` im
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `audiobookshelf/` | v2.38.0 | 2.38.0.0 | 2026-11-27 |
+| `audiobookshelf/` | v2.38.0 | 2.38.0.1 | 2026-11-27 |
 
 The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.38.0` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 

@@ -48,11 +48,11 @@ else
     export ALLOW_IFRAME="0"
 fi
 
-# Route base path (default empty string for root '/')
+# Route base path (only set if explicitly configured; unset allows upstream /audiobookshelf default)
 if [ -n "${ROUTER_BASE_PATH_OPT}" ]; then
     export ROUTER_BASE_PATH="${ROUTER_BASE_PATH_OPT}"
 else
-    export ROUTER_BASE_PATH=""
+    unset ROUTER_BASE_PATH
 fi
 
 # Timezone configuration

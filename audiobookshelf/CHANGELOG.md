@@ -1,5 +1,10 @@
 # Changelog — Audiobookshelf Add-on
 
+## 2.38.0.1
+
+- **Fix:** Fixed infinite spinning loading screen on web interface (`http://[HOST]:13378/`).
+- Only export `ROUTER_BASE_PATH` when explicitly set in add-on configuration, allowing upstream Audiobookshelf to retain its default `/audiobookshelf` route matching the precompiled Nuxt client assets.
+
 ## 2.38.0.0
 
 - Initial release of the Audiobookshelf Home Assistant OS add-on.
