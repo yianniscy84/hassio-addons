@@ -2,7 +2,7 @@ name: "Plane"
 description: >-
   Open-source project management platform for issues, cycles, modules, roadmaps,
   and collaborative rich-text docs with direct port access and zero Ingress.
-version: "1.5.1-ha2"
+version: "1.5.1-ha3"
 slug: "plane"
 init: false
 arch:

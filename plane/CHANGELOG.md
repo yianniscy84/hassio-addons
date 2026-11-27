@@ -1,10 +1,15 @@
 # Changelog — Plane Add-on
 
+## 1.5.1-ha3
+
+- Auto-redirect `/god-mode` to `/god-mode/` via Caddy reverse proxy to prevent React Router basename mismatch.
+- Export clean bare `DOMAIN_NAME` and explicit `WEB_URL` with port for internal linking.
+
 ## 1.5.1-ha2
 
-- Pre-populate `domain_name` with `homeassistant.local:8090` by default.
-- Automatically append host port to `DOMAIN_NAME` in `run.sh` if omitted, preventing Plane redirects from bouncing to the Home Assistant dashboard on port 80.
-- Export `WEB_URL` explicitly for internal SPA and API linking.
+- Set default `domain_name` to `homeassistant.local` (bare FQDN) and auto-sanitize input so Plane's hostname regex validation passes.
+- Auto-pair domain with configured port into `WEB_URL`, ensuring all internal links and redirects stay on port 8090 without bouncing to Home Assistant on port 80.
+- Patch Caddy reverse proxy to auto-redirect `/god-mode` to `/god-mode/`, preventing React Router basename mismatch blank screens.
 
 ## 1.5.1-ha1
 

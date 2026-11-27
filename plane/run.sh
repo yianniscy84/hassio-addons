@@ -153,6 +153,15 @@ else
     export USE_MINIO="1"
 fi
 
+# Ensure Caddy enforces trailing slash on /god-mode -> /god-mode/ so React Router matches basename
+for caddyfile in /app/proxy/Caddyfile /app/Caddyfile /etc/caddy/Caddyfile; do
+    if [ -f "${caddyfile}" ]; then
+        if ! grep -q "redir /god-mode /god-mode/" "${caddyfile}"; then
+            sed -i 's|import plane_proxy|redir /god-mode /god-mode/ permanent\n    import plane_proxy|' "${caddyfile}" || true
+        fi
+    fi
+done
+
 bashio::log.info "Plane initialization complete. Starting application services..."
 cd /app
 exec /app/start.sh
