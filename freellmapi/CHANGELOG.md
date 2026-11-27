@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.49.0
+
+- Sync with upstream FreeLLMAPI v0.16.49 (from v0.16.37)
+- Upstream routing: New round-robin key selection strategy for load balancing across provider keys
+- Upstream UI & CLI: Copy API URL button on Keys page; CLI supports reading provider key from stdin or environment variable
+- Upstream error handling: Clearer 429 errors reporting exact block causes (cooldown, provider limit, quota); automatic failover on HTTP 405
+- Upstream tool calls & Claude Code: Improved detection and formatting for tool calls in streamed `/v1/messages` requests; `--context-window` flag support
+- Upstream providers & models: Pinned Puter chat routes (including Qwen4 Max, Qwen3.7 Flash) and dedicated provider updates
+
 ## 0.16.37.0
 
 - Sync with upstream FreeLLMAPI v0.16.37 (from v0.16.31)
