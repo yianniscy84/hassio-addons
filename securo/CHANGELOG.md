@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.23.0.0
+
+- Sync with upstream Securo v0.23.0 (from v0.21.0)
+- Upstream: Read statements and receipts with LLM — drop PDF statements or snap receipts to automatically parse rows into review or match transactions (runs via configured workspace LLM connection, including local Ollama)
+- Upstream: Transaction review queue — mark transactions as new until reviewed, filter across dates
+- Upstream: Paid / unpaid status toggle on transactions
+- Upstream: Group debt payback settlements — incoming transactions can settle group expenses with custom member allocations
+- Upstream: Payee creation directly from transaction dialog
+- Upstream: Plugins can add dashboard widgets and correct previously imported rows
+- Upstream: One-time historical transfer scan on Rules page to link paired transfers
+- Upstream: Asset portfolio enhancements: reorder wallets, collapse sold holdings, and right-click actions
+- Upstream: Reconnect duplicate-connection adoption merged upstream (PR #1224) matching on `stable_external_id`
+- Upstream: New Alembic migrations 125–135 (budget currency from owner, import log OFX UTC dates, transaction read state, transaction paid status, transaction typed primary, plugin connection routines, document extractions, notifications, admin access log, asset value gross amount, asset transaction price precision)
+- Addon: Rebased Patch 0002 for v0.23.0 (preserves transaction fingerprint stability across re-auth without `account_uid`, configurable history window with `enable_banking_history_days: 999`; duplicate adoption removed as merged in upstream PR #1224)
+- Addon: Regenerated backend `uv.lock` with `fastembed` excluded for Alpine musl compatibility and added new document reading dependencies (`pypdfium2`, `pillow`)
+
 ## 0.21.0.0
 
 - Sync with upstream Securo v0.21.0

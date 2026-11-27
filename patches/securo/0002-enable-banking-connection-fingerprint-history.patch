@@ -1,33 +1,26 @@
-From bc50fdc6daff011e70d41b1eef207f805fa8757d Mon Sep 17 00:00:00 2001
+From c398e84b8026786a3459c3a373be5c15610bcde8 Mon Sep 17 00:00:00 2001
 From: Ioannis Ioannou <ioannis.ioannou.84@gmail.com>
-Date: Fri, 21 Nov 2026 12:00:00 +0200
-Subject: [PATCH] fix(enable-banking): stable fingerprints, duplicate-connection
- adoption, and configurable history window
+Date: Fri, 27 Nov 2026 23:00:00 +02:00
+Subject: [PATCH] fix(enable-banking): stable fingerprints and configurable
+ history window
 
-Three targeted fixes layered on top of upstream v0.21.0:
+Targeted fixes layered on top of upstream v0.23.0:
 
 1. _txn_fingerprint excludes the session-scoped account_uid. Enable
    Banking mints a new uid per session, so a reauthorization re-keyed
    every transaction into a new external_id and re-imported the whole
-   history. Upstream PR #1106 fixes the account row; this fixes its transactions.
+   history. Upstream PR #1106 fixed the account row, and upstream PR #1224
+   adopted connections; this fixes transaction fingerprint stability.
 
-2. Duplicate-connection adoption in handle_oauth_callback. A user whose
-   consent lapses is routed through Unlink / Connect Bank, so the
-   callback arrives with no reconnect_id and a second BankConnection
-   row for the same bank. Adopt the stale one, but only when exactly
-   one matches and it is not active.
-
-3. enable_banking_history_days (default 999) with strategy="longest".
+2. enable_banking_history_days (default 999) with strategy="longest".
    Configurable history window allows operators to trade bank
    rejections against history depth.
 
 Reported upstream as issue #1013.
 ---
-
-diff --git a/backend/app/core/config.py b/backend/app/core/config.py
 --- a/backend/app/core/config.py
 +++ b/backend/app/core/config.py
-@@ -77,6 +77,10 @@ class Settings(BaseSettings):
+@@ -110,6 +110,10 @@
      enable_banking_private_key_file: str = ""  # path to PEM file; takes precedence
      enable_banking_api_url: str = "https://api.enablebanking.com"
      enable_banking_oauth_redirect_uri: str = ""  # empty derives from FRONTEND_URL
@@ -38,11 +31,9 @@ diff --git a/backend/app/core/config.py b/backend/app/core/config.py
  
      # SimpleFIN Bridge (US/intl banks, paste-a-token flow). Off by default.
      # The bridge URL defaults to the beta/sandbox host so users can test with
-
-diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/enable_banking.py
 --- a/backend/app/providers/enable_banking.py
 +++ b/backend/app/providers/enable_banking.py
-@@ -291,6 +291,10 @@ def _txn_fingerprint(account_uid: str, raw: dict) -> str:
+@@ -318,6 +318,10 @@
  
      EB's `entry_reference` is unreliable across providers, so we hash the
      fields most likely to persist across re-fetches of the same booked txn.
@@ -53,7 +44,7 @@ diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/ena
      Pending → booked transitions deliberately produce a different id; the
      sync layer's pending↔posted twin matcher handles that.
      """
-@@ -298,7 +302,6 @@ def _txn_fingerprint(account_uid: str, raw: dict) -> str:
+@@ -325,7 +329,6 @@
      creditor_identity = _counterparty_identity(raw, "creditor")
      debtor_identity = _counterparty_identity(raw, "debtor")
      parts = [
@@ -61,7 +52,7 @@ diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/ena
          str(raw.get("booking_date") or ""),
          str(raw.get("value_date") or ""),
          str(raw.get("transaction_date") or ""),
-@@ -1276,10 +1279,12 @@ class EnableBankingProvider(BankProvider):
+@@ -1328,10 +1331,12 @@
          )
          if longest is not None:
              return longest
@@ -75,7 +66,7 @@ diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/ena
                  today,
                  payee_source,
              )
-@@ -1289,7 +1294,7 @@ class EnableBankingProvider(BankProvider):
+@@ -1341,7 +1346,7 @@
              logger.warning(
                  "Enable Banking rejected a %d-day history window for account %s; "
                  "retrying with %d days",
@@ -84,7 +75,7 @@ diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/ena
                  account_external_id,
                  FALLBACK_HISTORY_DAYS,
              )
-@@ -1324,10 +1329,12 @@ class EnableBankingProvider(BankProvider):
+@@ -1376,10 +1381,12 @@
          """
          if not self._present_psu_headers():
              return None
@@ -98,219 +89,9 @@ diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/ena
                  # No end date: the strategy picks it, as its documentation says.
                  None,
                  payee_source,
-
-diff --git a/backend/app/services/connection_service.py b/backend/app/services/connection_service.py
---- a/backend/app/services/connection_service.py
-+++ b/backend/app/services/connection_service.py
-@@ -1760,6 +1760,39 @@ async def handle_oauth_callback(
-         await session.refresh(existing_reconnect)
-         return existing_reconnect
- 
-+    if connection_data.institution_name:
-+        # A user whose consent simply expired reaches this point without a
-+        # reconnect_id: the UI sends them through Unlink / Connect Bank. Adopt
-+        # the stale connection for the same institution instead of creating a
-+        # second one, so its accounts, rules and history stay attached to a
-+        # single row. Case-insensitive, and only when exactly one stale
-+        # connection matches — if several do, creating a new one is safer than
-+        # guessing which is the user's real bank.
-+        candidates = (
-+            await session.execute(
-+                select(BankConnection).where(
-+                    BankConnection.workspace_id == workspace_id,
-+                    BankConnection.provider == provider_name,
-+                    func.lower(BankConnection.institution_name)
-+                    == connection_data.institution_name.lower(),
-+                    BankConnection.status != "active",
-+                )
-+            )
-+        ).scalars().all()
-+        if len(candidates) == 1:
-+            candidate = candidates[0]
-+            candidate.external_id = connection_data.external_id
-+            candidate.logo_url = (
-+                _clean_logo_url(connection_data.logo_url) or candidate.logo_url
-+            )
-+            candidate.credentials = connection_data.credentials
-+            candidate.status = "active"
-+            # Re-sync from current data on the next sync cycle.
-+            candidate.last_sync_at = None
-+            await session.commit()
-+            await session.refresh(candidate)
-+            return candidate
-+
-     flow_params = dict(state_payload.get("flow_params") or {})
-     flow_sync_assets = flow_params.pop("sync_assets", None)
-     initial_settings: dict[str, object] = {"flow_params": flow_params}
-
-diff --git a/backend/tests/test_connection_service.py b/backend/tests/test_connection_service.py
---- a/backend/tests/test_connection_service.py
-+++ b/backend/tests/test_connection_service.py
-@@ -677,6 +677,159 @@ async def test_token_reconnect_updates_existing_connection_without_deleting_acco
-     mock_provider.handle_oauth_callback.assert_awaited_once_with("fresh-setup-token")
- 
- 
-+@pytest.mark.asyncio
-+async def test_expired_consent_adopts_stale_connection_for_same_institution(
-+    session: AsyncSession, test_user, test_workspace
-+):
-+    """Reconnecting after an expiry without a reconnect_id must not add a row.
-+
-+    A user whose Enable Banking consent simply lapses is sent through
-+    Unlink / Connect Bank rather than a Reconnect button, so the callback
-+    arrives with no reconnect_connection_id. Matching on the institution
-+    adopts the stale connection instead of leaving the workspace with two
-+    rows for the same bank, splitting its accounts across them.
-+    """
-+    existing = await _make_connection(session, test_user.id, "seb")
-+    existing.provider = "enable_banking"
-+    existing.institution_name = "SEB"
-+    existing.status = "error"
-+    existing.last_sync_at = datetime(2026, 1, 1, tzinfo=timezone.utc)
-+    await session.commit()
-+
-+    mock_provider = AsyncMock()
-+    mock_provider.handle_oauth_callback = AsyncMock(return_value=ConnectionData(
-+        external_id="new-eb-conn",
-+        institution_name="SEB",
-+        credentials={"access_url_enc": "new-encrypted-url"},
-+        accounts=[],
-+    ))
-+
-+    with patch("app.services.connection_service.get_provider", return_value=mock_provider):
-+        adopted = await handle_oauth_callback(
-+            session,
-+            test_workspace.id,
-+            test_user.id,
-+            "fresh-setup-token",
-+            provider_name="enable_banking",
-+        )
-+
-+    assert adopted.id == existing.id
-+    assert adopted.external_id == "new-eb-conn"
-+    assert adopted.status == "active"
-+    assert adopted.last_sync_at is None
-+    matching = (
-+        await session.execute(
-+            select(BankConnection).where(BankConnection.workspace_id == test_workspace.id)
-+        )
-+    ).scalars().all()
-+    assert len(matching) == 1
-+
-+
-+@pytest.mark.asyncio
-+async def test_institution_match_is_case_insensitive(
-+    session: AsyncSession, test_user, test_workspace
-+):
-+    """Banks are not consistent about capitalisation of their own name."""
-+    existing = await _make_connection(session, test_user.id, "seb")
-+    existing.provider = "enable_banking"
-+    existing.institution_name = "Société Générale"
-+    existing.status = "error"
-+    await session.commit()
-+
-+    mock_provider = AsyncMock()
-+    mock_provider.handle_oauth_callback = AsyncMock(return_value=ConnectionData(
-+        external_id="new-eb-conn",
-+        institution_name="SOCIÉTÉ GÉNÉRALE",
-+        credentials={"access_url_enc": "new-encrypted-url"},
-+        accounts=[],
-+    ))
-+
-+    with patch("app.services.connection_service.get_provider", return_value=mock_provider):
-+        adopted = await handle_oauth_callback(
-+            session,
-+            test_workspace.id,
-+            test_user.id,
-+            "fresh-setup-token",
-+            provider_name="enable_banking",
-+        )
-+
-+    assert adopted.id == existing.id
-+
-+
-+@pytest.mark.asyncio
-+async def test_active_connection_is_never_adopted(
-+    session: AsyncSession, test_user, test_workspace
-+):
-+    """Adoption is for lapsed connections only.
-+
-+    An active connection for the same institution is the user's live link;
-+    hijacking it would silently rebind a working session to a new one.
-+    """
-+    existing = await _make_connection(session, test_user.id, "seb")
-+    existing.provider = "enable_banking"
-+    existing.institution_name = "SEB"
-+    existing.status = "active"
-+    await session.commit()
-+
-+    mock_provider = AsyncMock()
-+    mock_provider.handle_oauth_callback = AsyncMock(return_value=ConnectionData(
-+        external_id="new-eb-conn",
-+        institution_name="SEB",
-+        credentials={"access_url_enc": "new-encrypted-url"},
-+        accounts=[],
-+    ))
-+
-+    with patch("app.services.connection_service.get_provider", return_value=mock_provider):
-+        created = await handle_oauth_callback(
-+            session,
-+            test_workspace.id,
-+            test_user.id,
-+            "fresh-setup-token",
-+            provider_name="enable_banking",
-+        )
-+
-+    assert created.id != existing.id
-+
-+
-+@pytest.mark.asyncio
-+async def test_ambiguous_stale_connections_are_not_adopted(
-+    session: AsyncSession, test_user, test_workspace
-+):
-+    """Two stale rows for one institution mean we cannot tell which is real.
-+
-+    Picking one would attach the new session to an arbitrary connection, so
-+    creating a fresh connection is the safer failure.
-+    """
-+    first = await _make_connection(session, test_user.id, "seb-1")
-+    first.provider = "enable_banking"
-+    first.institution_name = "SEB"
-+    first.status = "error"
-+    second = await _make_connection(session, test_user.id, "seb-2")
-+    second.provider = "enable_banking"
-+    second.institution_name = "SEB"
-+    second.status = "error"
-+    await session.commit()
-+
-+    mock_provider = AsyncMock()
-+    mock_provider.handle_oauth_callback = AsyncMock(return_value=ConnectionData(
-+        external_id="new-eb-conn",
-+        institution_name="SEB",
-+        credentials={"access_url_enc": "new-encrypted-url"},
-+        accounts=[],
-+    ))
-+
-+    with patch("app.services.connection_service.get_provider", return_value=mock_provider):
-+        created = await handle_oauth_callback(
-+            session,
-+            test_workspace.id,
-+            test_user.id,
-+            "fresh-setup-token",
-+            provider_name="enable_banking",
-+        )
-+
-+    assert created.id not in {first.id, second.id}
-+
-+
- @pytest.mark.asyncio
- async def test_token_reconnect_rejects_provider_mismatch(
-     session: AsyncSession, test_user, test_workspace
-
-diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test_providers_enable_banking.py
 --- a/backend/tests/test_providers_enable_banking.py
 +++ b/backend/tests/test_providers_enable_banking.py
-@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives import serialization
+@@ -18,6 +18,7 @@
  from cryptography.hazmat.primitives.asymmetric import rsa
  from jose import jwt
  
@@ -318,16 +99,16 @@ diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test
  from app.providers.base import (
      ProviderUserActionRequired,
      SessionExpiredError,
-@@ -822,7 +823,7 @@ async def test_get_transactions_default_window_is_90_days_inclusive(eb_keys):
+@@ -823,7 +824,7 @@
      assert len(requests) == 1
-     assert requests[0].url.params["date_to"] == date.today().isoformat()
+     assert requests[0].url.params["date_to"] == _utc_today().isoformat()
      assert requests[0].url.params.get("strategy") is None
 -    assert _span_days(requests[0]) == DEFAULT_HISTORY_DAYS == 90
 +    assert _span_days(requests[0]) == get_settings().enable_banking_history_days
  
  
  _USER_PRESENT_HEADERS = {
-@@ -875,7 +876,7 @@ async def test_get_transactions_initial_fetch_asks_for_the_longest_history(eb_ke
+@@ -876,7 +877,7 @@
      assert params["strategy"] == "longest"
      assert "date_to" not in params
      assert params["date_from"] == (
@@ -336,10 +117,12 @@ diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test
      ).isoformat()
      assert len(transactions) == 1
  
-@@ -1818,6 +1819,45 @@ def test_txn_fingerprint_includes_transaction_date():
+@@ -1856,6 +1857,45 @@
+     fp1 = _txn_fingerprint("acc-1", raw1)
+     fp2 = _txn_fingerprint("acc-1", raw2)
      assert fp1 != fp2
- 
- 
++
++
 +def test_txn_fingerprint_ignores_session_account_uid():
 +    """Reauthorization mints a new EB session and a new account uid.
 +
@@ -377,8 +160,6 @@ diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test
 +    one = dict(base, creditor_account={"iban": "DE11111111111111111111"})
 +    two = dict(base, creditor_account={"iban": "DE22222222222222222222"})
 +    assert _txn_fingerprint("acc", one) != _txn_fingerprint("acc", two)
-+
-+
+ 
+ 
  def test_entry_reference_external_id_differs_on_other_transaction_details():
-     """A shared entry_reference with equal amount, currency and dates must
-     still separate a charge from its refund and settlement lines for
