@@ -18,9 +18,10 @@
 ## Initial Setup & First Login
 
 1. Start the add-on from the Home Assistant Add-on Store.
-2. Open the web interface at `http://<your-ha-ip>:8090/`.
-3. On first load, complete the administrator onboarding by registering your root user and workspace name.
-4. Create your first project and invite team members!
+2. Open the web interface at `http://homeassistant.local:8090/` (or `http://<your-ha-ip>:8090/`).
+3. Complete the administrator onboarding by registering your root user and workspace name.
+4. If accessing admin God Mode directly, always ensure the URL includes the **trailing slash**: `http://<your-ha-ip>:8090/god-mode/`.
+5. Create your first project and invite team members!
 
 ---
 
@@ -28,7 +29,7 @@
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `domain_name` | `str` | `"localhost"` | Hostname or IP address used to access Plane (e.g. `192.168.1.100` or `plane.myhomelab.com`). |
+| `domain_name` | `str` | `"homeassistant.local:8090"` | Hostname/IP and port used to access Plane (e.g. `homeassistant.local:8090` or `192.168.1.100:8090`). The port `:8090` ensures internal redirects don't bounce back to your Home Assistant dashboard on port 80. |
 | `port` | `port` | `8090` | Host port mapped to Plane web interface. |
 | `database_url` | `str` | `""` | Optional external PostgreSQL connection string. If blank, the bundled PostgreSQL 16 instance is used. |
 | `redis_url` | `str` | `""` | Optional external Redis connection string. If blank, the bundled Redis instance is used. |

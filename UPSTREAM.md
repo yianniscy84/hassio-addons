@@ -87,7 +87,7 @@ The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `plane/` | v1.5.1 | 1.5.1-ha1 | 2026-11-27 |
+| `plane/` | v1.5.1 | 1.5.1-ha2 | 2026-11-27 |
 
 The plane add-on wraps the pre-built `makeplane/plane-aio-community:v1.5.1` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 

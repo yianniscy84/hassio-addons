@@ -8,7 +8,7 @@ set -e
 CONFIG_FILE=/data/options.json
 
 if [ ! -f "${CONFIG_FILE}" ]; then
-    echo '{"domain_name":"localhost","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
+    echo '{"domain_name":"homeassistant.local:8090","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
 fi
 
 # ----------------------------------------------------------------------------
@@ -29,7 +29,16 @@ LIVE_KEY_OPT=$(bashio::config 'live_server_secret_key')
 # ----------------------------------------------------------------------------
 # 1. Domain & Ports
 # ----------------------------------------------------------------------------
-export DOMAIN_NAME="${DOMAIN_NAME_OPT:-localhost}"
+DOMAIN_BASE="${DOMAIN_NAME_OPT:-homeassistant.local}"
+
+# Auto-append port if domain doesn't already have one and port is not standard 80/443
+if [[ "${DOMAIN_BASE}" != *:* ]] && [ -n "${PORT_OPT}" ] && [ "${PORT_OPT}" != "80" ] && [ "${PORT_OPT}" != "443" ]; then
+    export DOMAIN_NAME="${DOMAIN_BASE}:${PORT_OPT}"
+else
+    export DOMAIN_NAME="${DOMAIN_BASE}"
+fi
+
+export WEB_URL="http://${DOMAIN_NAME}"
 export APP_PROTOCOL="http"
 export SITE_ADDRESS=":80"
 
