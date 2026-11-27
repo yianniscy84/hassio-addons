@@ -28,6 +28,7 @@ ADDONS = {
     "shoutrrr": "coollabsio/shoutrrr",
     "postiz": "gitroomhq/postiz-app",
     "vaultwarden": "dani-garcia/vaultwarden",
+    "audiobookshelf": "advplyr/audiobookshelf",
 }
 
 

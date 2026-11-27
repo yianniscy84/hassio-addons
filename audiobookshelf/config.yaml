@@ -1,0 +1,44 @@
+name: "Audiobookshelf"
+description: >-
+  Self-hosted audiobook and podcast server with streaming, chapter navigation,
+  multi-user support, progress syncing, and native mobile apps.
+version: "2.38.0.0"
+slug: "audiobookshelf"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ports:
+  13378/tcp: 13378
+ports_description:
+  13378/tcp: "Audiobookshelf web player, API, and WebSocket streaming"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:13378]/"
+watchdog: "http://[HOST]:[PORT:13378]/healthcheck"
+panel_icon: mdi:book-play
+panel_title: "Audiobookshelf"
+url: "https://github.com/advplyr/audiobookshelf"
+backup: hot
+stage: stable
+
+options:
+  router_base_path: ""
+  allow_iframe: true
+  backup_path: "/data/backups"
+  log_level: "info"
+  timezone: ""
+
+schema:
+  router_base_path: str?
+  allow_iframe: bool?
+  backup_path: str?
+  log_level: list(debug|info|warn|error)?
+  timezone: str?
