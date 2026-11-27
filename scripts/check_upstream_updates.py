@@ -27,6 +27,7 @@ ADDONS = {
     "freellmapi": "tashfeenahmed/freellmapi",
     "shoutrrr": "coollabsio/shoutrrr",
     "postiz": "gitroomhq/postiz-app",
+    "vaultwarden": "dani-garcia/vaultwarden",
 }
 
 

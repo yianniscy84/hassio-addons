@@ -1,0 +1,81 @@
+configuration:
+  domain:
+    name: Domain URL
+    description: >-
+      The public canonical URL of your Vaultwarden instance (e.g.
+      https://vault.example.com). Essential for invitation links, Bitwarden
+      Send, and WebAuthn / FIDO2 security keys.
+  admin_token:
+    name: Admin Token
+    description: >-
+      Secret token to protect the /admin management interface. Leave empty to
+      keep the admin portal disabled. Can be an Argon2 PHC string or a secure
+      passphrase.
+  signups_allowed:
+    name: Allow Signups
+    description: >-
+      Allow new users to register. Enabled by default so you can create your
+      initial administrator account; toggle off after setup to keep your vault
+      strictly private.
+  signups_verify:
+    name: Require Email Verification
+    description: >-
+      Require new registrants to verify their email address before accessing
+      their vault (requires SMTP configuration).
+  signups_domains_whitelist:
+    name: Signups Domain Whitelist
+    description: >-
+      Comma-separated list of allowed email domains for registrations (e.g.
+      myfamily.org,company.com).
+  invitations_allowed:
+    name: Allow Invitations
+    description: >-
+      Allow organization administrators to invite new members even when
+      public signups are disabled.
+  show_password_hint:
+    name: Show Password Hint
+    description: >-
+      Allow master password hints to be displayed on failed login attempts.
+  emergency_access_allowed:
+    name: Allow Emergency Access
+    description: >-
+      Enable Bitwarden emergency access feature allowing designated trusted
+      contacts to request access to user vaults.
+  websocket_enabled:
+    name: Enable WebSocket Sync
+    description: >-
+      Enable real-time push notifications over WebSocket so browser extensions
+      and mobile apps sync instantaneously upon changes.
+  log_level:
+    name: Log Level
+    description: Log verbosity for Vaultwarden (trace, debug, info, warn, error).
+  db_url:
+    name: External Database URL
+    description: >-
+      Optional database connection string for an external PostgreSQL
+      (postgresql://user:pass@host:5432/vaultwarden) or MySQL server.
+      Leave empty to use the fast embedded SQLite database under /data.
+  smtp_host:
+    name: SMTP Host
+    description: >-
+      Hostname or IP address of your outgoing mail server for invitations and
+      security alerts (e.g. smtp.gmail.com).
+  smtp_from:
+    name: SMTP From Address
+    description: >-
+      Sender email address for outgoing messages (e.g. vault@example.com).
+  smtp_from_name:
+    name: SMTP Sender Name
+    description: Display name for outgoing emails (default: Vaultwarden).
+  smtp_port:
+    name: SMTP Port
+    description: SMTP port (usually 587 for STARTTLS, 465 for TLS, or 25).
+  smtp_security:
+    name: SMTP Security
+    description: Encryption mode for SMTP connections (starttls, force_tls, or off).
+  smtp_username:
+    name: SMTP Username
+    description: Username or email for SMTP authentication.
+  smtp_password:
+    name: SMTP Password
+    description: Password or App Password for SMTP authentication.

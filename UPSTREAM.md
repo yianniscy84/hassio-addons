@@ -68,6 +68,14 @@ The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd
 
 The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
+### Vaultwarden (dani-garcia/vaultwarden)
+
+| Addon | Upstream Version | Addon Version | Last Synced |
+|-------|-----------------|---------------|-------------|
+| `vaultwarden/` | 1.37.5 | 1.37.5.0 | 2026-11-27 |
+
+The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` image (amd64, aarch64, armv7). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo

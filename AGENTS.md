@@ -17,6 +17,7 @@ Repository URL: `https://github.com/yianniscy84/hassio-addons`
 | [`freellmapi/`](freellmapi/) | Production | `freellmapi` | `tashfeenahmed/freellmapi` | No Ingress | Direct (/mcp) | 3001 | Node.js 24 (upstream image), SQLite, Debian (direct access) |
 | [`shoutrrr/`](shoutrrr/) | Production | `shoutrrr` | `coollabsio/shoutrrr` | No Ingress (port 8080) | 8080 | 8080 | PHP 8.5 / Laravel 13 / Octane-FrankenPHP (upstream image), SQLite, Debian (direct access) |
 | [`postiz/`](postiz/) | Production | `postiz` | `gitroomhq/postiz-app` | No Ingress (port 5000) | Direct (/mcp) | 5000 | Node.js 22 (NestJS/Next.js upstream image), bundled PG 15 & Redis, Debian (direct access) |
+| [`vaultwarden/`](vaultwarden/) | Production | `vaultwarden` | `dani-garcia/vaultwarden` | No Ingress (port 8000) | — | 8000 | Rust / Rocket (upstream alpine image), SQLite/PostgreSQL/MySQL, Alpine (direct access) |
 
 ---
 
@@ -68,6 +69,12 @@ cd postiz
 docker build -t postiz-addon .
 docker run -d --name postiz-smoke -p 5000:5000 -v postiz-data:/data postiz-addon
 # Access UI: http://localhost:5000 | API: http://localhost:5000/api
+
+# Vaultwarden (from vaultwarden/)
+cd vaultwarden
+docker build -t vaultwarden-addon .
+docker run -d --name vaultwarden-smoke -p 8000:8000 -v vaultwarden-data:/data vaultwarden-addon
+# Access UI: http://localhost:8000 | Health: /alive
 ```
 
 ---
@@ -126,6 +133,13 @@ docker run -d --name postiz-smoke -p 5000:5000 -v postiz-data:/data postiz-addon
 - **Entrypoint (`run.sh`):** Applies options → auto-generates `JWT_SECRET` in `/data/jwt_secret` → ensures `/data/uploads` symlinked to `/uploads` → starts PostgreSQL & Redis → boots Nginx proxy (5000) → `pnpm run pm2` (runs `prisma-db-push` and starts backend, frontend, orchestrator).
 - **No Ingress:** Direct port 5000 only (OAuth callback redirects require exact public domain paths). Arch: amd64 + aarch64.
 - **Data:** `/data/postgres`, `/data/uploads`, `/data/jwt_secret`, `/data/options.json`.
+
+### Vaultwarden (Rust / Alpine)
+- **Upstream Base Image:** Extends `vaultwarden/server:1.37.5-alpine` (pinned tag). No source build.
+- **Runtime Stack:** Adds `bash`, `python3`.
+- **Entrypoint (`run.sh`):** Reads options via `bashio` → sets environment variables (`ROCKET_ADDRESS="0.0.0.0"`, `ROCKET_PORT=8000`, `DATA_FOLDER="/data"`, `WEB_VAULT_ENABLED=true`, etc.) → hands off to upstream `/start.sh` or `/vaultwarden`.
+- **No Ingress:** Direct port 8000 only. Upstream Web Vault and Bitwarden clients require root paths (`/api`, `/identity`) and browser Secure Context (HTTPS or `http://localhost`) for WebCrypto (`window.crypto.subtle`). Arch: amd64 + aarch64 + armv7.
+- **Data:** `/data/db.sqlite3` (SQLite) or external DB via `db_url`, `/data/rsa_key.pem`, `/data/attachments`, `/data/sends`. Hot backup enabled.
 
 ---
 

@@ -1,0 +1,66 @@
+name: "Vaultwarden"
+description: >-
+  Lightweight Bitwarden-compatible password manager written in Rust, including
+  Web Vault, WebSocket notifications, Bitwarden Send, and multi-client sync.
+version: "1.37.5.0"
+slug: "vaultwarden"
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: application
+boot: auto
+ports:
+  8000/tcp: 8000
+ports_description:
+  8000/tcp: "Vaultwarden web vault, API and WebSocket notifications"
+host_network: false
+apparmor: true
+webui: "http://[HOST]:[PORT:8000]/"
+watchdog: "http://[HOST]:[PORT:8000]/alive"
+panel_icon: mdi:shield-key
+panel_title: "Vaultwarden"
+url: "https://github.com/dani-garcia/vaultwarden"
+backup: hot
+stage: stable
+
+options:
+  domain: ""
+  admin_token: ""
+  signups_allowed: true
+  signups_verify: false
+  signups_domains_whitelist: ""
+  invitations_allowed: true
+  show_password_hint: false
+  emergency_access_allowed: true
+  websocket_enabled: true
+  log_level: "info"
+  db_url: ""
+  smtp_host: ""
+  smtp_from: ""
+  smtp_from_name: "Vaultwarden"
+  smtp_port: 587
+  smtp_security: "starttls"
+  smtp_username: ""
+  smtp_password: ""
+
+schema:
+  domain: str?
+  admin_token: password?
+  signups_allowed: bool
+  signups_verify: bool
+  signups_domains_whitelist: str?
+  invitations_allowed: bool
+  show_password_hint: bool
+  emergency_access_allowed: bool
+  websocket_enabled: bool
+  log_level: list(trace|debug|info|warn|error)
+  db_url: password?
+  smtp_host: str?
+  smtp_from: str?
+  smtp_from_name: str?
+  smtp_port: port?
+  smtp_security: list(starttls|force_tls|off)?
+  smtp_username: str?
+  smtp_password: password?
