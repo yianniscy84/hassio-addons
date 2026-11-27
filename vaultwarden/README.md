@@ -1,6 +1,6 @@
 # Home Assistant Add-on: Vaultwarden
 
-[![Release](https://img.shields.io/badge/version-1.37.5.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/version-1.37.5--ha-blue.svg?style=flat-square)](CHANGELOG.md)
 [![Architectures](https://img.shields.io/badge/arch-amd64%20%7C%20aarch64%20%7C%20armv7-brightgreen.svg?style=flat-square)](config.yaml)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](../LICENSE.md)
 

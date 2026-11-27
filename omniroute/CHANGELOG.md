@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.8.54.0
+## 3.8.54-ha
 
 - Sync with upstream OmniRoute v3.8.54 (from v3.8.53)
 - Upstream providers: Official "Sign in with ChatGPT" provider (`chatgpt`, PKCE + live model discovery), MiniMax Code (managed gateway + dashboard device-code sign-in), RenderHour (images, video, speech), MegaBrain (dual auth), EmpirioLabs, ParalonCloud, deAPI, Replicate chat, Cerebrium, Hetzner Inference, Grokified

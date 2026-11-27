@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.16.49.0
+## 0.16.49-ha
 
 - Sync with upstream FreeLLMAPI v0.16.49 (from v0.16.37)
 - Upstream routing: New round-robin key selection strategy for load balancing across provider keys

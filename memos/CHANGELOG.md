@@ -1,6 +1,6 @@
 # Changelog
 
-## 26.11.2.0
+## 26.11.2-ha
 
 - Sync with upstream Memos 26.11.2 (from 26.11.1)
 - Comments in lists: Option to display comments alongside memos with parent memo header

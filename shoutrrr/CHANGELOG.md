@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.9.0
+## 1.5.9-ha
 
 - Sync with upstream Shoutrrr v1.5.9
 - Security: Rebuilt upstream base image on `serversideup/php` v5.1.5 with PHP 8.5.13 (fixes 17 PHP CVEs) and FrankenPHP 1.13.5 / Caddy 2.11.9 (fixes worker mode cookie/output bleed advisory)

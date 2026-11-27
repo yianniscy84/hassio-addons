@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.8.9.0
+## 1.8.9-ha
 
 - Sync with upstream Blinko 1.8.9 (from 1.8.8)
 - Adoption of standardized `<upstream_version>.<addon_revision>` versioning scheme

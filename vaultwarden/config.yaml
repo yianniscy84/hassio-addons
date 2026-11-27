@@ -2,7 +2,7 @@ name: "Vaultwarden"
 description: >-
   Lightweight Bitwarden-compatible password manager written in Rust, including
   Web Vault, WebSocket notifications, Bitwarden Send, and multi-client sync.
-version: "1.37.5.0"
+version: "1.37.5-ha"
 slug: "vaultwarden"
 init: false
 arch:

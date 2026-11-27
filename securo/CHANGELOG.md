@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.23.0.0
+## 0.23.0-ha
 
 - Sync with upstream Securo v0.23.0 (from v0.21.0)
 - Upstream: Read statements and receipts with LLM — drop PDF statements or snap receipts to automatically parse rows into review or match transactions (runs via configured workspace LLM connection, including local Ollama)

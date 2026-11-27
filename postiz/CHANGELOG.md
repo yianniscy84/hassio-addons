@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.26.0.0
+## 2.26.0-ha
 
 - Sync with upstream Postiz v2.26.0 (from v2.25.3)
 - Security: Organization scoping for post saves and strict admin role verification on billing routes

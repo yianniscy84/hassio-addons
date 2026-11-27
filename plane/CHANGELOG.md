@@ -1,6 +1,6 @@
 # Changelog — Plane Add-on
 
-## 1.5.1.0
+## 1.5.1-ha
 
 - Initial release of the Plane Home Assistant OS add-on.
 - Upstream version: Plane Community `v1.5.1` (`makeplane/plane-aio-community:v1.5.1`).
