@@ -222,3 +222,21 @@ Resource notes:
 | `Invalid APP_KEY` / sessions logged out after update | `app_key` option was changed, or `/data/app_key` was deleted | Restore the previous key (from a snapshot of `/data/app_key`) and restart. |
 | Add-on exits with `app_key decodes to N bytes` | Supplied `app_key` is not 32 bytes (e.g. copied from a different app) | Clear `app_key` to auto-generate one, or paste a valid `base64:` key that decodes to 32 bytes. |
 | No web UI on port 8080 | Host port conflict or add-on still starting | Change the host side of the port mapping, and wait for the migration output to finish. |
+
+
+---
+
+## ☕ Support the Project
+
+I build and maintain these Home Assistant add-ons in my spare time. Between keeping up with upstream releases, Home Assistant core updates, and testing across different hardware, a lot of evenings and weekends go into keeping everything running smoothly.
+
+I don't use every single add-on in my own daily home setup, but I still set up test environments and occasionally pay for test services or subscriptions just to troubleshoot issues, reproduce bugs, and make sure things work reliably for everyone who does.
+
+If any of these add-ons save you time, solve a headache, or make your setup a little easier, buying me a coffee or chipping in is a great way to say thanks and helps cover testing costs!
+
+| Method | Link |
+| :--- | :--- |
+| ⭐ **Star the Repository** | [![Star](https://img.shields.io/github/stars/yianniscy84/hassio-addons?style=social)](https://github.com/yianniscy84/hassio-addons/stargazers) |
+| ☕ **Buy Me a Coffee** | [![Buy Me A Coffee](https://img.shields.io/badge/Donate-Buy%20Me%20a%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=white)](https://www.buymeacoffee.com/yianniscy84) |
+| 🍵 **Ko-fi** | [![Ko-fi](https://img.shields.io/badge/Donate-Ko--fi-FF5E5B?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/yianniscy84) |
+| 🅿️ **PayPal** | [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=flat-square&logo=paypal&logoColor=white)](https://www.paypal.me/ioannisioannou) |

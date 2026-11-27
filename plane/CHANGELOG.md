@@ -1,0 +1,10 @@
+# Changelog — Plane Add-on
+
+## 1.5.1.0
+
+- Initial release of the Plane Home Assistant OS add-on.
+- Upstream version: Plane Community `v1.5.1` (`makeplane/plane-aio-community:v1.5.1`).
+- Runs directly on port `8090` (mapped `8090/tcp: 80`) with zero Ingress.
+- Self-contained out-of-the-box architecture bundling PostgreSQL 16, Redis, and MinIO storage in `/data`.
+- Support for external PostgreSQL, Redis, and S3 storage via `config.yaml` options.
+- Automated cryptographic secret persistence in `/data/plane_secret_key` and `/data/plane_live_key`.

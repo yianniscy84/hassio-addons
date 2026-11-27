@@ -29,6 +29,7 @@ ADDONS = {
     "postiz": "gitroomhq/postiz-app",
     "vaultwarden": "dani-garcia/vaultwarden",
     "audiobookshelf": "advplyr/audiobookshelf",
+    "plane": "makeplane/plane",
 }
 
 

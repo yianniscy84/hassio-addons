@@ -84,6 +84,14 @@ The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` im
 
 The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.38.0` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
+### Plane (makeplane/plane)
+
+| Addon | Upstream Version | Addon Version | Last Synced |
+|-------|-----------------|---------------|-------------|
+| `plane/` | v1.5.1 | 1.5.1.0 | 2026-11-27 |
+
+The plane add-on wraps the pre-built `makeplane/plane-aio-community:v1.5.1` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
