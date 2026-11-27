@@ -2,7 +2,7 @@ name: "Plane"
 description: >-
   Open-source project management platform for issues, cycles, modules, roadmaps,
   and collaborative rich-text docs with direct port access and zero Ingress.
-version: "1.5.1-ha"
+version: "1.5.1-ha1"
 slug: "plane"
 init: false
 arch:
@@ -11,13 +11,13 @@ arch:
 startup: application
 boot: auto
 ports:
-  8090/tcp: 80
+  80/tcp: 8090
 ports_description:
-  8090/tcp: "Plane web UI, API, and real-time collaboration"
+  80/tcp: "Plane web UI, API, and real-time collaboration"
 host_network: false
 apparmor: true
-webui: "http://[HOST]:[PORT:8090]/"
-watchdog: "http://[HOST]:[PORT:8090]/"
+webui: "http://[HOST]:[PORT:80]/"
+watchdog: "http://[HOST]:[PORT:80]/"
 panel_icon: mdi:view-dashboard-variant
 panel_title: "Plane"
 url: "https://github.com/makeplane/plane"

@@ -1,5 +1,10 @@
 # Changelog — Plane Add-on
 
+## 1.5.1-ha1
+
+- Fixed container port mapping in `config.yaml` (`80/tcp: 8090`) so host requests map to container port 80 where Plane's Caddy proxy listens.
+- Fixed `webui` and `watchdog` references to `[PORT:80]`.
+
 ## 1.5.1-ha
 
 - Initial release of the Plane Home Assistant OS add-on.
