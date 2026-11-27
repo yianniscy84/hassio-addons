@@ -29,7 +29,7 @@
 
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `domain_name` | `str` | `"homeassistant.local:8090"` | Hostname/IP and port used to access Plane (e.g. `homeassistant.local:8090` or `192.168.1.100:8090`). The port `:8090` ensures internal redirects don't bounce back to your Home Assistant dashboard on port 80. |
+| `domain_name` | `str` | `"homeassistant.local"` | Hostname or IP address used to access Plane (e.g. `homeassistant.local` or `192.168.1.100`). Do not include ports or protocols here; Plane automatically pairs this with the configured `port` into `WEB_URL`. |
 | `port` | `port` | `8090` | Host port mapped to Plane web interface. |
 | `database_url` | `str` | `""` | Optional external PostgreSQL connection string. If blank, the bundled PostgreSQL 16 instance is used. |
 | `redis_url` | `str` | `""` | Optional external Redis connection string. If blank, the bundled Redis instance is used. |

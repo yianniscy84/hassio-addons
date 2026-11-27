@@ -8,7 +8,7 @@ set -e
 CONFIG_FILE=/data/options.json
 
 if [ ! -f "${CONFIG_FILE}" ]; then
-    echo '{"domain_name":"homeassistant.local:8090","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
+    echo '{"domain_name":"homeassistant.local","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > "${CONFIG_FILE}"
 fi
 
 # ----------------------------------------------------------------------------
@@ -29,18 +29,29 @@ LIVE_KEY_OPT=$(bashio::config 'live_server_secret_key')
 # ----------------------------------------------------------------------------
 # 1. Domain & Ports
 # ----------------------------------------------------------------------------
-DOMAIN_BASE="${DOMAIN_NAME_OPT:-homeassistant.local}"
+RAW_DOMAIN="${DOMAIN_NAME_OPT:-homeassistant.local}"
 
-# Auto-append port if domain doesn't already have one and port is not standard 80/443
-if [[ "${DOMAIN_BASE}" != *:* ]] && [ -n "${PORT_OPT}" ] && [ "${PORT_OPT}" != "80" ] && [ "${PORT_OPT}" != "443" ]; then
-    export DOMAIN_NAME="${DOMAIN_BASE}:${PORT_OPT}"
+# Strip protocol or trailing path if user entered it
+CLEAN_DOMAIN=$(echo "${RAW_DOMAIN}" | sed -e 's|^[^/]*//||' -e 's|/.*$||')
+
+# DOMAIN_NAME must be a bare FQDN or IP (no ports) for Plane start.sh validation
+if [[ "${CLEAN_DOMAIN}" == *:* ]]; then
+    export DOMAIN_NAME="${CLEAN_DOMAIN%%:*}"
+    EFFECTIVE_PORT="${CLEAN_DOMAIN##*:}"
 else
-    export DOMAIN_NAME="${DOMAIN_BASE}"
+    export DOMAIN_NAME="${CLEAN_DOMAIN}"
+    EFFECTIVE_PORT="${PORT_OPT:-8090}"
 fi
 
-export WEB_URL="http://${DOMAIN_NAME}"
 export APP_PROTOCOL="http"
 export SITE_ADDRESS=":80"
+
+# WEB_URL includes the port so frontend and API links resolve with the correct port
+if [ -n "${EFFECTIVE_PORT}" ] && [ "${EFFECTIVE_PORT}" != "80" ] && [ "${EFFECTIVE_PORT}" != "443" ]; then
+    export WEB_URL="${APP_PROTOCOL}://${DOMAIN_NAME}:${EFFECTIVE_PORT}"
+else
+    export WEB_URL="${APP_PROTOCOL}://${DOMAIN_NAME}"
+fi
 
 # ----------------------------------------------------------------------------
 # 2. Cryptographic Secrets Persistence

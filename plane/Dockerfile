@@ -44,7 +44,7 @@ RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
 
 # Persistent data directory
 RUN mkdir -p /data \
-    && echo '{"domain_name":"homeassistant.local:8090","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > /data/options.json
+    && echo '{"domain_name":"homeassistant.local","port":8090,"database_url":"","redis_url":"","s3_endpoint_url":"","s3_bucket_name":"","s3_access_key":"","s3_secret_key":"","s3_region":"us-east-1","secret_key":"","live_server_secret_key":""}' > /data/options.json
 
 EXPOSE 80
 
