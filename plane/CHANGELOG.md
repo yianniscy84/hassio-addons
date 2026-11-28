@@ -5,7 +5,8 @@
 - Switched default host port from `8090` to `8045` (`80/tcp: 8045`).
 - Removed duplicate `port` option from configuration and schema; `run.sh` now auto-detects the host port directly from the Supervisor Network mapping via `bashio::addon.port`.
 - Auto-redirect `/god-mode` to `/god-mode/` via Caddy reverse proxy to prevent React Router basename mismatch.
-- Export clean bare `DOMAIN_NAME` and explicit `WEB_URL` with port for internal linking.
+- Configure Caddy `header_up Host`, `X-Forwarded-Host`, and `X-Forwarded-Port` so backend redirects (e.g. after sign up to `/god-mode/general/`) preserve the host port and never bounce to Home Assistant on port 80.
+- Export `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_BASE_URL`, `ADMIN_BASE_URL`, `CORS_ALLOWED_ORIGINS`, and `CSRF_TRUSTED_ORIGINS` with full port.
 
 ## 1.5.1-ha2
 

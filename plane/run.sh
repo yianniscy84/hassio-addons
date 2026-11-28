@@ -54,6 +54,14 @@ else
     export WEB_URL="${APP_PROTOCOL}://${DOMAIN_NAME}"
 fi
 
+export NEXT_PUBLIC_API_BASE_URL="${WEB_URL}"
+export NEXT_PUBLIC_APP_URL="${WEB_URL}"
+export API_BASE_URL="${WEB_URL}"
+export ADMIN_BASE_URL="${WEB_URL}/god-mode"
+export CORS_ALLOWED_ORIGINS="${WEB_URL},${APP_PROTOCOL}://${DOMAIN_NAME}"
+export CSRF_TRUSTED_ORIGINS="${WEB_URL},${APP_PROTOCOL}://${DOMAIN_NAME}"
+export ENABLE_GOD_MODE="1"
+
 # ----------------------------------------------------------------------------
 # 2. Cryptographic Secrets Persistence
 # ----------------------------------------------------------------------------
@@ -154,11 +162,16 @@ else
     export USE_MINIO="1"
 fi
 
-# Ensure Caddy enforces trailing slash on /god-mode -> /god-mode/ so React Router matches basename
+# Ensure Caddy enforces trailing slash on /god-mode -> /god-mode/ and preserves hostport on reverse_proxy
 for caddyfile in /app/proxy/Caddyfile /app/Caddyfile /etc/caddy/Caddyfile; do
     if [ -f "${caddyfile}" ]; then
         if ! grep -q "redir /god-mode /god-mode/" "${caddyfile}"; then
             sed -i 's|import plane_proxy|redir /god-mode /god-mode/ permanent\n    import plane_proxy|' "${caddyfile}" || true
+        fi
+        if ! grep -q "header_up X-Forwarded-Port" "${caddyfile}"; then
+            sed -i 's|reverse_proxy /god-mode/\* admin:3000|reverse_proxy /god-mode/* admin:3000 {\n        header_up Host {http.request.header.Host}\n        header_up X-Forwarded-Host {http.request.header.Host}\n        header_up X-Forwarded-Port {http.request.port}\n    }|g' "${caddyfile}" || true
+            sed -i 's|reverse_proxy /api/\* api:8000|reverse_proxy /api/* api:8000 {\n        header_up Host {http.request.header.Host}\n        header_up X-Forwarded-Host {http.request.header.Host}\n        header_up X-Forwarded-Port {http.request.port}\n    }|g' "${caddyfile}" || true
+            sed -i 's|reverse_proxy /\* web:3000|reverse_proxy /* web:3000 {\n        header_up Host {http.request.header.Host}\n        header_up X-Forwarded-Host {http.request.header.Host}\n        header_up X-Forwarded-Port {http.request.port}\n    }|g' "${caddyfile}" || true
         fi
     fi
 done
