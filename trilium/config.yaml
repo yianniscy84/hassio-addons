@@ -1,0 +1,39 @@
+name: "Trilium"
+description: >-
+  Hierarchical note-taking server with rich text, Markdown, code and canvas
+  notes, full-text search, revisions, and the ETAPI for automation.
+version: "0.108.0-ha"
+slug: "trilium"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ports:
+  8080/tcp: 8081
+ports_description:
+  8080/tcp: "Trilium web interface and ETAPI"
+host_network: false
+apparmor: true
+webui: "http://[HOST]:[PORT:8080]/"
+watchdog: "http://[HOST]:[PORT:8080]/"
+panel_icon: mdi:notebook-outline
+panel_title: "Trilium"
+url: "https://github.com/TriliumNext/Trilium"
+backup: hot
+stage: stable
+
+options:
+  instance_name: ""
+  timezone: ""
+  log_retention_days: 90
+  read_only: false
+  trusted_reverse_proxy: ""
+
+schema:
+  instance_name: str?
+  timezone: str?
+  log_retention_days: int(1,3650)?
+  read_only: bool?
+  trusted_reverse_proxy: str?

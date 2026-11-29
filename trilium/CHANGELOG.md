@@ -1,0 +1,11 @@
+# Changelog — Trilium Add-on
+
+## 0.108.0-ha
+
+- Initial release of the Trilium Home Assistant OS add-on.
+- Upstream version: TriliumNext Trilium `v0.108.0` (`triliumnext/trilium:v0.108.0`).
+- Runs directly on port `8081` (container port `8080`) for full web UI, ETAPI, and client sync compatibility.
+- Persistent data directory at `/data/trilium-data` (SQLite `document.db`, `config.ini`, `backup/`, `log/`), captured by Home Assistant backups.
+- Upstream daily database backups retained in `/data/trilium-data/backup`.
+- Configurable instance name, timezone, log retention, read-only mode, and trusted reverse proxy support.
+- `watchdog` health check based on the Trilium web interface.

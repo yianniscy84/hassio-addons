@@ -83,6 +83,14 @@ The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` im
 
 The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.38.0` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
+### Trilium (TriliumNext/Trilium)
+
+| Addon | Upstream Version | Addon Version | Last Synced |
+|-------|-----------------|---------------|-------------|
+| `trilium/` | v0.108.0 | 0.108.0-ha | 2026-11-29 |
+
+The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -122,6 +130,7 @@ When syncing Securo from upstream:
 - https://github.com/blinkospace/blinko
 - https://github.com/tashfeenahmed/freellmapi
 - https://github.com/coollabsio/shoutrrr
+- https://github.com/TriliumNext/Trilium
 
 ## Sync Notes
 
@@ -184,3 +193,17 @@ When syncing Securo from upstream:
 - Persistence mirrors upstream compose volumes: `/var/www/html/storage` → `/data/storage`, `/var/www/html/database/sqlite` → `/data/sqlite`
 - Add-on `app_url` is the source of truth for `APP_URL`, OAuth redirect URIs, `OCTANE_HTTPS` and `SESSION_SECURE_COOKIE`; keep it in sync with the URLs users actually open
 - On update: bump `BUILD_FROM` + `BUILD_VERSION` in `shoutrrr/Dockerfile`, `version` in `shoutrrr/config.yaml`, and `updater.json`
+
+### Trilium
+
+- Uses the pre-built `triliumnext/trilium` image (pinned tag, not built from source; amd64 + aarch64)
+- HAOS-specific files maintained in this repo:
+  - `trilium/run.sh` — entry script (bashio options → `TRILIUM_*` env, `/data/trilium-data` ownership, handoff to the upstream `start-docker.sh`)
+  - `trilium/config.yaml` — addon manifest (host port 8081 → container 8080, options, schema)
+  - `trilium/Dockerfile` — extends the official image with bash/python3/tzdata + bashio stubs, sets `TRILIUM_DATA_DIR=/data/trilium-data`
+- No ingress: direct port only (host 8081, container 8080). Do not add a base path — Trilium serves from `/`
+- Data directory is owned by UID/GID `1000`; the upstream entrypoint only chowns `/home/node`, so `run.sh` prepares `/data/trilium-data` itself
+- `run.sh` re-enters the upstream `start-docker.sh` instead of running `node ./main.mjs`, so the `USER_UID`/`USER_GID` remap and privilege drop stay upstream's responsibility — **re-check `apps/server/start-docker.sh` on every sync**
+- The image `ENV TRILIUM_DATA_DIR` must stay in place: the upstream `docker_healthcheck.sh` reads `$TRILIUM_DATA_DIR/healthcheck-url`, and `run.sh` relies on the same location
+- Config precedence is env > `config.ini` > defaults, so add-on options are exported as env vars (`TRILIUM_GENERAL_*`, `TRILIUM_NETWORK_*`, `TRILIUM_LOGGING_*`). Re-check the env-var names in `apps/server/src/services/config.ts` when syncing
+- On update: bump `BUILD_FROM` + `BUILD_VERSION` in `trilium/Dockerfile`, `version` in `trilium/config.yaml`, and `updater.json`
