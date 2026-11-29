@@ -54,7 +54,7 @@ The directory is owned by UID/GID `1000` because Trilium drops privileges to the
 | `timezone` | *(empty)* | IANA timezone for log timestamps, e.g. `Europe/Berlin`. Leave empty to use the container default (UTC). |
 | `log_retention_days` | `90` | Number of days of rotated log files to keep before they are deleted. |
 | `read_only` | `false` | Start Trilium in read-only mode: the tree and notes can be browsed, but nothing can be modified. Useful while restoring or auditing a database. |
-| `trusted_reverse_proxy` | *(empty)* | Trust `X-Forwarded-*` headers. Set to `true` when a reverse proxy sits in front of the add-on, or to a specific proxy IP / subnet to trust only that address. Leave empty to trust nothing. Required for correct client IPs in the log and for secure-cookie handling behind HTTPS termination. |
+| `trusted_reverse_proxy` | *(empty)* | Trust `X-Forwarded-*` headers. Set to `loopback`, `linklocal`, `uniquelocal`, a specific proxy IP, a CIDR, or a comma-separated list, when a reverse proxy sits in front of the add-on. Leave empty to trust nothing. Required for correct client IPs in the log and for secure-cookie handling behind HTTPS termination. |
 
 Options are applied as upstream environment variables (`TRILIUM_GENERAL_INSTANCENAME`, `TRILIUM_GENERAL_READONLY`, `TRILIUM_NETWORK_TRUSTEDREVERSEPROXY`, `TRILIUM_LOGGING_RETENTIONDAYS`, `TZ`). Environment variables take precedence over `config.ini`, so a value set here wins over a manual edit of that file.
 
@@ -119,7 +119,7 @@ The web UI at port `8081` is the server itself — there is no separate client t
 Trilium speaks plain HTTP on port `8081` inside your network. If you expose it through a reverse proxy (Nginx Proxy Manager, Traefik, Caddy, or the Home Assistant proxy):
 
 1. Terminate TLS at the proxy and forward to `<ha-host>:8081`.
-2. Set `trusted_reverse_proxy` to `true` (or to the proxy's IP/subnet) so Trilium trusts the forwarded protocol and client address.
+2. Set `trusted_reverse_proxy` to `loopback`, `uniquelocal`, or the proxy IP/subnet so Trilium trusts the forwarded protocol and client address.
 3. Pass the usual headers:
 
 ```nginx
@@ -176,7 +176,7 @@ The add-on maps container port `8080` to host port `8081`. If another service al
 
 ### Login redirects in a loop behind a proxy
 
-Set `trusted_reverse_proxy` to `true` (or the proxy IP) and make sure the proxy sends `X-Forwarded-Proto`. Trilium only issues secure cookies when it knows the original request was HTTPS.
+Set `trusted_reverse_proxy` to `loopback`, `uniquelocal`, or the proxy IP and make sure the proxy sends `X-Forwarded-Proto`. Trilium only issues secure cookies when it knows the original request was HTTPS.
 
 ### Forgot the password
 
