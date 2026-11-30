@@ -1,5 +1,11 @@
 # Changelog — Trilium Add-on
 
+## 0.108.0-ha1
+
+- Add support for Trilium security configuration options:
+  - `TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED`: Enable backend server-side script execution (default: `false`).
+  - `TRILIUM_SECURITY_SQL_CONSOLE_ENABLED`: Enable SQL console execution and direct queries (default: `false`).
+
 ## 0.108.0-ha
 
 - Initial release of the Trilium Home Assistant OS add-on.

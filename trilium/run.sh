@@ -10,7 +10,7 @@ DATA_DIR=/data/trilium-data
 
 # Seed default options if missing (standalone / non-HA testing)
 if [ ! -f "${CONFIG_PATH}" ]; then
-    echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":""}' > "${CONFIG_PATH}"
+    echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":"","TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED":false,"TRILIUM_SECURITY_SQL_CONSOLE_ENABLED":false}' > "${CONFIG_PATH}"
 fi
 
 # ----------------------------------------------------------------------------
@@ -21,6 +21,8 @@ TIMEZONE_OPT=$(bashio::config 'timezone')
 LOG_RETENTION_DAYS=$(bashio::config 'log_retention_days')
 READ_ONLY=$(bashio::config 'read_only')
 TRUSTED_REVERSE_PROXY=$(bashio::config 'trusted_reverse_proxy')
+SEC_BACKEND_SCRIPTING=$(bashio::config 'TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED')
+SEC_SQL_CONSOLE=$(bashio::config 'TRILIUM_SECURITY_SQL_CONSOLE_ENABLED')
 
 # Defaults when running outside the HA supervisor (the stub returns '' for missing keys)
 [ -n "${LOG_RETENTION_DAYS}" ] || LOG_RETENTION_DAYS=90
@@ -57,6 +59,18 @@ fi
 
 export TRILIUM_LOGGING_RETENTIONDAYS="${LOG_RETENTION_DAYS}"
 
+if [ "${SEC_BACKEND_SCRIPTING}" = "true" ] || [ "${SEC_BACKEND_SCRIPTING}" = "1" ]; then
+    export TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED="true"
+else
+    export TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED="false"
+fi
+
+if [ "${SEC_SQL_CONSOLE}" = "true" ] || [ "${SEC_SQL_CONSOLE}" = "1" ]; then
+    export TRILIUM_SECURITY_SQL_CONSOLE_ENABLED="true"
+else
+    export TRILIUM_SECURITY_SQL_CONSOLE_ENABLED="false"
+fi
+
 if [ -n "${TIMEZONE_OPT}" ]; then
     export TZ="${TIMEZONE_OPT}"
 fi
@@ -74,6 +88,8 @@ bashio::log.info "Data directory: ${DATA_DIR}"
 bashio::log.info "Instance name: '${INSTANCE_NAME}'"
 bashio::log.info "Read only: ${READ_ONLY:-false}"
 bashio::log.info "Log retention: ${LOG_RETENTION_DAYS} days"
+bashio::log.info "Backend scripting: ${TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED}"
+bashio::log.info "SQL console: ${TRILIUM_SECURITY_SQL_CONSOLE_ENABLED}"
 
 # Re-enter the upstream entrypoint: it remaps ownership when USER_UID/USER_GID
 # are set and then drops privileges to the `node` user before starting node.

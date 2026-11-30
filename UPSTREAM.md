@@ -87,7 +87,7 @@ The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `trilium/` | v0.108.0 | 0.108.0-ha | 2026-11-29 |
+| `trilium/` | v0.108.0 | 0.108.0-ha1 | 2026-11-29 |
 
 The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -205,5 +205,5 @@ When syncing Securo from upstream:
 - Data directory is owned by UID/GID `1000`; the upstream entrypoint only chowns `/home/node`, so `run.sh` prepares `/data/trilium-data` itself
 - `run.sh` re-enters the upstream `start-docker.sh` instead of running `node ./main.mjs`, so the `USER_UID`/`USER_GID` remap and privilege drop stay upstream's responsibility — **re-check `apps/server/start-docker.sh` on every sync**
 - The image `ENV TRILIUM_DATA_DIR` must stay in place: the upstream `docker_healthcheck.sh` reads `$TRILIUM_DATA_DIR/healthcheck-url`, and `run.sh` relies on the same location
-- Config precedence is env > `config.ini` > defaults, so add-on options are exported as env vars (`TRILIUM_GENERAL_*`, `TRILIUM_NETWORK_*`, `TRILIUM_LOGGING_*`). Re-check the env-var names in `apps/server/src/services/config.ts` when syncing
+- Config precedence is env > `config.ini` > defaults, so add-on options are exported as env vars (`TRILIUM_GENERAL_*`, `TRILIUM_NETWORK_*`, `TRILIUM_LOGGING_*`, `TRILIUM_SECURITY_*`). Re-check the env-var names in `apps/server/src/services/config.ts` when syncing
 - On update: bump `BUILD_FROM` + `BUILD_VERSION` in `trilium/Dockerfile`, `version` in `trilium/config.yaml`, and `updater.json`

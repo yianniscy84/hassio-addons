@@ -2,7 +2,7 @@ name: "Trilium"
 description: >-
   Hierarchical note-taking server with rich text, Markdown, code and canvas
   notes, full-text search, revisions, and the ETAPI for automation.
-version: "0.108.0-ha"
+version: "0.108.0-ha1"
 slug: "trilium"
 init: false
 arch:
@@ -21,7 +21,7 @@ watchdog: "http://[HOST]:[PORT:8080]/"
 panel_icon: mdi:notebook-outline
 panel_title: "Trilium"
 url: "https://github.com/TriliumNext/Trilium"
-backup: hot
+backup: cold
 stage: stable
 
 options:
@@ -30,6 +30,8 @@ options:
   log_retention_days: 90
   read_only: false
   trusted_reverse_proxy: ""
+  TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED: false
+  TRILIUM_SECURITY_SQL_CONSOLE_ENABLED: false
 
 schema:
   instance_name: str?
@@ -37,3 +39,5 @@ schema:
   log_retention_days: int(1,3650)?
   read_only: bool?
   trusted_reverse_proxy: str?
+  TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED: bool?
+  TRILIUM_SECURITY_SQL_CONSOLE_ENABLED: bool?
