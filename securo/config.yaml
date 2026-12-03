@@ -2,7 +2,7 @@ name: "Securo"
 description: >-
   Self-hosted personal finance manager. Multi-account tracking,
   transaction imports, bank sync, budgets, goals, reports, and optional MCP
-version: "0.23.0-ha"
+version: "0.24.0-ha"
 slug: "securo"
 init: false
 arch:
@@ -34,6 +34,7 @@ options:
   secret_key: ""
   frontend_url: ""
   debug: false
+  trusted_proxy_hops: 1
   db_password: "postgres"
   pluggy_client_id: ""
   pluggy_client_secret: ""
@@ -79,6 +80,7 @@ schema:
   secret_key: str
   frontend_url: str
   debug: bool
+  trusted_proxy_hops: int
   db_password: str
   pluggy_client_id: str
   pluggy_client_secret: str

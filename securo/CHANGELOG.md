@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.24.0-ha
+
+- Sync with upstream Securo v0.24.0 (from v0.23.0)
+- Upstream: Reimbursement & split-expense linking on transactions, workspace invitations, asset precision improvements, and managed-instance operator/assistant controls
+- Upstream: New Alembic migrations 136–148 (`user_quotas`, `user_external_reference`, `workspace_status`, `account_module_limits`, `quota_excess_date`, `assistant_message_quota`, `account_suspension`, `user_closing_on`, `asset_value_amount_precision`, `asset_quantity_precision`, `agent_managed_assistant`, `workspace_invitations`, `reimbursement_allocations`)
+- Addon: Re-applied Patch `0002` (transaction fingerprint stability without `account_uid`, configurable `enable_banking_history_days: 999`)
+- Addon: Patch `0003` (`enable_banking.py`): Check `_needs_present_user` before treating HTTP `401` on data endpoints as `SessionExpiredError`, preventing background PSU-header refusals from permanently marking Enable Banking connections as `expired`, and add `WARNING`-level logging on `401`/`410` and terminal session statuses
+- Addon: Added `trusted_proxy_hops` option (default `1` for bundled Nginx) and exported `TRUSTED_PROXY_HOPS` in `run.sh` so manual browser syncs preserve `Psu-Ip-Address`
+- Addon: Regenerated backend `uv.lock` with `fastembed` excluded for Alpine musl compatibility and upstream `pip>=26.0` dependency
+
+## 0.23.0-ha1
+
+- Addon: Patch `0003` (`enable_banking.py`): Check `_needs_present_user` before treating HTTP `401` on data endpoints as `SessionExpiredError`, preventing background PSU-header refusals from permanently marking Enable Banking connections as `expired`
+- Addon: Patch `0003`: Add `WARNING`-level logging of Enable Banking `401`/`410` response bodies and terminal session statuses to diagnose bank-side revocations vs. authorization errors
+- Addon: Add `trusted_proxy_hops` option (default `1` for bundled Nginx) and export `TRUSTED_PROXY_HOPS` in `run.sh` so manual browser syncs preserve `Psu-Ip-Address`
+
 ## 0.23.0-ha
 
 - Sync with upstream Securo v0.23.0 (from v0.21.0)

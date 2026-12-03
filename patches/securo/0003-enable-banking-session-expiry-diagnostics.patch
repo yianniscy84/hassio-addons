@@ -1,0 +1,77 @@
+diff --git a/backend/app/providers/enable_banking.py b/backend/app/providers/enable_banking.py
+index 2d8b64d..c0f10ac 100644
+--- a/backend/app/providers/enable_banking.py
++++ b/backend/app/providers/enable_banking.py
+@@ -771,10 +771,6 @@ class EnableBankingProvider(BankProvider):
+             resp = await client.request(
+                 method, path, params=params, json=json_body, headers=psu_headers or None
+             )
+-        if resp.status_code in (401, 410):
+-            raise SessionExpiredError(
+-                f"Enable Banking returned {resp.status_code} for {path}"
+-            )
+         if resp.status_code >= 400:
+             # Kept out of the exception text, which the connections API
+             # returns to clients; still available when debugging a failure.
+@@ -823,6 +819,14 @@ class EnableBankingProvider(BankProvider):
+                 "present. Sync this connection from Securo to refresh it.",
+                 code="psu_present_required",
+             )
++        if resp.status_code in (401, 410):
++            logger.warning(
++                "Enable Banking %s %s → %s (session expired/unauthorized): %s",
++                method, path, resp.status_code, resp.text[:300],
++            )
++            raise SessionExpiredError(
++                f"Enable Banking returned {resp.status_code} for {path}"
++            )
+         if resp.status_code >= 400:
+             raise httpx.HTTPStatusError(
+                 f"Enable Banking {method} {path} → {resp.status_code}",
+@@ -1186,6 +1190,12 @@ class EnableBankingProvider(BankProvider):
+         # accounts forever.
+         status = (data.get("status") or "").upper()
+         if status in TERMINAL_SESSION_STATUSES:
++            logger.warning(
++                "Enable Banking session %s has terminal status %s (valid_until=%s)",
++                session_id,
++                status,
++                (data.get("access") or {}).get("valid_until"),
++            )
+             raise SessionExpiredError(f"Enable Banking session is {status}")
+         uids = self._account_uids(data)
+         # EB keys each account by a uid scoped to this session; the
+diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test_providers_enable_banking.py
+index 47674d1..b5b8171 100644
+--- a/backend/tests/test_providers_enable_banking.py
++++ b/backend/tests/test_providers_enable_banking.py
+@@ -2398,3 +2398,29 @@ async def test_get_transactions_cancelled_entry_keeps_its_slot(eb_keys):
+     assert [t.status for t in after] == ["pending"]
+     assert after[0].external_id == before[1].external_id
+     assert provider.cancelled_transaction_ids == {"acc-1": {before[0].external_id}}
++
++
++@pytest.mark.asyncio
++async def test_get_accounts_401_psu_header_required_does_not_expire_session(eb_keys):
++    """A 401 caused by missing PSU headers on a background data request must
++    surface as psu_present_required, not SessionExpiredError."""
++    provider = EnableBankingProvider()
++
++    def handler(request: httpx.Request) -> httpx.Response:
++        if request.url.path == "/sessions/sess-x":
++            return httpx.Response(200, json={
++                "session_id": "sess-x",
++                "status": "AUTHORIZED",
++                "accounts_data": [{"uid": "acc-1"}],
++            })
++        if request.url.path == "/accounts/acc-1/details":
++            return httpx.Response(
++                401,
++                json={"code": 401, "error": "PSU_HEADER_NOT_PROVIDED"},
++            )
++        raise AssertionError(f"unexpected path {request.url.path}")
++
++    with _patch_client(provider, handler):
++        with pytest.raises(ProviderUserActionRequired) as exc_info:
++            await provider.get_accounts({"session_id": "sess-x"})
++        assert exc_info.value.code == "psu_present_required"

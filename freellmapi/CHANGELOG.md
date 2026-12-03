@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.62-ha
+
+- Sync with upstream FreeLLMAPI v0.16.62 (from v0.16.49)
+- Parallel tool call fix for streamed chunks on `/v1/responses`, `/v1/messages`, Gemini, and Ollama endpoints
+- Context compression fixes for repeated file reads and partial reads
+- Clearer paused-key status and countdown when keys hit provider free limits, plus safer streaming keep-alive
+- New Playground reasoning effort/thinking budget controls, `/v1` bare base URL chat routing, and expanded provider/model routes (Puter, BlazeAPI, Apify, Roboflow CLIP)
+
 ## 0.16.49-ha
 
 - Sync with upstream FreeLLMAPI v0.16.49 (from v0.16.37)

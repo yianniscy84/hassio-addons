@@ -27,6 +27,10 @@ if [ -z "${FRONTEND_URL}" ]; then
 fi
 
 DEBUG=$(bashio::config 'debug')
+TRUSTED_PROXY_HOPS=$(bashio::config 'trusted_proxy_hops')
+if [ -z "${TRUSTED_PROXY_HOPS}" ]; then
+    TRUSTED_PROXY_HOPS="1"
+fi
 DB_PASSWORD=$(bashio::config 'db_password')
 
 # Bank sync
@@ -87,6 +91,7 @@ fi
 export SECRET_KEY
 export FRONTEND_URL
 export DEBUG
+export TRUSTED_PROXY_HOPS
 export DATABASE_URL="postgresql+asyncpg://postgres:${DB_PASSWORD}@localhost:5432/securo"
 export REDIS_URL="redis://localhost:6379/0"
 

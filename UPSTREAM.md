@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.23.0 | 0.23.0-ha | 2026-11-27 |
+| `securo/` | v0.24.0 | 0.24.0-ha | 2026-12-04 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -31,7 +31,7 @@ The OmniRoute test add-on (`omniroute-test/`) was removed on 2026-10-17; `omniro
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `memos/` | 26.11.2 | 26.11.2-ha | 2026-11-27 |
+| `memos/` | 26.11.3 | 26.11.3-ha | 2026-12-04 |
 
 The memos add-on wraps the pre-built `neosmemo/memos` image. Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -47,7 +47,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.49 | 0.16.49-ha | 2026-11-27 |
+| `freellmapi/` | v0.16.62 | 0.16.62-ha | 2026-12-04 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -63,7 +63,7 @@ The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `postiz/` | v2.26.0 | 2.26.0-ha | 2026-11-17 |
+| `postiz/` | v2.26.1 | 2.26.1-ha | 2026-12-04 |
 
 The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -98,6 +98,7 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 | Patch File | Upstream PR / Fork Branch | Target Files | Status |
 |---|---|---|---|
 | [`patches/securo/0002-enable-banking-connection-fingerprint-history.patch`](patches/securo/0002-enable-banking-connection-fingerprint-history.patch) | add-on only (no upstream PR) | `backend/app/core/config.py`<br>`backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
+| [`patches/securo/0003-enable-banking-session-expiry-diagnostics.patch`](patches/securo/0003-enable-banking-session-expiry-diagnostics.patch) | add-on only (no upstream PR) | `backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
 
 ### Merged Upstream (PR #1106 in v0.16.5, PR #1224 in v0.22.0)
 

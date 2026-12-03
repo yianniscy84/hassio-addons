@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/gitroomhq/postiz-app:v2.26.0
+ARG BUILD_FROM=ghcr.io/gitroomhq/postiz-app:v2.26.1
 
 # ============================================================================
 # Runtime — based on official Postiz image (Debian Bookworm)
@@ -36,7 +36,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=2.26.0-ha
+ARG BUILD_VERSION=2.26.1-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

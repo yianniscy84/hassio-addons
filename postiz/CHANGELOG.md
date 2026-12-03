@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.26.1-ha
+
+- Sync with upstream Postiz v2.26.1 (from v2.26.0)
+- Security: Addresses upstream security advisories (PSA-2026-AD91TP and related advisories)
+
 ## 2.26.0-ha
 
 - Sync with upstream Postiz v2.26.0 (from v2.25.3)

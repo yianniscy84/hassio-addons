@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.11.3-ha
+
+- Sync with upstream Memos 26.11.3 (from 26.11.2)
+- AI tag suggestions in the composer when a text generation provider is configured
+- Shared Space timeline and right-click memo actions menu
+- Improvements to AI provider setup, calendar, snippets, and SSO sign-in
+
 ## 26.11.2-ha
 
 - Sync with upstream Memos 26.11.2 (from 26.11.1)
