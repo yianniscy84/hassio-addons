@@ -1,0 +1,52 @@
+name: "Calibre-Web-Automated"
+description: >-
+  Self-hosted e-book library and automated ingestion server combining
+  Calibre-Web with automatic conversion, metadata enforcement, and
+  Kobo/KOReader sync.
+version: "4.0.8-ha"
+slug: "calibre-web-automated"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  8083/tcp: 8083
+ports_description:
+  8083/tcp: "Calibre-Web-Automated web interface, OPDS, and Kobo/KOReader sync"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:8083]/"
+watchdog: "http://[HOST]:[PORT:8083]/"
+panel_icon: mdi:bookshelf
+panel_title: "Calibre-Web-Automated"
+url: "https://github.com/crocodilestick/Calibre-Web-Automated"
+backup: hot
+stage: stable
+
+options:
+  library_path: "/data/calibre-library"
+  ingest_path: "/data/cwa-book-ingest"
+  timezone: ""
+  puid: 1000
+  pgid: 1000
+  network_share_mode: false
+  disable_library_automount: false
+  hardcover_token: ""
+
+schema:
+  library_path: str?
+  ingest_path: str?
+  timezone: str?
+  puid: int?
+  pgid: int?
+  network_share_mode: bool?
+  disable_library_automount: bool?
+  hardcover_token: password?
