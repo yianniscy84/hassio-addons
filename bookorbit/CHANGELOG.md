@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.11.0-ha1
+
+- Log the auto-generated `SETUP_BOOTSTRAP_TOKEN` on startup so users can retrieve the first-run setup token from the app logs.
+- Add optional `setup_bootstrap_token` configuration option.
+
 ## 3.11.0-ha
 
 - Initial release of the BookOrbit Home Assistant OS app.

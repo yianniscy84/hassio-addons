@@ -95,7 +95,7 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `bookorbit/` | v3.11.0 | 3.11.0-ha | 2026-12-05 |
+| `bookorbit/` | v3.11.0 | 3.11.0-ha1 | 2026-12-05 |
 
 The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 

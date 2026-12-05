@@ -8,7 +8,7 @@ set -e
 CONFIG_PATH=/data/options.json
 
 if [ ! -f "${CONFIG_PATH}" ]; then
-    echo '{"app_url":"","books_path":"/data/books","database_url":"","disable_local_auth":false,"log_level":"info"}' > "${CONFIG_PATH}"
+    echo '{"app_url":"","books_path":"/data/books","database_url":"","setup_bootstrap_token":"","disable_local_auth":false,"log_level":"info"}' > "${CONFIG_PATH}"
 fi
 
 # ----------------------------------------------------------------------------
@@ -17,6 +17,7 @@ fi
 APP_URL_OPT=$(bashio::config 'app_url')
 BOOKS_PATH=$(bashio::config 'books_path')
 DATABASE_URL_OPT=$(bashio::config 'database_url')
+SETUP_TOKEN_OPT=$(bashio::config 'setup_bootstrap_token')
 DISABLE_LOCAL_AUTH=$(bashio::config 'disable_local_auth')
 LOG_LEVEL=$(bashio::config 'log_level')
 
@@ -44,7 +45,14 @@ ensure_secret() {
 }
 
 ensure_secret JWT_SECRET jwt_secret
-ensure_secret SETUP_BOOTSTRAP_TOKEN setup_bootstrap_token
+if [ -n "${SETUP_TOKEN_OPT}" ]; then
+    export SETUP_BOOTSTRAP_TOKEN="${SETUP_TOKEN_OPT}"
+    echo -n "${SETUP_TOKEN_OPT}" > "${SECRETS_DIR}/setup_bootstrap_token"
+    chmod 600 "${SECRETS_DIR}/setup_bootstrap_token"
+else
+    ensure_secret SETUP_BOOTSTRAP_TOKEN setup_bootstrap_token
+    bashio::log.info "Initial setup token (for first-run admin setup): ${SETUP_BOOTSTRAP_TOKEN}"
+fi
 ensure_secret EMAIL_ENCRYPTION_KEY email_encryption_key
 ensure_secret MIGRATION_ENCRYPTION_KEY migration_encryption_key
 ensure_secret BOOK_REQUEST_ENCRYPTION_KEY book_request_encryption_key

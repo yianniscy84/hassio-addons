@@ -3,7 +3,7 @@ description: >-
   Self-hosted library management and reading platform for ebooks, PDFs,
   audiobooks, and comics with EPUB/PDF/CBZ readers, Kobo/KOReader sync,
   and OPDS support.
-version: "3.11.0-ha"
+version: "3.11.0-ha1"
 slug: "bookorbit"
 init: false
 arch:
@@ -32,6 +32,7 @@ options:
   app_url: ""
   books_path: "/data/books"
   database_url: ""
+  setup_bootstrap_token: ""
   disable_local_auth: false
   log_level: "info"
 
@@ -39,5 +40,6 @@ schema:
   app_url: str?
   books_path: str?
   database_url: password?
+  setup_bootstrap_token: password?
   disable_local_auth: bool?
   log_level: list(debug|info|warn|error)?

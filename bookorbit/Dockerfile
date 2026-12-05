@@ -30,7 +30,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=3.11.0-ha
+ARG BUILD_VERSION=3.11.0-ha1
 ARG BUILD_ARCH=amd64
 
 LABEL \
@@ -45,7 +45,7 @@ RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
 # Persistent data directory + default options.json for standalone runs
 RUN mkdir -p /data/books /data/covers /data/book-bucket /tmp \
     && chown -R node:node /data /tmp \
-    && echo '{"app_url":"","books_path":"/data/books","database_url":"","disable_local_auth":false,"log_level":"info"}' > /data/options.json
+    && echo '{"app_url":"","books_path":"/data/books","database_url":"","setup_bootstrap_token":"","disable_local_auth":false,"log_level":"info"}' > /data/options.json
 
 # PostgreSQL runtime prerequisites
 RUN mkdir -p /run/postgresql \
