@@ -30,7 +30,6 @@ ADDONS = {
     "vaultwarden": "dani-garcia/vaultwarden",
     "audiobookshelf": "advplyr/audiobookshelf",
     "trilium": "TriliumNext/Trilium",
-    "calibre-web-automated": "crocodilestick/Calibre-Web-Automated",
 }
 
 

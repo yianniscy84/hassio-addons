@@ -91,14 +91,6 @@ The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.
 
 The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
-### Calibre-Web-Automated (crocodilestick/Calibre-Web-Automated)
-
-| Addon | Upstream Version | Addon Version | Last Synced |
-|-------|-----------------|---------------|-------------|
-| `calibre-web-automated/` | v4.0.8 | 4.0.8-ha | 2026-12-05 |
-
-The calibre-web-automated add-on wraps the pre-built `crocodilestick/calibre-web-automated` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
-
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -140,7 +132,6 @@ When syncing Securo from upstream:
 - https://github.com/tashfeenahmed/freellmapi
 - https://github.com/coollabsio/shoutrrr
 - https://github.com/TriliumNext/Trilium
-- https://github.com/crocodilestick/Calibre-Web-Automated
 
 ## Sync Notes
 
@@ -217,14 +208,3 @@ When syncing Securo from upstream:
 - The image `ENV TRILIUM_DATA_DIR` must stay in place: the upstream `docker_healthcheck.sh` reads `$TRILIUM_DATA_DIR/healthcheck-url`, and `run.sh` relies on the same location
 - Config precedence is env > `config.ini` > defaults, so add-on options are exported as env vars (`TRILIUM_GENERAL_*`, `TRILIUM_NETWORK_*`, `TRILIUM_LOGGING_*`, `TRILIUM_SECURITY_*`). Re-check the env-var names in `apps/server/src/services/config.ts` when syncing
 - On update: bump `BUILD_FROM` + `BUILD_VERSION` in `trilium/Dockerfile`, `version` in `trilium/config.yaml`, and `updater.json`
-
-### Calibre-Web-Automated
-
-- Uses the pre-built `crocodilestick/calibre-web-automated` image (pinned tag, not built from source; amd64 + aarch64)
-- Upstream is based on `ghcr.io/linuxserver/baseimage-ubuntu:noble` with s6-overlay v3 (`/init`) managing `cwa-init`, `svc-calibre-web-automated`, `cwa-ingest-service`, `metadata-change-detector`, and related services
-- HAOS-specific files maintained in this repo:
-  - `calibre-web-automated/run.sh` — entry script (bashio options → env, `/data` symlinks for `/config`, `/calibre-library`, `/cwa-book-ingest`, handoff via `exec /init`)
-  - `calibre-web-automated/config.yaml` — addon manifest (`init: false`, port 8083, `media`/`share` rw mounts, options, schema)
-  - `calibre-web-automated/Dockerfile` — extends the official image with `bashio_stub.sh`, `with-contenv` fallback, and `/usr/bin/bashio` wrapper
-- No ingress: direct port 8083 only (`http://[HOST]:[PORT:8083]/`)
-- On update: bump `BUILD_FROM` + `BUILD_VERSION` in `calibre-web-automated/Dockerfile`, `version` in `calibre-web-automated/config.yaml`, and `updater.json`

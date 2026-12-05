@@ -57,7 +57,6 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Vaultwarden**](vaultwarden/) | ![Vaultwarden Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fvaultwarden%2Fconfig.yaml&color=brightgreen&style=flat-square) | Lightweight Bitwarden-compatible password manager written in Rust, including Web Vault, WebSocket notifications, Bitwarden Send, and multi-client sync. |
 | [**Audiobookshelf**](audiobookshelf/) | ![Audiobookshelf Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Faudiobookshelf%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted audiobook and podcast server with streaming, chapter navigation, progress syncing, and mobile apps. |
 | [**Trilium**](trilium/) | ![Trilium Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ftrilium%2Fconfig.yaml&color=brightgreen&style=flat-square) | Hierarchical note-taking server with rich text, Markdown, code notes, full-text search, revisions, and an ETAPI. |
-| [**Calibre-Web-Automated**](calibre-web-automated/) | ![Calibre-Web-Automated Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fcalibre-web-automated%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted e-book library and automated ingestion server with conversion, metadata enforcement, and Kobo/KOReader sync. |
 
 ---
 
@@ -231,29 +230,12 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
-### [Calibre-Web-Automated](calibre-web-automated/)
-
-<p align="center">
-  <img src="calibre-web-automated/icon.png" alt="Calibre-Web-Automated Logo" width="90">
-</p>
-
-**Calibre-Web-Automated** is a self-hosted e-book library and automated ingestion server combining Calibre-Web with automatic conversion, metadata enforcement, and Kobo/KOReader sync.
-
-- **Automated Book Ingestion**: Drop EPUB, PDF, MOBI, AZW3, or CBZ files into the ingest folder for automatic conversion and import into your library.
-- **Format Conversion & Kepubify**: Built-in Calibre `ebook-convert` and `kepubify` support.
-- **Kobo & KOReader Sync**: Native Kobo sync endpoint and bundled KOReader sync plugin.
-- **OPDS & In-Browser Reader**: Read e-books directly in the browser or via any OPDS-compatible reader app.
-
-> Upstream project: [crocodilestick/Calibre-Web-Automated](https://github.com/crocodilestick/Calibre-Web-Automated) | [Documentation](calibre-web-automated/DOCS.md)
-
----
-
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [Calibre-Web-Automated Docs](calibre-web-automated/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version
