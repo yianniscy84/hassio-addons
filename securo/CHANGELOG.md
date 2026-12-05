@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.25.0-ha
+
+- Sync with upstream Securo v0.25.0 (from v0.24.0)
+- Upstream: New Alembic migrations 149–156 (`agent_message_attachments`, `workspace_voice_input_settings`, `agent_conversation_last_read`, `agent_mcp_servers`, `agent_routines`, `agent_routine_tools`, `agent_memory`, `workspace_onboarding`)
+- App: Re-applied Patch `0002` (transaction fingerprint stability without `account_uid`, configurable `enable_banking_history_days: 999`) and Patch `0003` (`enable_banking.py` session expiry diagnostics and `_needs_present_user` guard)
+- App: Updated `nginx.conf` `/static/` location with `include /etc/nginx/mime.types;` and `types { text/javascript mjs; }` so PDF.js `.mjs` workers serve as `text/javascript`
+- App: Regenerated backend `uv.lock` with `fastembed` excluded for Alpine musl compatibility
+
 ## 0.24.0-ha
 
 - Sync with upstream Securo v0.24.0 (from v0.23.0)

@@ -2,7 +2,7 @@ name: "Securo"
 description: >-
   Self-hosted personal finance manager. Multi-account tracking,
   transaction imports, bank sync, budgets, goals, reports, and optional MCP
-version: "0.24.0-ha"
+version: "0.25.0-ha"
 slug: "securo"
 init: false
 arch:

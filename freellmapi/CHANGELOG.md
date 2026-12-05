@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.65-ha
+
+- Sync with upstream FreeLLMAPI v0.16.65 (from v0.16.62)
+- New: Qwen4 35B A3B text chat on the native Puter adapter (pinned to the tested Infron route) and AI Horde support (v0.16.65)
+- New: 768-dimensional Nomic text embeddings on Apify Free accounts and native Puter support for Qwen3.8 Max 0902 and Kimi K3.1 Pro Highspeed (v0.16.63)
+- New: Image editing support on `POST /v1/images/generations` for Cloudflare FLUX.2 and AI Horde, plus `response_format` (`url` / `b64_json`) fix (v0.16.64)
+- Fixes: Startup resilience for keyless custom providers, `/v1/providers` status alignment with `/v1/models`, Puter stream timeout handling, invalid-key/403 failover routing, Ollama `/api/generate` `options.stop` & image forwarding, and idle log cleanup
+- Security: Media response size limits, `IMAGE_NORMALIZE_MAX_PIXELS` decode limit (default 64 MP), and SSRF protection blocking loopback/private image URLs
+
 ## 0.16.62-ha
 
 - Sync with upstream FreeLLMAPI v0.16.62 (from v0.16.49)

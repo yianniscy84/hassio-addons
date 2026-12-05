@@ -939,7 +939,7 @@ async def test_get_transactions_initial_fetch_reads_every_page(eb_keys):
     assert requests[2].url.params["continuation_key"] == "page-3"
     assert [r.url.params.get("strategy") for r in requests] == ["longest"] * 3
     assert {r.url.params["date_from"] for r in requests} == {
-        (_utc_today() - timedelta(days=INITIAL_HISTORY_DAYS - 1)).isoformat()
+        (_utc_today() - timedelta(days=max(INITIAL_HISTORY_DAYS, get_settings().enable_banking_history_days) - 1)).isoformat()
     }
     assert len(transactions) == 3
     assert provider.truncated_account_ids == set()
@@ -1019,7 +1019,7 @@ async def test_get_transactions_initial_fetch_falls_back_when_longest_is_refused
         transactions = await provider.get_transactions(_CREDENTIALS, "acc-1")
 
     assert [r.url.params.get("strategy") for r in requests] == ["longest", None]
-    assert _span_days(requests[1]) == DEFAULT_HISTORY_DAYS
+    assert _span_days(requests[1]) == get_settings().enable_banking_history_days
     assert len(transactions) == 1
 
 
@@ -1050,7 +1050,7 @@ async def test_get_transactions_initial_fetch_falls_back_when_the_strategy_is_re
 
     assert transactions == []
     assert [r.url.params.get("strategy") for r in requests] == ["longest", None]
-    assert _span_days(requests[1]) == DEFAULT_HISTORY_DAYS
+    assert _span_days(requests[1]) == get_settings().enable_banking_history_days
 
 
 @pytest.mark.parametrize("status", [408, 503])
@@ -1131,7 +1131,7 @@ async def test_get_transactions_retries_shorter_window_on_wrong_period(eb_keys):
         transactions = await provider.get_transactions(_CREDENTIALS, "acc-1")
 
     assert [_span_days(r) for r in requests] == [
-        DEFAULT_HISTORY_DAYS,
+        get_settings().enable_banking_history_days,
         FALLBACK_HISTORY_DAYS,
     ]
     expected_id = _entry_reference_external_id(

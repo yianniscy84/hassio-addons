@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.24.0 | 0.24.0-ha | 2026-12-04 |
+| `securo/` | v0.25.0 | 0.25.0-ha | 2026-12-05 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -47,7 +47,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.62 | 0.16.62-ha | 2026-12-04 |
+| `freellmapi/` | v0.16.65 | 0.16.65-ha | 2026-12-05 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
