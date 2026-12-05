@@ -91,6 +91,14 @@ The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.
 
 The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
+### BookOrbit (bookorbit/bookorbit)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `bookorbit/` | v3.11.0 | 3.11.0-ha | 2026-12-05 |
+
+The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -132,6 +140,7 @@ When syncing Securo from upstream:
 - https://github.com/tashfeenahmed/freellmapi
 - https://github.com/coollabsio/shoutrrr
 - https://github.com/TriliumNext/Trilium
+- https://github.com/bookorbit/bookorbit
 
 ## Sync Notes
 
@@ -208,3 +217,10 @@ When syncing Securo from upstream:
 - The image `ENV TRILIUM_DATA_DIR` must stay in place: the upstream `docker_healthcheck.sh` reads `$TRILIUM_DATA_DIR/healthcheck-url`, and `run.sh` relies on the same location
 - Config precedence is env > `config.ini` > defaults, so add-on options are exported as env vars (`TRILIUM_GENERAL_*`, `TRILIUM_NETWORK_*`, `TRILIUM_LOGGING_*`, `TRILIUM_SECURITY_*`). Re-check the env-var names in `apps/server/src/services/config.ts` when syncing
 - On update: bump `BUILD_FROM` + `BUILD_VERSION` in `trilium/Dockerfile`, `version` in `trilium/config.yaml`, and `updater.json`
+
+### BookOrbit
+
+- Uses the pre-built `ghcr.io/bookorbit/bookorbit` image (pinned tag without leading `v`, amd64 + aarch64)
+- Bundles PostgreSQL 18 + `postgresql18-contrib` + `postgresql-pgvector` on Alpine 3.24 in `/data/postgres` (or uses external `database_url`)
+- `run.sh` sets `BOOKORBIT_FIX_PERMISSIONS=false` so upstream `entrypoint.sh` does not `chown -R` `/data/postgres`
+- On update: bump `BUILD_FROM` + `BUILD_VERSION` in `bookorbit/Dockerfile`, `version` in `bookorbit/config.yaml`, and `updater.json`

@@ -30,6 +30,7 @@ ADDONS = {
     "vaultwarden": "dani-garcia/vaultwarden",
     "audiobookshelf": "advplyr/audiobookshelf",
     "trilium": "TriliumNext/Trilium",
+    "bookorbit": "bookorbit/bookorbit",
 }
 
 

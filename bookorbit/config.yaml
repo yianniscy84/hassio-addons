@@ -1,0 +1,43 @@
+name: "BookOrbit"
+description: >-
+  Self-hosted library management and reading platform for ebooks, PDFs,
+  audiobooks, and comics with EPUB/PDF/CBZ readers, Kobo/KOReader sync,
+  and OPDS support.
+version: "3.11.0-ha"
+slug: "bookorbit"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: "BookOrbit web interface, API, and OPDS"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:3000]/"
+panel_icon: mdi:book-open-page-variant
+panel_title: "BookOrbit"
+backup: hot
+stage: stable
+
+options:
+  app_url: ""
+  books_path: "/data/books"
+  database_url: ""
+  disable_local_auth: false
+  log_level: "info"
+
+schema:
+  app_url: str?
+  books_path: str?
+  database_url: password?
+  disable_local_auth: bool?
+  log_level: list(debug|info|warn|error)?

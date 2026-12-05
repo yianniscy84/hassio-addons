@@ -57,6 +57,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Vaultwarden**](vaultwarden/) | ![Vaultwarden Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fvaultwarden%2Fconfig.yaml&color=brightgreen&style=flat-square) | Lightweight Bitwarden-compatible password manager written in Rust, including Web Vault, WebSocket notifications, Bitwarden Send, and multi-client sync. |
 | [**Audiobookshelf**](audiobookshelf/) | ![Audiobookshelf Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Faudiobookshelf%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted audiobook and podcast server with streaming, chapter navigation, progress syncing, and mobile apps. |
 | [**Trilium**](trilium/) | ![Trilium Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ftrilium%2Fconfig.yaml&color=brightgreen&style=flat-square) | Hierarchical note-taking server with rich text, Markdown, code notes, full-text search, revisions, and an ETAPI. |
+| [**BookOrbit**](bookorbit/) | ![BookOrbit Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fbookorbit%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with Kobo/KOReader sync and OPDS. |
 
 ---
 
@@ -230,12 +231,28 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [BookOrbit](bookorbit/)
+
+<p align="center">
+  <img src="bookorbit/icon.png" alt="BookOrbit Logo" width="90">
+</p>
+
+**BookOrbit** is a self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics.
+
+- **Built-in Readers & Players**: Read EPUB, PDF, and CBZ/CBR files or listen to audiobooks directly in the browser.
+- **Kobo, KOReader & OPDS**: Native Kobo sync, KOReader sync, and OPDS feed support.
+- **Bundled PostgreSQL 18 + pgvector**: Works out of the box with zero external database setup, or connect your own PostgreSQL instance.
+
+> Upstream project: [bookorbit/bookorbit](https://github.com/bookorbit/bookorbit) | [Documentation](bookorbit/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version
