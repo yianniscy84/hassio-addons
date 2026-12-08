@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0-ha3
+
+- App: Restore `frontend/build/version.ts` and `frontend/build/check-pwa-precache.mjs` required by `vite.config.ts` and `npm run build`
+
 ## 0.25.0-ha2
 
 - Addon: Pin `Dockerfile` base images (`BUILD_FROM` and `backend-deps`) to `python:3.12-alpine3.23` so `postgresql16` packages remain available after `python:3.12-alpine` moved to Alpine 3.25
