@@ -1,4 +1,4 @@
-ARG BUILD_FROM=python:3.12-alpine
+ARG BUILD_FROM=python:3.12-alpine3.23
 
 # ============================================================================
 # Stage 1: Build frontend
@@ -16,7 +16,7 @@ RUN npm run build
 # ============================================================================
 # Stage 2: Backend dependencies
 # ============================================================================
-FROM python:3.12-alpine AS backend-deps
+FROM python:3.12-alpine3.23 AS backend-deps
 
 RUN apk add --no-cache \
     gcc \

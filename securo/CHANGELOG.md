@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0-ha2
+
+- Addon: Pin `Dockerfile` base images (`BUILD_FROM` and `backend-deps`) to `python:3.12-alpine3.23` so `postgresql16` packages remain available after `python:3.12-alpine` moved to Alpine 3.25
+
 ## 0.25.0-ha1
 
 - Addon: Persist auto-generated `SECRET_KEY` to `/data/secret_key` in `run.sh` when `secret_key` is unset in add-on options, preventing encrypted bank connection sessions (`session_id_enc`) and stored secrets from becoming undecryptable across add-on restarts and updates
