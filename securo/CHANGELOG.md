@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0-ha1
+
+- Addon: Persist auto-generated `SECRET_KEY` to `/data/secret_key` in `run.sh` when `secret_key` is unset in add-on options, preventing encrypted bank connection sessions (`session_id_enc`) and stored secrets from becoming undecryptable across add-on restarts and updates
+
 ## 0.25.0-ha
 
 - Sync with upstream Securo v0.25.0 (from v0.24.0)

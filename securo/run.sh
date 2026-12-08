@@ -17,7 +17,14 @@ fi
 # --------------------------------------------------------------------------
 SECRET_KEY=$(bashio::config 'secret_key')
 if [ -z "${SECRET_KEY}" ]; then
-    SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
+    SECRET_KEY_FILE="/data/secret_key"
+    if [ -f "${SECRET_KEY_FILE}" ]; then
+        SECRET_KEY=$(cat "${SECRET_KEY_FILE}")
+    else
+        SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_hex(32))")
+        echo -n "${SECRET_KEY}" > "${SECRET_KEY_FILE}"
+        chmod 600 "${SECRET_KEY_FILE}"
+    fi
 fi
 
 CONFIGURED_FRONTEND_URL=$(bashio::config 'frontend_url')
