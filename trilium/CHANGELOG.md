@@ -1,5 +1,10 @@
 # Changelog — Trilium Add-on
 
+## 0.108.1-ha
+
+- Sync with upstream TriliumNext v0.108.1 (`triliumnext/trilium:v0.108.1`)
+- Upstream: Mobile sync & protected notes fixes, Docker upgrade empty-document fix, freeze fixes, and two security fixes in shared notes and safe import
+
 ## 0.108.0-ha1
 
 - Add support for Trilium security configuration options:

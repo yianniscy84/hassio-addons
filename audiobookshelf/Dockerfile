@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/advplyr/audiobookshelf:2.38.0
+ARG BUILD_FROM=ghcr.io/advplyr/audiobookshelf:2.39.0
 
 # ============================================================================
 # Runtime — based on official Audiobookshelf Alpine image
@@ -22,7 +22,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=2.38.0-ha1
+ARG BUILD_VERSION=2.39.0-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

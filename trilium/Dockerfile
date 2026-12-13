@@ -1,4 +1,4 @@
-ARG BUILD_FROM=triliumnext/trilium:v0.108.0
+ARG BUILD_FROM=triliumnext/trilium:v0.108.1
 
 # ============================================================================
 # Runtime — based on the official TriliumNext image
@@ -26,7 +26,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=0.108.0-ha1
+ARG BUILD_VERSION=0.108.1-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

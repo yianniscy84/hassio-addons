@@ -45,10 +45,9 @@ diff --git a/backend/tests/test_providers_enable_banking.py b/backend/tests/test
 index 47674d1..b5b8171 100644
 --- a/backend/tests/test_providers_enable_banking.py
 +++ b/backend/tests/test_providers_enable_banking.py
-@@ -2398,3 +2398,29 @@ async def test_get_transactions_cancelled_entry_keeps_its_slot(eb_keys):
-     assert [t.status for t in after] == ["pending"]
-     assert after[0].external_id == before[1].external_id
-     assert provider.cancelled_transaction_ids == {"acc-1": {before[0].external_id}}
+@@ -2598,3 +2598,29 @@ async def test_get_accounts_...(eb_keys):
++    assert anon_fresh[0].account_fingerprint is None
++    assert anon_creds[ACCOUNT_DETAILS_KEY]["acc-1"]["account_fingerprint"] is None
 +
 +
 +@pytest.mark.asyncio

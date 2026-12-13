@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.55-ha
+
+- Sync with upstream OmniRoute v3.8.55 (from v3.8.54)
+- Upstream: 201 features, 660 bug fixes, and 20 performance improvements across provider integrations
+
 ## 3.8.54-ha
 
 - Sync with upstream OmniRoute v3.8.54 (from v3.8.53)

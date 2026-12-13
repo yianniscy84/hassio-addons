@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.12.0-ha
+
+- Sync with upstream BookOrbit v3.12.0 (`ghcr.io/bookorbit/bookorbit:3.12.0`)
+- Upstream: Shareable `.storyguide` files across copies and servers, queued story guides and read-alouds, and Guide Hub publishing
+
 ## 3.11.0-ha1
 
 - Log the auto-generated `SETUP_BOOTSTRAP_TOKEN` on startup so users can retrieve the first-run setup token from the app logs.

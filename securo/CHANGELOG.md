@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0-ha
+
+- Sync with upstream Securo v0.26.0 (from v0.25.0)
+- Upstream: Business-day recurring transactions with holiday calendars, auto-detected recurring subscriptions on cards, card bill paid status, debt payoff goals, custom portfolio benchmarks, and joint account deduplication
+- Addon: Preserved `fastembed` exclusion for Alpine musl, regenerated `uv.lock`, and re-applied Enable Banking patches (`0002`, `0003`)
+
 ## 0.25.0-ha3
 
 - App: Restore `frontend/build/version.ts` and `frontend/build/check-pwa-precache.mjs` required by `vite.config.ts` and `npm run build`

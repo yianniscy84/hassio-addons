@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.26.4-ha
+
+- Sync with upstream Postiz v2.26.4 (from v2.26.1)
+- Security: Upstream critical security update
+
 ## 2.26.1-ha
 
 - Sync with upstream Postiz v2.26.1 (from v2.26.0)

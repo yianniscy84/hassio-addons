@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.72-ha
+
+- Sync with upstream FreeLLMAPI v0.16.72 (from v0.16.65)
+- Upstream: New Cloudinary image generation and Nyckel sentiment classification providers, plus credential setup docs and fixes
+
 ## 0.16.65-ha
 
 - Sync with upstream FreeLLMAPI v0.16.65 (from v0.16.62)

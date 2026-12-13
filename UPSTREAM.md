@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.25.0 | 0.25.0-ha3 | 2026-12-05 |
+| `securo/` | v0.26.0 | 0.26.0-ha | 2026-12-13 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -23,7 +23,7 @@ The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is 
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `omniroute/` | v3.8.54 | 3.8.54-ha | 2026-11-21 |
+| `omniroute/` | v3.8.55 | 3.8.55-ha | 2026-12-13 |
 
 The OmniRoute test add-on (`omniroute-test/`) was removed on 2026-10-17; `omniroute/` is now the only tracked OmniRoute add-on and is validated directly via `docker build` + smoke test before release. Clones from upstream Git tags. Bump `OMNIROUTE_VERSION` in the Dockerfile to update.
 
@@ -47,7 +47,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.65 | 0.16.65-ha | 2026-12-05 |
+| `freellmapi/` | v0.16.72 | 0.16.72-ha | 2026-12-13 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -63,7 +63,7 @@ The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `postiz/` | v2.26.1 | 2.26.1-ha | 2026-12-04 |
+| `postiz/` | v2.26.4 | 2.26.4-ha | 2026-12-13 |
 
 The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -79,7 +79,7 @@ The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` im
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `audiobookshelf/` | v2.38.0 | 2.38.0-ha1 | 2026-11-27 |
+| `audiobookshelf/` | v2.39.0 | 2.39.0-ha | 2026-12-13 |
 
 The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.38.0` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -87,7 +87,7 @@ The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `trilium/` | v0.108.0 | 0.108.0-ha1 | 2026-11-29 |
+| `trilium/` | v0.108.1 | 0.108.1-ha | 2026-12-13 |
 
 The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -95,7 +95,7 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `bookorbit/` | v3.11.0 | 3.11.0-ha1 | 2026-12-05 |
+| `bookorbit/` | v3.12.0 | 3.12.0-ha | 2026-12-13 |
 
 The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 

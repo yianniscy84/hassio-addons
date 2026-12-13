@@ -1,5 +1,10 @@
 # Changelog — Audiobookshelf Add-on
 
+## 2.39.0-ha
+
+- Sync with upstream Audiobookshelf v2.39.0 (`ghcr.io/advplyr/audiobookshelf:2.39.0`)
+- Upstream: Podcast episode batch API endpoints, crash/upload/cache fixes, and access-control hardening
+
 ## 2.38.0-ha1
 
 - **Fix:** Fixed infinite spinning loading screen on web interface (`http://[HOST]:13378/`).

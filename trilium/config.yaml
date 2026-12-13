@@ -2,7 +2,7 @@ name: "Trilium"
 description: >-
   Hierarchical note-taking server with rich text, Markdown, code and canvas
   notes, full-text search, revisions, and the ETAPI for automation.
-version: "0.108.0-ha1"
+version: "0.108.1-ha"
 slug: "trilium"
 init: false
 arch:
