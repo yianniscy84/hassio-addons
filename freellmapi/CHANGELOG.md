@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.72-ha1
+
+- Fix: Switch `Dockerfile` package installation from `apt-get` to `apk add --no-cache` to match upstream `v0.16.72` migrating to an Alpine Linux base image
+
 ## 0.16.72-ha
 
 - Sync with upstream FreeLLMAPI v0.16.72 (from v0.16.65)
