@@ -32,6 +32,9 @@ ADDONS = {
     "trilium": "TriliumNext/Trilium",
     "bookorbit": "bookorbit/bookorbit",
     "prowlarr": "Prowlarr/Prowlarr",
+    "shelfmark": "calibrain/shelfmark",
+    "jackett": "Jackett/Jackett",
+    "flaresolverr": "FlareSolverr/FlareSolverr",
 }
 
 

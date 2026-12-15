@@ -107,6 +107,30 @@ The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64
 
 The prowlarr app packages the official `Prowlarr/Prowlarr` `linux-musl-core` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `PROWLARR_VERSION` + `BUILD_VERSION` in `prowlarr/Dockerfile` (and `version` in `prowlarr/config.yaml`, plus `prowlarr/updater.json`) to update.
 
+### Shelfmark (calibrain/shelfmark)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `shelfmark/` | v1.8.0 | 1.8.0-ha | 2026-12-15 |
+
+The shelfmark app wraps the pre-built `ghcr.io/calibrain/shelfmark` image (`amd64` + `aarch64`). Bump `BUILD_FROM` + `BUILD_VERSION` in `shelfmark/Dockerfile` (and `version` in `shelfmark/config.yaml`, plus `shelfmark/updater.json`) to update.
+
+### Jackett (Jackett/Jackett)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `jackett/` | v0.25.176 | 0.25.176-ha | 2026-12-15 |
+
+The jackett app packages the official `Jackett/Jackett` `LinuxMusl` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `JACKETT_VERSION` + `BUILD_VERSION` in `jackett/Dockerfile` (and `version` in `jackett/config.yaml`, plus `jackett/updater.json`) to update.
+
+### FlareSolverr (FlareSolverr/FlareSolverr)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `flaresolverr/` | v3.5.2 | 3.5.2-ha | 2026-12-15 |
+
+The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` image (`amd64` + `aarch64`). Bump `BUILD_FROM` + `BUILD_VERSION` in `flaresolverr/Dockerfile` (and `version` in `flaresolverr/config.yaml`, plus `flaresolverr/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo

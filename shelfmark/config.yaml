@@ -1,0 +1,50 @@
+name: "Shelfmark"
+description: >-
+  Self-hosted ebook and audiobook search and download manager with web UI,
+  universal metadata search, direct downloads with built-in Cloudflare bypass,
+  and Prowlarr/Jackett/download client integrations.
+version: "1.8.0-ha"
+slug: "shelfmark"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  8084/tcp: 8084
+ports_description:
+  8084/tcp: "Shelfmark web interface and API"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:8084]/"
+watchdog: "http://[HOST]:[PORT:8084]/api/health"
+panel_icon: mdi:bookshelf
+panel_title: "Shelfmark"
+url: "https://github.com/calibrain/shelfmark"
+backup: hot
+stage: stable
+
+options:
+  ingest_dir: "/data/books"
+  search_mode: "universal"
+  timezone: ""
+  puid: 0
+  pgid: 0
+  api_key: ""
+  use_cf_bypass: true
+
+schema:
+  ingest_dir: str?
+  search_mode: list(universal|direct)?
+  timezone: str?
+  puid: int(0,)?
+  pgid: int(0,)?
+  api_key: password?
+  use_cf_bypass: bool?

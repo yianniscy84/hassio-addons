@@ -59,6 +59,9 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Trilium**](trilium/) | ![Trilium Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ftrilium%2Fconfig.yaml&color=brightgreen&style=flat-square) | Hierarchical note-taking server with rich text, Markdown, code notes, full-text search, revisions, and an ETAPI. |
 | [**BookOrbit**](bookorbit/) | ![BookOrbit Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fbookorbit%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with Kobo/KOReader sync and OPDS. |
 | [**Prowlarr**](prowlarr/) | ![Prowlarr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fprowlarr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Indexer manager and proxy built on the `*arr` stack to integrate with Sonarr, Radarr, Lidarr, and Readarr. |
+| [**Shelfmark**](shelfmark/) | ![Shelfmark Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fshelfmark%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted ebook and audiobook search and download manager with universal search, built-in Cloudflare bypass, and download client integrations. |
+| [**Jackett**](jackett/) | ![Jackett Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fjackett%2Fconfig.yaml&color=brightgreen&style=flat-square) | API support for torrent trackers, translating queries into tracker-specific HTTP queries and returning Torznab results. |
+| [**FlareSolverr**](flaresolverr/) | ![FlareSolverr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fflaresolverr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless Chromium for Jackett, Prowlarr, and Shelfmark. |
 
 ---
 
@@ -264,12 +267,60 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [Shelfmark](shelfmark/)
+
+<p align="center">
+  <img src="shelfmark/icon.png" alt="Shelfmark Logo" width="90">
+</p>
+
+**Shelfmark** is a self-hosted ebook and audiobook search and download manager with a modern web interface.
+
+- **Universal & Direct Search**: Search across metadata providers (Hardcover, Open Library, Google Books) and Prowlarr/Jackett indexers or direct sources.
+- **Built-in Cloudflare Bypass**: Ships with the standard Shelfmark image including Chromium/SeleniumBase bypasser out of the box.
+- **Download Client & Library Integration**: Supports qBittorrent, SABnzbd, slskd, and direct handoff to `/data/books`, `/media`, or `/share`.
+
+> Upstream project: [calibrain/shelfmark](https://github.com/calibrain/shelfmark) | [Documentation](shelfmark/DOCS.md)
+
+---
+
+### [Jackett](jackett/)
+
+<p align="center">
+  <img src="jackett/icon.png" alt="Jackett Logo" width="90">
+</p>
+
+**Jackett** works as a proxy server that translates queries from apps (Shelfmark, Sonarr, Radarr, Lidarr, Readarr) into tracker-site-specific HTTP queries.
+
+- **Torznab API Proxy**: Unified Torznab feed endpoints and API key management for hundreds of public and private trackers.
+- **Lightweight Alpine Build**: Packages the official `Jackett/Jackett` `LinuxMusl` binaries on Alpine 3.21.
+- **Persistent `/data` Storage**: Configuration, indexer definitions, and logs are persisted under `/data/config`.
+
+> Upstream project: [Jackett/Jackett](https://github.com/Jackett/Jackett) | [Documentation](jackett/DOCS.md)
+
+---
+
+### [FlareSolverr](flaresolverr/)
+
+<p align="center">
+  <img src="flaresolverr/icon.png" alt="FlareSolverr Logo" width="90">
+</p>
+
+**FlareSolverr** is a proxy server to bypass Cloudflare and DDoS-GUARD protection using headless Chromium.
+
+- **Drop-in Solver Proxy**: Works seamlessly with Jackett, Prowlarr, and Shelfmark over HTTP (`POST /v1`).
+- **Unprivileged Chromium**: Runs headless Chromium as the non-root `flaresolverr` user under `dumb-init`.
+- **Configurable Browser Options**: Tune `log_level`, `log_html`, `disable_media`, `browser_wait_timeout`, `test_url`, and `proxy_url` from the HA UI.
+
+> Upstream project: [FlareSolverr/FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) | [Documentation](flaresolverr/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version

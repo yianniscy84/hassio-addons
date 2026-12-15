@@ -1,0 +1,44 @@
+name: "Jackett"
+description: >-
+  API support for your favorite torrent trackers. Translates queries from
+  apps (Shelfmark, Sonarr, Radarr, Lidarr, Readarr) into tracker-site-specific
+  HTTP queries and returns Torznab results.
+version: "0.25.176-ha"
+slug: "jackett"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  9117/tcp: 9117
+ports_description:
+  9117/tcp: "Jackett web interface and Torznab API"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:9117]/"
+watchdog: "http://[HOST]:[PORT:9117]/health"
+panel_icon: mdi:tshirt-crew
+panel_title: "Jackett"
+url: "https://github.com/Jackett/Jackett"
+backup: hot
+stage: stable
+
+options:
+  log_requests: false
+  tracing: false
+  ignore_ssl_errors: false
+  timezone: ""
+
+schema:
+  log_requests: bool?
+  tracing: bool?
+  ignore_ssl_errors: bool?
+  timezone: str?

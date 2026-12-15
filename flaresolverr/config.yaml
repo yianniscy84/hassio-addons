@@ -1,0 +1,44 @@
+name: "FlareSolverr"
+description: >-
+  Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless
+  Chromium for Jackett, Prowlarr, Shelfmark, and other self-hosted apps.
+version: "3.5.2-ha"
+slug: "flaresolverr"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  8191/tcp: 8191
+ports_description:
+  8191/tcp: "FlareSolverr HTTP API"
+host_network: false
+apparmor: true
+webui: "http://[HOST]:[PORT:8191]/"
+watchdog: "http://[HOST]:[PORT:8191]/health"
+panel_icon: mdi:shield-check
+panel_title: "FlareSolverr"
+url: "https://github.com/FlareSolverr/FlareSolverr"
+backup: hot
+stage: stable
+
+options:
+  log_level: "info"
+  log_html: false
+  disable_media: false
+  browser_wait_timeout: 1
+  test_url: "https://www.google.com"
+  proxy_url: ""
+  timezone: ""
+
+schema:
+  log_level: list(debug|info|warning|error)?
+  log_html: bool?
+  disable_media: bool?
+  browser_wait_timeout: int(1,)?
+  test_url: str?
+  proxy_url: str?
+  timezone: str?
