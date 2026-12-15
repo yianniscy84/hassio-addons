@@ -2,7 +2,7 @@ name: "FlareSolverr"
 description: >-
   Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless
   Chromium for Jackett, Prowlarr, Shelfmark, and other self-hosted apps.
-version: "3.5.2-ha"
+version: "3.5.2-ha1"
 slug: "flaresolverr"
 init: false
 arch:

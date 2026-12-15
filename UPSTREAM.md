@@ -127,7 +127,7 @@ The jackett app packages the official `Jackett/Jackett` `LinuxMusl` release tarb
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `flaresolverr/` | v3.5.2 | 3.5.2-ha | 2026-12-15 |
+| `flaresolverr/` | v3.5.2 | 3.5.2-ha1 | 2026-12-15 |
 
 The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` image (`amd64` + `aarch64`). Bump `BUILD_FROM` + `BUILD_VERSION` in `flaresolverr/Dockerfile` (and `version` in `flaresolverr/config.yaml`, plus `flaresolverr/updater.json`) to update.
 

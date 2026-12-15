@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.2-ha1
+
+- Fix Chromium startup failure (`cannot connect to chrome ... from chrome not reachable`) under Home Assistant OS by patching `undetected_chromedriver/dprocess.py` to use `DEVNULL` instead of `PIPE` in `_start_detached` (preventing `SIGPIPE` when the detached launcher process exits).
+
 ## 3.5.2-ha
 
 - Initial release of the FlareSolverr Home Assistant OS app.

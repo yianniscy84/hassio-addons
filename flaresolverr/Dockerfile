@@ -17,8 +17,13 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=3.5.2-ha
+ARG BUILD_VERSION=3.5.2-ha1
 ARG BUILD_ARCH=amd64
+
+# Fix undetected_chromedriver SIGPIPE under HAOS (/dev:ro mount):
+# _start_detached opens stdin/stdout/stderr as PIPE and immediately exits,
+# closing the pipe FDs and killing Chromium with SIGPIPE before DevTools starts.
+RUN sed -i 's/from subprocess import PIPE/from subprocess import DEVNULL/; s/stdin=PIPE, stdout=PIPE, stderr=PIPE/stdin=DEVNULL, stdout=DEVNULL, stderr=DEVNULL/' /app/undetected_chromedriver/dprocess.py
 
 LABEL \
     io.hass.version="${BUILD_VERSION}" \
