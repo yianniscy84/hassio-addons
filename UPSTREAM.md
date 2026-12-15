@@ -99,6 +99,14 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 
 The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
+### Prowlarr (Prowlarr/Prowlarr)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `prowlarr/` | v3.1.0.5799 | 3.1.0.5799-ha | 2026-12-15 |
+
+The prowlarr app packages the official `Prowlarr/Prowlarr` `linux-musl-core` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `PROWLARR_VERSION` + `BUILD_VERSION` in `prowlarr/Dockerfile` (and `version` in `prowlarr/config.yaml`, plus `prowlarr/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo

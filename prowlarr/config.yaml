@@ -1,0 +1,41 @@
+name: "Prowlarr"
+description: >-
+  Indexer manager and proxy built on the popular arr .net/reactjs base stack
+  to integrate with your various PVR apps (Sonarr, Radarr, Lidarr, Readarr).
+version: "3.1.0.5799-ha"
+slug: "prowlarr"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  9696/tcp: 9696
+ports_description:
+  9696/tcp: "Prowlarr web interface and API"
+host_network: false
+map:
+  - type: media
+    read_only: false
+  - type: share
+    read_only: false
+apparmor: true
+webui: "http://[HOST]:[PORT:9696]/"
+watchdog: "http://[HOST]:[PORT:9696]/ping"
+panel_icon: mdi:magnify-scan
+panel_title: "Prowlarr"
+url: "https://github.com/Prowlarr/Prowlarr"
+backup: hot
+stage: stable
+
+options:
+  url_base: ""
+  log_level: "info"
+  timezone: ""
+
+schema:
+  url_base: str?
+  log_level: list(trace|debug|info|warn|error|fatal)?
+  timezone: str?

@@ -31,6 +31,7 @@ ADDONS = {
     "audiobookshelf": "advplyr/audiobookshelf",
     "trilium": "TriliumNext/Trilium",
     "bookorbit": "bookorbit/bookorbit",
+    "prowlarr": "Prowlarr/Prowlarr",
 }
 
 

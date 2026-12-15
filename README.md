@@ -58,6 +58,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Audiobookshelf**](audiobookshelf/) | ![Audiobookshelf Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Faudiobookshelf%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted audiobook and podcast server with streaming, chapter navigation, progress syncing, and mobile apps. |
 | [**Trilium**](trilium/) | ![Trilium Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ftrilium%2Fconfig.yaml&color=brightgreen&style=flat-square) | Hierarchical note-taking server with rich text, Markdown, code notes, full-text search, revisions, and an ETAPI. |
 | [**BookOrbit**](bookorbit/) | ![BookOrbit Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fbookorbit%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted library management and reading platform for ebooks, PDFs, audiobooks, and comics with Kobo/KOReader sync and OPDS. |
+| [**Prowlarr**](prowlarr/) | ![Prowlarr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fprowlarr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Indexer manager and proxy built on the `*arr` stack to integrate with Sonarr, Radarr, Lidarr, and Readarr. |
 
 ---
 
@@ -247,12 +248,28 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [Prowlarr](prowlarr/)
+
+<p align="center">
+  <img src="prowlarr/icon.png" alt="Prowlarr Logo" width="90">
+</p>
+
+**Prowlarr** is an indexer manager and proxy built on the popular `*arr` `.NET` / React stack to integrate with your various PVR apps.
+
+- **Centralized Indexer Management**: Configure torrent trackers and Usenet indexers once and sync them to Sonarr, Radarr, Lidarr, and Readarr.
+- **Interactive Search**: Search across all indexers directly from the Prowlarr web interface.
+- **Persistent `/data` Storage**: Configuration, SQLite databases, and backups live in `/data/config`.
+
+> Upstream project: [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr) | [Documentation](prowlarr/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version
