@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.12.0-ha1
+
+- Set `LIBRARY_BROWSE_ROOT` to `books_path` instead of `/books` so symlinked library paths (e.g. `/media/books`, `/share/books`, `/data/books`) can be browsed in the BookOrbit folder picker.
+
 ## 3.12.0-ha
 
 - Sync with upstream BookOrbit v3.12.0 (`ghcr.io/bookorbit/bookorbit:3.12.0`)

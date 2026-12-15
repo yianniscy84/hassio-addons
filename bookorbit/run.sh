@@ -144,7 +144,7 @@ export PORT=3000
 export PUID=1000
 export PGID=1000
 export APP_DATA_PATH="/data"
-export LIBRARY_BROWSE_ROOT="/books"
+export LIBRARY_BROWSE_ROOT="${BOOKS_PATH}"
 export DISABLE_LOCAL_AUTH="${DISABLE_LOCAL_AUTH}"
 export LOG_LEVEL="${LOG_LEVEL}"
 # Disable upstream chown -R /data so /data/postgres remains owned by postgres
