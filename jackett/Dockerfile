@@ -5,8 +5,8 @@ ARG BUILD_FROM=alpine:3.21
 # ============================================================================
 FROM ${BUILD_FROM}
 
-ARG JACKETT_VERSION=0.25.176
-ARG BUILD_VERSION=0.25.176-ha
+ARG JACKETT_VERSION=0.25.212
+ARG BUILD_VERSION=0.25.212-ha
 ARG BUILD_ARCH=amd64
 
 ENV XDG_CONFIG_HOME="/data/xdg" \

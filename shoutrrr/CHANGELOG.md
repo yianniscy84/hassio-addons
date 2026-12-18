@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0-ha
+
+- Sync with upstream Shoutrrr v1.6.0 (from v1.5.9)
+- Upstream: End-to-end REST API & MCP server support (posts, analytics, comments, DMs), signed webhooks, and reliability fixes (double posts, stuck publishing, missed comments/DMs)
+
 ## 1.5.9-ha
 
 - Sync with upstream Shoutrrr v1.5.9

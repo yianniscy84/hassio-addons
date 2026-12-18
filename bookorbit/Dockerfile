@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/bookorbit/bookorbit:3.12.0
+ARG BUILD_FROM=ghcr.io/bookorbit/bookorbit:3.13.0
 
 # ============================================================================
 # Runtime — based on the official BookOrbit image (Alpine)
@@ -30,7 +30,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=3.12.0-ha
+ARG BUILD_VERSION=3.13.0-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

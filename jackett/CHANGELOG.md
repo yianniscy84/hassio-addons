@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.212-ha
+
+- Sync with upstream Jackett `v0.25.212` (from `v0.25.176`)
+
 ## 0.25.176-ha
 
 - Initial release of the Jackett Home Assistant OS app.

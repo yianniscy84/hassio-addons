@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.77-ha
+
+- Sync with upstream FreeLLMAPI v0.16.77 (from v0.16.72)
+- Upstream: 60db Free workspace support for Vyas chat, WAV speech, Garuda transcription, and Judge decisions, plus Gemini Decision 2 support
+
 ## 0.16.72-ha1
 
 - Fix: Switch `Dockerfile` package installation from `apt-get` to `apk add --no-cache` to match upstream `v0.16.72` migrating to an Alpine Linux base image

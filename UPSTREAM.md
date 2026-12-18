@@ -47,7 +47,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.72 | 0.16.72-ha1 | 2026-12-13 |
+| `freellmapi/` | v0.16.77 | 0.16.77-ha | 2026-12-18 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -55,7 +55,7 @@ The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` ima
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `shoutrrr/` | 1.5.9 | 1.5.9-ha | 2026-11-21 |
+| `shoutrrr/` | v1.6.0 | 1.6.0-ha | 2026-12-18 |
 
 The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd64 + aarch64 only; upstream ships no armv7). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -63,7 +63,7 @@ The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `postiz/` | v2.26.4 | 2.26.4-ha | 2026-12-13 |
+| `postiz/` | v2.30.0 | 2.30.0-ha | 2026-12-18 |
 
 The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -95,7 +95,7 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `bookorbit/` | v3.12.0 | 3.12.0-ha1 | 2026-12-15 |
+| `bookorbit/` | v3.13.0 | 3.13.0-ha | 2026-12-18 |
 
 The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -119,7 +119,7 @@ The shelfmark app wraps the pre-built `ghcr.io/calibrain/shelfmark` image (`amd6
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `jackett/` | v0.25.176 | 0.25.176-ha | 2026-12-15 |
+| `jackett/` | v0.25.212 | 0.25.212-ha | 2026-12-18 |
 
 The jackett app packages the official `Jackett/Jackett` `LinuxMusl` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `JACKETT_VERSION` + `BUILD_VERSION` in `jackett/Dockerfile` (and `version` in `jackett/config.yaml`, plus `jackett/updater.json`) to update.
 

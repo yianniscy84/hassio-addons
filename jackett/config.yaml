@@ -3,7 +3,7 @@ description: >-
   API support for your favorite torrent trackers. Translates queries from
   apps (Shelfmark, Sonarr, Radarr, Lidarr, Readarr) into tracker-site-specific
   HTTP queries and returns Torznab results.
-version: "0.25.176-ha"
+version: "0.25.212-ha"
 slug: "jackett"
 init: false
 arch:
