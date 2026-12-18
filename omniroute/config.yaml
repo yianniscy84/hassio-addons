@@ -2,13 +2,12 @@ name: "OmniRoute"
 description: >-
   Free AI gateway: one endpoint, 350+ providers, 1200+ models.
   Configure providers, API keys, and routing through the dashboard after install
-version: "3.8.55-ha"
+version: "3.8.55-ha1"
 slug: "omniroute"
 init: false
 arch:
   - amd64
   - aarch64
-  - armv7
 startup: application
 boot: auto
 ports:

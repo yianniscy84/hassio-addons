@@ -8,14 +8,15 @@ FROM ${BUILD_FROM}
 # Switch to root for all setup
 USER root
 
-# Install runtime dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Install runtime dependencies (upstream image uses Wolfi / apk)
+RUN apk add --no-cache \
     bash \
-    redis-server \
+    valkey \
+    valkey-cli \
     curl \
     python3 \
     tzdata \
-    && rm -rf /var/lib/apt/lists/*
+    openssl
 
 # Stubs for bashio + with-contenv (local / non-HA builds).
 COPY bashio_stub.sh /usr/local/lib/bashio_stub.sh
@@ -24,7 +25,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
     && cp /usr/local/lib/with-contenv-stub /usr/bin/with-contenv \
     && chmod +x /usr/bin/with-contenv
 
-ARG BUILD_VERSION=3.8.55-ha
+ARG BUILD_VERSION=3.8.55-ha1
 ARG BUILD_ARCH=amd64
 
 LABEL \

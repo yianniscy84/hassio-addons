@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.55-ha1
+
+- Fix: Switch `Dockerfile` package installation from `apt-get` to `apk add --no-cache` (`valkey`, `valkey-cli`, `openssl`, etc.) to match upstream `diegosouzapw/omniroute:latest` migrating to a Wolfi base image
+- Fix: Remove unsupported `armv7` from `config.yaml` `arch` (upstream only publishes `amd64` and `arm64`)
+
 ## 3.8.55-ha
 
 - Sync with upstream OmniRoute v3.8.55 (from v3.8.54)
