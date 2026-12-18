@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.26.0 | 0.26.0-ha | 2026-12-13 |
+| `securo/` | v0.27.0 | 0.27.0-ha | 2026-12-18 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 

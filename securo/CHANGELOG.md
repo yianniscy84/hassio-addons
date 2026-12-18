@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.0-ha
+
+- Sync with upstream Securo v0.27.0 (from v0.26.0)
+- Upstream: Category-based income vs. money-back rule (credits in non-Income categories reduce spending instead of adding to income), card refund matching, total return on holdings, historical market close backfill, loan yearly readjustments, XLSX imports, category rule conditions, and Enable Banking duplicate-entry folding (#2471)
+- Addon: Preserved `fastembed` exclusion for Alpine musl, regenerated `uv.lock`, and re-applied Enable Banking patches (`0002`, `0003`)
+
 ## 0.26.0-ha
 
 - Sync with upstream Securo v0.26.0 (from v0.25.0)
