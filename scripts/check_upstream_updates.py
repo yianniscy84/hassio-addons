@@ -36,6 +36,7 @@ ADDONS = {
     "jackett": "Jackett/Jackett",
     "flaresolverr": "FlareSolverr/FlareSolverr",
     "obsidian": "linuxserver/docker-obsidian",
+    "portainer": "portainer/portainer",
 }
 
 

@@ -1,0 +1,41 @@
+name: "Portainer"
+description: >-
+  Docker container management GUI for inspecting containers, images, volumes,
+  networks, logs, and disk usage on your Home Assistant OS host.
+version: "2.45.6-ha"
+slug: "portainer"
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: application
+boot: auto
+ingress: false
+docker_api: true
+ports:
+  9000/tcp: 9000
+  9443/tcp: 9443
+  8000/tcp: 8001
+ports_description:
+  9000/tcp: "Portainer HTTP web interface and API"
+  9443/tcp: "Portainer HTTPS web interface and API"
+  8000/tcp: "Portainer Edge Agent tunnel server"
+host_network: false
+apparmor: true
+webui: "http://[HOST]:[PORT:9000]/"
+panel_icon: mdi:docker
+panel_title: "Portainer"
+url: "https://github.com/portainer/portainer"
+backup: hot
+stage: stable
+
+options:
+  timezone: ""
+  log_level: "info"
+  http_enabled: true
+
+schema:
+  timezone: str?
+  log_level: list(debug|info|warn|error)?
+  http_enabled: bool?

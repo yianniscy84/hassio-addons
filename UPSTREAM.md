@@ -139,6 +139,14 @@ The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` ima
 
 The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd64` + `aarch64`, Debian Trixie + Selkies). Bump `BUILD_FROM` + `BUILD_VERSION` in `obsidian/Dockerfile` (and `version` in `obsidian/config.yaml`, plus `obsidian/updater.json`) to update.
 
+### Portainer (portainer/portainer)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `portainer/` | 2.45.6 | 2.45.6-ha | 2026-12-18 |
+
+The portainer app packages `portainer/portainer-ce` onto Alpine 3.21 (`amd64`, `aarch64`, `armv7`). Bump `BUILD_FROM` + `BUILD_VERSION` in `portainer/Dockerfile` (and `version` in `portainer/config.yaml`, plus `portainer/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -182,6 +190,7 @@ When syncing Securo from upstream:
 - https://github.com/TriliumNext/Trilium
 - https://github.com/bookorbit/bookorbit
 - https://github.com/linuxserver/docker-obsidian
+- https://github.com/portainer/portainer
 
 ## Sync Notes
 
