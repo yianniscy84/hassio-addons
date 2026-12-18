@@ -20,6 +20,7 @@ This file provides guidance to agents when working with code in this repository.
 ## Invariants & Footguns
 
 - **Docker Build Context:** Never build from repository root. The build context must always be the specific add-on directory (`cd <addon> && docker build ...`).
+- **Mandatory Smoke Testing:** Always smoke test every updated or modified add-on locally (`docker build` + `docker run` verifying container startup, logs, and HTTP responsiveness) before considering the update complete.
 - **Versioning Policy:** Always use `<upstream_version>-ha` (e.g. `1.37.5-ha`). If a fix or repackaging is made on the same upstream version, append a sequential number: `<upstream_version>-ha<N>` (e.g. `1.37.5-ha1`, `1.37.5-ha2`). Bumping `version` in `config.yaml` prompts HAOS users to update.
 - **Data Persistence:** All runtime state, databases, and uploaded files must reside in `/data` (persisted and captured by HAOS backups).
 - **Bashio Stubs:** Add-ons extending upstream third-party base images must bundle `bashio_stub.sh` and `with-contenv` so `#!/usr/bin/with-contenv bashio` executes in local Docker smoke tests.
