@@ -6,7 +6,7 @@ This file provides guidance to agents when working with code in this repository.
 
 - **Check upstream releases:** `python scripts/check_upstream_updates.py` (use `--markdown` or `--check`).
 - **Build add-on locally:** `cd <addon> && docker build -t <slug>-addon .` (always run from add-on directory).
-- **Local smoke test:** `docker run -d --name <slug>-smoke -p <host_port>:<container_port> -v <slug>-data:/data <slug>-addon`
+- **Local smoke test:** `python scripts/smoke_test.py <slug>...` (builds, runs, checks HTTP readiness, and prunes test containers/volumes/images; use `--all` or `--no-prune` as needed).
 - **Verify release versioning:** Check `<addon>/config.yaml`, `<addon>/updater.json`, and `UPSTREAM.md`.
 
 ## Non-Obvious Repo Map
