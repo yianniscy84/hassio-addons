@@ -1,0 +1,48 @@
+name: "Selkies"
+description: >-
+  Low-latency HTML5 remote Linux desktop streamed to your browser via Selkies
+  (WebSockets & WebRTC) with persistent home storage and built-in app runner.
+version: "2.3.0-ha"
+slug: "selkies"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  8080/tcp: 8085
+ports_description:
+  8080/tcp: "Selkies web desktop (HTTPS by default, or HTTP when enable_https is false)"
+host_network: false
+map:
+  - type: share
+    read_only: false
+apparmor: true
+webui: "https://[HOST]:[PORT:8080]/"
+panel_icon: mdi:desktop-classic
+panel_title: "Selkies"
+url: "https://github.com/selkies-project/selkies"
+backup: cold
+stage: stable
+
+options:
+  basic_auth_user: "ubuntu"
+  password: "changeme"
+  enable_https: true
+  mode: "websockets"
+  enable_dual_mode: true
+  wayland: false
+  timezone: ""
+  disable_dev_shm_usage: true
+
+schema:
+  basic_auth_user: str?
+  password: password?
+  enable_https: bool?
+  mode: list(websockets|webrtc)?
+  enable_dual_mode: bool?
+  wayland: bool?
+  timezone: str?
+  disable_dev_shm_usage: bool?

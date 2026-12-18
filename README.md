@@ -64,6 +64,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**FlareSolverr**](flaresolverr/) | ![FlareSolverr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fflaresolverr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless Chromium for Jackett, Prowlarr, and Shelfmark. |
 | [**Obsidian**](obsidian/) | ![Obsidian Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fobsidian%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted Obsidian desktop workspace streamed to your browser via Selkies with plain Markdown (.md) vaults and external sync support. |
 | [**Portainer**](portainer/) | ![Portainer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fportainer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Docker container management GUI for inspecting containers, images, volumes, networks, logs, and disk usage on HAOS. |
+| [**Selkies**](selkies/) | ![Selkies Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fselkies%2Fconfig.yaml&color=brightgreen&style=flat-square) | Low-latency HTML5 remote Linux desktop streamed via WebSockets/WebRTC with persistent home storage and built-in app runner. |
 
 ---
 
@@ -349,12 +350,28 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [Selkies](selkies/)
+
+<p align="center">
+  <img src="selkies/icon.png" alt="Selkies Logo" width="90">
+</p>
+
+**Selkies** is a low-latency, HTML5 remote Linux desktop streamed to your browser via WebSockets and opt-in WebRTC, with two-way clipboard, audio, and a built-in `proot-apps` runner.
+
+- **Persistent Home & `/share`**: `/home/ubuntu` is persisted under `/data/home` for HAOS backups, with `/share` linked at `/home/ubuntu/share`.
+- **Direct Host Port**: Exposes `8085` (mapped to `8080`, HTTPS enabled by default with a per-install certificate).
+- **HAOS `/dev/shm` Safe**: Applies `--disable-dev-shm-usage` mitigation for Chromium-based browsers under HAOS's 64MB `/dev/shm` limit.
+
+> Upstream project: [selkies-project/selkies](https://github.com/selkies-project/selkies) | [Documentation](selkies/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md) / [Obsidian Docs](obsidian/DOCS.md) / [Portainer Docs](portainer/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md) / [Obsidian Docs](obsidian/DOCS.md) / [Portainer Docs](portainer/DOCS.md) / [Selkies Docs](selkies/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version

@@ -37,6 +37,7 @@ ADDONS = {
     "flaresolverr": "FlareSolverr/FlareSolverr",
     "obsidian": "linuxserver/docker-obsidian",
     "portainer": "portainer/portainer",
+    "selkies": "selkies-project/selkies",
 }
 
 

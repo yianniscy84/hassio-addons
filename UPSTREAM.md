@@ -147,6 +147,14 @@ The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd6
 
 The portainer app packages `portainer/portainer-ce` onto Alpine 3.21 (`amd64`, `aarch64`, `armv7`). Bump `BUILD_FROM` + `BUILD_VERSION` in `portainer/Dockerfile` (and `version` in `portainer/config.yaml`, plus `portainer/updater.json`) to update.
 
+### Selkies (selkies-project/selkies)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `selkies/` | 2.3.0 | 2.3.0-ha | 2026-12-18 |
+
+The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` image (`amd64` + `aarch64`, Ubuntu 26.04). Bump `BUILD_FROM` + `BUILD_VERSION` in `selkies/Dockerfile` (and `version` in `selkies/config.yaml`, plus `selkies/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
