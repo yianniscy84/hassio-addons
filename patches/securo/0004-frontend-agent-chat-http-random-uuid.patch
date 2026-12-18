@@ -1,0 +1,62 @@
+diff --git a/frontend/src/components/agents/chat-panel.tsx b/frontend/src/components/agents/chat-panel.tsx
+index 5f03373..780e11c 100644
+--- a/frontend/src/components/agents/chat-panel.tsx
++++ b/frontend/src/components/agents/chat-panel.tsx
+@@ -1,4 +1,5 @@
+ import { isProposalData, isProposalToolName } from '@/lib/agent-proposals'
++import { randomUuid } from '@/lib/utils'
+ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+ import { ShellLogo } from '@/components/shell-logo'
+ import { useQuery, useQueryClient } from '@tanstack/react-query'
+@@ -339,7 +340,7 @@ export function ChatPanel({ agent, conversationId, onConversationCreated, focusS
+     // can ask the backend to generate a real title from the LLM after
+     // streaming completes successfully.
+     const startedFresh = !conversationId
+-    const localId = crypto.randomUUID()
++    const localId = randomUuid()
+     setPendingUser({
+       id: 'pending-user-' + localId, text: trimmed,
+       attachments: files.map((a) => ({ id: a.id, name: a.file.name, kind: a.kind, size: a.file.size })),
+diff --git a/frontend/src/lib/chat-attachments.ts b/frontend/src/lib/chat-attachments.ts
+index 0f8053f..9ad4ca4 100644
+--- a/frontend/src/lib/chat-attachments.ts
++++ b/frontend/src/lib/chat-attachments.ts
+@@ -1,5 +1,7 @@
+ /** Files attached to an agent chat message (ADR 0067). */
+ 
++import { randomUuid } from '@/lib/utils'
++
+ export interface ChatAttachmentFile {
+   id: string
+   file: File
+@@ -39,7 +41,7 @@ export function addAttachments(
+     const kind = attachmentKind(file)
+     if (!kind) return { next: current, problem: 'type' }
+     if (next.length >= MAX_CHAT_ATTACHMENTS) return { next: current, problem: 'count' }
+-    next.push({ id: crypto.randomUUID(), file, kind })
++    next.push({ id: randomUuid(), file, kind })
+   }
+   const total = next.reduce((sum, a) => sum + a.file.size, 0)
+   if (total > MAX_CHAT_ATTACHMENT_BYTES) return { next: current, problem: 'size' }
+diff --git a/frontend/src/lib/utils.ts b/frontend/src/lib/utils.ts
+index 26b75d3..9afb863 100644
+--- a/frontend/src/lib/utils.ts
++++ b/frontend/src/lib/utils.ts
+@@ -12,3 +12,17 @@ export function cn(...inputs: ClassValue[]) {
+ export function normalizeText(s: string): string {
+   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+ }
++
++/**
++ * Generate a UUID v4 string. `crypto.randomUUID` only exists in secure
++ * contexts, and self-hosted installs are often opened over plain HTTP on a
++ * LAN address; `crypto.getRandomValues` works on both.
++ */
++export function randomUuid(): string {
++  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
++  const bytes = crypto.getRandomValues(new Uint8Array(16))
++  bytes[6] = (bytes[6] & 0x0f) | 0x40
++  bytes[8] = (bytes[8] & 0x3f) | 0x80
++  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
++  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
++}

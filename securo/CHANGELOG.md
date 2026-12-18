@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0-ha1
+
+- App: Add `randomUuid()` fallback (`crypto.getRandomValues`) in `frontend/src/lib/utils.ts` and use it in `chat-panel.tsx` and `chat-attachments.ts` (`patches/securo/0004-frontend-agent-chat-http-random-uuid.patch`) so agent chat works over plain HTTP LAN URLs (e.g. `http://homeassistant.local:8080`) where `crypto.randomUUID` is unavailable
+
 ## 0.27.0-ha
 
 - Sync with upstream Securo v0.27.0 (from v0.26.0)

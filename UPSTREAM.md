@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.27.0 | 0.27.0-ha | 2026-12-18 |
+| `securo/` | v0.27.0 | 0.27.0-ha1 | 2026-12-19 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -163,6 +163,7 @@ The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` im
 |---|---|---|---|
 | [`patches/securo/0002-enable-banking-connection-fingerprint-history.patch`](patches/securo/0002-enable-banking-connection-fingerprint-history.patch) | add-on only (no upstream PR) | `backend/app/core/config.py`<br>`backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
 | [`patches/securo/0003-enable-banking-session-expiry-diagnostics.patch`](patches/securo/0003-enable-banking-session-expiry-diagnostics.patch) | add-on only (no upstream PR) | `backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
+| [`patches/securo/0004-frontend-agent-chat-http-random-uuid.patch`](patches/securo/0004-frontend-agent-chat-http-random-uuid.patch) | add-on only (no upstream PR) | `frontend/src/lib/utils.ts`<br>`frontend/src/components/agents/chat-panel.tsx`<br>`frontend/src/lib/chat-attachments.ts` | Active |
 
 ### Merged Upstream (PR #1106 in v0.16.5, PR #1224 in v0.22.0)
 

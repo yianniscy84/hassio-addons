@@ -1,4 +1,5 @@
 import { isProposalData, isProposalToolName } from '@/lib/agent-proposals'
+import { randomUuid } from '@/lib/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ShellLogo } from '@/components/shell-logo'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -339,7 +340,7 @@ export function ChatPanel({ agent, conversationId, onConversationCreated, focusS
     // can ask the backend to generate a real title from the LLM after
     // streaming completes successfully.
     const startedFresh = !conversationId
-    const localId = crypto.randomUUID()
+    const localId = randomUuid()
     setPendingUser({
       id: 'pending-user-' + localId, text: trimmed,
       attachments: files.map((a) => ({ id: a.id, name: a.file.name, kind: a.kind, size: a.file.size })),
