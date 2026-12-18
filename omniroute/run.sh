@@ -39,19 +39,14 @@ else
     chmod 600 "${API_KEY_SECRET_FILE}"
 fi
 
-# Use a default password if none set
-if [ -z "${INITIAL_PASSWORD}" ]; then
-    INITIAL_PASSWORD="omniroute"
-fi
-
-
-
 # --------------------------------------------------------------------------
 # Export environment variables
 # --------------------------------------------------------------------------
 export JWT_SECRET
 export API_KEY_SECRET
-export INITIAL_PASSWORD
+if [ -n "${INITIAL_PASSWORD}" ] && [ "${INITIAL_PASSWORD}" != "null" ]; then
+    export INITIAL_PASSWORD
+fi
 
 # Storage
 export DATA_DIR="/data"

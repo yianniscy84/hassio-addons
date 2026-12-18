@@ -17,14 +17,14 @@ OmniRoute is a free, open-source AI gateway that routes LLM requests through one
 
 | Option | Description | Default |
 |---|---|---|
-| `initial_password` | Admin password for the dashboard. Change after first login. | `omniroute` |
+| `initial_password` | Admin password for the dashboard (applied on first startup only; change afterwards in **Dashboard → Settings → Security**). | `CHANGEME` |
 | `require_api_key` | Require API key for all /v1/* proxy requests. | `false` |
 | `auth_cookie_secure` | Set Secure flag on cookies (enable behind HTTPS). | `false` |
 
 ### After Installation
 
 1. Open OmniRoute on port 20128 of your Home Assistant host
-2. Log in with the password you set in addon options (default: `omniroute`)
+2. Log in with the password you set in addon options (default: `CHANGEME`)
 3. Go to **Dashboard → Providers** to add provider API keys
 4. Point your tools at `http://<ha-host>:20128/v1`
 

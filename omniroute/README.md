@@ -73,7 +73,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
    https://github.com/yianniscy84/hassio-addons
    ```
 2. In the Add-on Store, find **OmniRoute** and click **Install**.
-3. (Optional) In the **Configuration** tab, define an `initial_password` for the admin dashboard.
+3. (Optional) In the **Configuration** tab, define an `initial_password` **before starting the add-on for the first time** (defaults to `CHANGEME` if left empty; once initialized, change it in **Dashboard → Settings → Security**).
 4. Start the add-on and open the dashboard directly at `http://<your-ha-host>:20128`.
 5. Log in and configure your provider API keys under **Dashboard → Providers**.
 
@@ -125,7 +125,7 @@ http://<your-ha-host>:20128/v1
 
 | Option | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `initial_password` | password | `""` | Initial administrator dashboard password (default: `omniroute`). |
+| `initial_password` | password | `""` | Initial administrator dashboard password, applied on first startup only (defaults to `CHANGEME` if left empty). |
 | `require_api_key` | bool | `false` | When true, enforces authentication for all `/v1/*` proxy requests. |
 | `auth_cookie_secure` | bool | `false` | Enable Secure flag on session cookies (enable when running behind HTTPS/SSL). |
 

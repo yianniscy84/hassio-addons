@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.55-ha2
+
+- Fix: Stop overriding empty `initial_password` with `"omniroute"` in `run.sh` so upstream's `CHANGEME` default matches the login screen
+- Docs: Clarify in `README.md`, `DOCS.md`, and `translations/en.yaml` that `initial_password` only applies on first startup and defaults to `CHANGEME`
+
 ## 3.8.55-ha1
 
 - Fix: Switch `Dockerfile` package installation from `apt-get` to `apk add --no-cache` (`valkey`, `valkey-cli`, `openssl`, etc.) to match upstream `diegosouzapw/omniroute:latest` migrating to a Wolfi base image

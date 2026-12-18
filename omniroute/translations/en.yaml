@@ -2,8 +2,9 @@ configuration:
   initial_password:
     name: Initial Password
     description: >-
-      Admin password for the OmniRoute dashboard. Set this before first login.
-      You can change it later from Dashboard > Settings > Security.
+      Admin password for the OmniRoute dashboard, applied only on first startup
+      before a password is saved (defaults to CHANGEME if left empty).
+      Change it afterwards from Dashboard > Settings > Security.
   require_api_key:
     name: Require API Key
     description: >-
