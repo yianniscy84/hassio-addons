@@ -131,6 +131,14 @@ The jackett app packages the official `Jackett/Jackett` `LinuxMusl` release tarb
 
 The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` image (`amd64` + `aarch64`). Bump `BUILD_FROM` + `BUILD_VERSION` in `flaresolverr/Dockerfile` (and `version` in `flaresolverr/config.yaml`, plus `flaresolverr/updater.json`) to update.
 
+### Obsidian (linuxserver/docker-obsidian)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `obsidian/` | v1.15.1-ls157 | 1.15.1-ls157-ha | 2026-12-18 |
+
+The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd64` + `aarch64`, Debian Trixie + Selkies). Bump `BUILD_FROM` + `BUILD_VERSION` in `obsidian/Dockerfile` (and `version` in `obsidian/config.yaml`, plus `obsidian/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -173,6 +181,7 @@ When syncing Securo from upstream:
 - https://github.com/coollabsio/shoutrrr
 - https://github.com/TriliumNext/Trilium
 - https://github.com/bookorbit/bookorbit
+- https://github.com/linuxserver/docker-obsidian
 
 ## Sync Notes
 

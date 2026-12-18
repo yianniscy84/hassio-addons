@@ -1,0 +1,46 @@
+name: "Obsidian"
+description: >-
+  Self-hosted Obsidian desktop workspace streamed to your browser via Selkies
+  with plain Markdown (.md) vaults, HAOS backups, and external sync support.
+version: "1.15.1-ls157-ha"
+slug: "obsidian"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  3001/tcp: 3003
+  3000/tcp: 3002
+  27124/tcp: 27124
+ports_description:
+  3001/tcp: "Obsidian web desktop (HTTPS, required for direct browser access)"
+  3000/tcp: "Obsidian web desktop (HTTP, for HTTPS-terminating reverse proxies)"
+  27124/tcp: "Obsidian Local REST API / MCP plugin port (optional)"
+host_network: false
+map:
+  - type: share
+    read_only: false
+apparmor: true
+webui: "https://[HOST]:[PORT:3001]/"
+panel_icon: mdi:diamond-stone
+panel_title: "Obsidian"
+url: "https://github.com/linuxserver/docker-obsidian"
+backup: cold
+stage: stable
+
+options:
+  vault_dir: "/share/obsidian"
+  timezone: ""
+  custom_user: "obsidian"
+  password: "changeme"
+  disable_dev_shm_usage: true
+
+schema:
+  vault_dir: str?
+  timezone: str?
+  custom_user: str?
+  password: password?
+  disable_dev_shm_usage: bool?

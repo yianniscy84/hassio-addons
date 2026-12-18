@@ -62,6 +62,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Shelfmark**](shelfmark/) | ![Shelfmark Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fshelfmark%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted ebook and audiobook search and download manager with universal search, built-in Cloudflare bypass, and download client integrations. |
 | [**Jackett**](jackett/) | ![Jackett Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fjackett%2Fconfig.yaml&color=brightgreen&style=flat-square) | API support for torrent trackers, translating queries into tracker-specific HTTP queries and returning Torznab results. |
 | [**FlareSolverr**](flaresolverr/) | ![FlareSolverr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fflaresolverr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless Chromium for Jackett, Prowlarr, and Shelfmark. |
+| [**Obsidian**](obsidian/) | ![Obsidian Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fobsidian%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted Obsidian desktop workspace streamed to your browser via Selkies with plain Markdown (.md) vaults and external sync support. |
 
 ---
 
@@ -315,12 +316,28 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [Obsidian](obsidian/)
+
+<p align="center">
+  <img src="obsidian/icon.png" alt="Obsidian Logo" width="90">
+</p>
+
+**Obsidian** runs the full Obsidian desktop application inside Home Assistant OS and streams it to your browser over HTTPS via Selkies.
+
+- **Plain Markdown (`.md`) Vaults**: Notes are stored as standard `.md` files in your configurable `vault_dir` (default `/share/obsidian`) for easy backup and external sync via Samba, Syncthing, Git, or Gemini.
+- **HAOS Backup Integration**: Application configuration and plugins in `/config` are persisted to `/data/config`.
+- **MCP / Local REST API Ready**: Exposes port `27124` alongside the Selkies HTTPS web desktop (`3003`).
+
+> Upstream project: [linuxserver/docker-obsidian](https://github.com/linuxserver/docker-obsidian) | [Documentation](obsidian/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md) / [Obsidian Docs](obsidian/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version

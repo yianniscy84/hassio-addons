@@ -35,6 +35,7 @@ ADDONS = {
     "shelfmark": "calibrain/shelfmark",
     "jackett": "Jackett/Jackett",
     "flaresolverr": "FlareSolverr/FlareSolverr",
+    "obsidian": "linuxserver/docker-obsidian",
 }
 
 
