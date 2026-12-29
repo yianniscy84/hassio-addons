@@ -1,4 +1,4 @@
-ARG BUILD_FROM=vaultwarden/server:1.37.5-alpine
+ARG BUILD_FROM=vaultwarden/server:1.38.0-alpine
 
 # ============================================================================
 # Runtime — based on official Vaultwarden Alpine image
@@ -21,7 +21,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=1.37.5-ha
+ARG BUILD_VERSION=1.38.0-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.91-ha
+
+- Sync with upstream FreeLLMAPI v0.16.91 (from v0.16.77)
+
 ## 0.16.77-ha
 
 - Sync with upstream FreeLLMAPI v0.16.77 (from v0.16.72)

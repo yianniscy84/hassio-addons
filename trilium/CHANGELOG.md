@@ -1,5 +1,10 @@
 # Changelog — Trilium Add-on
 
+## 0.109.0-ha
+
+- Sync with upstream TriliumNext v0.109.0 (`triliumnext/trilium:v0.109.0`)
+- Note: Add-on is unaffected by the upstream Docker volume path warning because `TRILIUM_DATA_DIR=/data/trilium-data` is set explicitly
+
 ## 0.108.1-ha
 
 - Sync with upstream TriliumNext v0.108.1 (`triliumnext/trilium:v0.108.1`)

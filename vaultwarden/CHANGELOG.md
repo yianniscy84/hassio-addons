@@ -5,6 +5,14 @@ All notable changes to the Vaultwarden Home Assistant add-on will be documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.38.0-ha
+
+### Security
+- Sync with upstream Vaultwarden `1.38.0` (`vaultwarden/server:1.38.0-alpine`).
+- Includes security fixes for `GHSA-mjm7-vhfm-hjp7` and `GHSA-9f85-5g8x-mrr8`.
+- Bundles web vault `v2026.11.5`; required for Bitwarden clients `2026.12.0+`.
+- `ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` now defaults to `true`.
+
 ## 1.37.5-ha
 
 ### Added

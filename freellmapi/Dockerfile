@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/tashfeenahmed/freellmapi:v0.16.77
+ARG BUILD_FROM=ghcr.io/tashfeenahmed/freellmapi:v0.16.91
 
 # ============================================================================
 # Runtime — based on the official FreeLLMAPI image
@@ -21,7 +21,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
     && cp /usr/local/lib/with-contenv-stub /usr/bin/with-contenv \
     && chmod +x /usr/bin/with-contenv
 
-ARG BUILD_VERSION=0.16.77-ha
+ARG BUILD_VERSION=0.16.91-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \
