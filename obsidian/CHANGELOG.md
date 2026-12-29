@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.2-ls159-ha
+
+- Sync with upstream linuxserver/obsidian `v1.16.2-ls159` (`lscr.io/linuxserver/obsidian:v1.16.2-ls159`)
+
 ## 1.15.1-ls157-ha
 
 - Initial Home Assistant OS add-on release wrapping `lscr.io/linuxserver/obsidian:v1.15.1-ls157`

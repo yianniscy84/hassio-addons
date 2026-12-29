@@ -15,7 +15,7 @@ All add-ons adhere to the format: `<upstream_version>-ha` (e.g. `1.37.5-ha`).
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `securo/` | v0.27.0 | 0.27.0-ha1 | 2026-12-19 |
+| `securo/` | v0.29.0 | 0.29.0-ha | 2026-12-29 |
 
 The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is now the only tracked Securo add-on and is validated directly via `docker build` + smoke test before release.
 
@@ -23,9 +23,9 @@ The Securo test add-on (`securo-test/`) was removed on 2026-10-04; `securo/` is 
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `omniroute/` | v3.8.55 | 3.8.55-ha2 | 2026-12-18 |
+| `omniroute/` | v3.8.56 | 3.8.56-ha | 2026-12-29 |
 
-The OmniRoute test add-on (`omniroute-test/`) was removed on 2026-10-17; `omniroute/` is now the only tracked OmniRoute add-on and is validated directly via `docker build` + smoke test before release. Clones from upstream Git tags. Bump `OMNIROUTE_VERSION` in the Dockerfile to update.
+The OmniRoute test add-on (`omniroute-test/`) was removed on 2026-10-17; `omniroute/` is now the only tracked OmniRoute add-on and is validated directly via `docker build` + smoke test before release. Wraps the pinned `diegosouzapw/omniroute:<version>` image. Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
 ### Memos (usememos/memos)
 
@@ -47,7 +47,7 @@ The blinko add-on wraps the pre-built `blinkospace/blinko` image (amd64 + aarch6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `freellmapi/` | v0.16.77 | 0.16.77-ha | 2026-12-18 |
+| `freellmapi/` | v0.16.91 | 0.16.91-ha | 2026-12-29 |
 
 The freellmapi add-on wraps the pre-built `ghcr.io/tashfeenahmed/freellmapi` image (amd64 + aarch64). Bump `BUILD_FROM` in the Dockerfile (and `version` in `config.yaml`) to update.
 
@@ -63,7 +63,7 @@ The shoutrrr add-on wraps the pre-built `ghcr.io/coollabsio/shoutrrr` image (amd
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `postiz/` | v2.30.0 | 2.30.0-ha | 2026-12-18 |
+| `postiz/` | v2.31.0 | 2.31.0-ha | 2026-12-29 |
 
 The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd64 + aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -71,7 +71,7 @@ The postiz add-on wraps the pre-built `ghcr.io/gitroomhq/postiz-app` image (amd6
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `vaultwarden/` | 1.37.5 | 1.37.5-ha | 2026-11-27 |
+| `vaultwarden/` | 1.38.0 | 1.38.0-ha | 2026-12-29 |
 
 The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` image (amd64, aarch64, armv7). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -79,15 +79,15 @@ The vaultwarden add-on wraps the pre-built `vaultwarden/server:1.37.5-alpine` im
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `audiobookshelf/` | v2.39.0 | 2.39.0-ha | 2026-12-13 |
+| `audiobookshelf/` | v3.0.1 | 3.0.1-ha | 2026-12-29 |
 
-The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:2.38.0` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
+The audiobookshelf add-on wraps the pre-built `ghcr.io/advplyr/audiobookshelf:3.0.1` image (amd64, aarch64). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
 ### Trilium (TriliumNext/Trilium)
 
 | Addon | Upstream Version | Addon Version | Last Synced |
 |-------|-----------------|---------------|-------------|
-| `trilium/` | v0.108.1 | 0.108.1-ha | 2026-12-13 |
+| `trilium/` | v0.109.0 | 0.109.0-ha | 2026-12-29 |
 
 The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarch64; upstream also publishes armv7 from its legacy Dockerfile). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -95,7 +95,7 @@ The trilium add-on wraps the pre-built `triliumnext/trilium` image (amd64 + aarc
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `bookorbit/` | v3.13.0 | 3.13.0-ha | 2026-12-18 |
+| `bookorbit/` | v3.14.0 | 3.14.0-ha | 2026-12-29 |
 
 The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64 + aarch64; note that GHCR tags omit the leading `v`). Bump `BUILD_FROM` + `BUILD_VERSION` in the Dockerfile (and `version` in `config.yaml`, plus `updater.json`) to update.
 
@@ -103,7 +103,7 @@ The bookorbit app wraps the pre-built `ghcr.io/bookorbit/bookorbit` image (amd64
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `prowlarr/` | v3.1.0.5799 | 3.1.0.5799-ha | 2026-12-15 |
+| `prowlarr/` | v3.2.1.5871 | 3.2.1.5871-ha | 2026-12-29 |
 
 The prowlarr app packages the official `Prowlarr/Prowlarr` `linux-musl-core` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `PROWLARR_VERSION` + `BUILD_VERSION` in `prowlarr/Dockerfile` (and `version` in `prowlarr/config.yaml`, plus `prowlarr/updater.json`) to update.
 
@@ -111,7 +111,7 @@ The prowlarr app packages the official `Prowlarr/Prowlarr` `linux-musl-core` rel
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `shelfmark/` | v1.8.0 | 1.8.0-ha | 2026-12-15 |
+| `shelfmark/` | v1.9.1 | 1.9.1-ha | 2026-12-29 |
 
 The shelfmark app wraps the pre-built `ghcr.io/calibrain/shelfmark` image (`amd64` + `aarch64`). Bump `BUILD_FROM` + `BUILD_VERSION` in `shelfmark/Dockerfile` (and `version` in `shelfmark/config.yaml`, plus `shelfmark/updater.json`) to update.
 
@@ -119,7 +119,7 @@ The shelfmark app wraps the pre-built `ghcr.io/calibrain/shelfmark` image (`amd6
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `jackett/` | v0.25.212 | 0.25.212-ha | 2026-12-18 |
+| `jackett/` | v0.25.350 | 0.25.350-ha | 2026-12-29 |
 
 The jackett app packages the official `Jackett/Jackett` `LinuxMusl` release tarballs on Alpine 3.21 (`amd64` + `aarch64`). Bump `JACKETT_VERSION` + `BUILD_VERSION` in `jackett/Dockerfile` (and `version` in `jackett/config.yaml`, plus `jackett/updater.json`) to update.
 
@@ -135,7 +135,7 @@ The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` ima
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `obsidian/` | v1.15.1-ls157 | 1.15.1-ls157-ha | 2026-12-18 |
+| `obsidian/` | v1.16.2-ls159 | 1.16.2-ls159-ha | 2026-12-29 |
 
 The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd64` + `aarch64`, Debian Trixie + Selkies). Bump `BUILD_FROM` + `BUILD_VERSION` in `obsidian/Dockerfile` (and `version` in `obsidian/config.yaml`, plus `obsidian/updater.json`) to update.
 
@@ -151,7 +151,7 @@ The portainer app packages `portainer/portainer-ce` onto Alpine 3.21 (`amd64`, `
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `selkies/` | 2.3.0 | 2.3.0-ha | 2026-12-18 |
+| `selkies/` | 2.3.2 | 2.3.2-ha | 2026-12-29 |
 
 The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` image (`amd64` + `aarch64`, Ubuntu 26.04). Bump `BUILD_FROM` + `BUILD_VERSION` in `selkies/Dockerfile` (and `version` in `selkies/config.yaml`, plus `selkies/updater.json`) to update.
 
@@ -163,7 +163,6 @@ The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` im
 |---|---|---|---|
 | [`patches/securo/0002-enable-banking-connection-fingerprint-history.patch`](patches/securo/0002-enable-banking-connection-fingerprint-history.patch) | add-on only (no upstream PR) | `backend/app/core/config.py`<br>`backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
 | [`patches/securo/0003-enable-banking-session-expiry-diagnostics.patch`](patches/securo/0003-enable-banking-session-expiry-diagnostics.patch) | add-on only (no upstream PR) | `backend/app/providers/enable_banking.py`<br>`backend/tests/test_providers_enable_banking.py` | Active |
-| [`patches/securo/0004-frontend-agent-chat-http-random-uuid.patch`](patches/securo/0004-frontend-agent-chat-http-random-uuid.patch) | add-on only (no upstream PR) | `frontend/src/lib/utils.ts`<br>`frontend/src/components/agents/chat-panel.tsx`<br>`frontend/src/lib/chat-attachments.ts` | Active |
 
 ### Merged Upstream (PR #1106 in v0.16.5, PR #1224 in v0.22.0)
 

@@ -1,4 +1,4 @@
-ARG BUILD_FROM=lscr.io/linuxserver/obsidian:v1.15.1-ls157
+ARG BUILD_FROM=lscr.io/linuxserver/obsidian:v1.16.2-ls159
 
 # ============================================================================
 # Runtime — based on official LinuxServer.io Obsidian image (Debian Trixie + Selkies)
@@ -22,7 +22,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
          chmod +x /usr/bin/with-contenv; \
        fi
 
-ARG BUILD_VERSION=1.15.1-ls157-ha
+ARG BUILD_VERSION=1.16.2-ls159-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

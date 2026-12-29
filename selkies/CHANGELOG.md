@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.2-ha
+
+- Sync with upstream Selkies `2.3.2` (`ghcr.io/selkies-project/selkies/desktop:2.3.2-ubuntu26.04`)
+- Security: Fixes memory exhaustion DoS flaws in unauthenticated and view-only sessions
+
 ## 2.3.0-ha
 
 - Initial Home Assistant OS add-on release wrapping `ghcr.io/selkies-project/selkies/desktop:2.3.0-ubuntu26.04` (`amd64` + `aarch64`)

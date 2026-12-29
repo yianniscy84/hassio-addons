@@ -21,6 +21,7 @@ const api = vi.hoisted(() => ({
   categoryGroups: { list: vi.fn() },
   accounts: { list: vi.fn() },
   currencies: { list: vi.fn() },
+  payees: { list: vi.fn().mockResolvedValue([]) },
   recurring: {
     list: vi.fn(),
     create: vi.fn(),
@@ -91,6 +92,8 @@ const netflix: RecurringTransaction = {
   holiday_calendar: null,
   grace_days: 0,
   match_keywords: null,
+  payee_id: null,
+  follow_last_amount: false,
   amount_tolerance_percent: 0,
 }
 
@@ -200,7 +203,10 @@ describe('Recurring price history', () => {
       `${formatCurrency(39.9, 'BRL', locale)} → ${formatCurrency(45.9, 'BRL', locale)}`,
       { normalizer: value => value }
     )).toBeInTheDocument()
-    expect(within(seriesRow('Netflix')).getByText('4/1/2026')).toBeInTheDocument()
+    // The next date column (description, amount, frequency, next date, ...);
+    // the name cell repeats the date for phones.
+    const nextDateCell = within(seriesRow('Netflix')).getAllByRole('cell')[3]
+    expect(within(nextDateCell).getByText('4/1/2026')).toBeInTheDocument()
   })
 
   it('shows an error instead of unnamed recent events when the series list fails', async () => {

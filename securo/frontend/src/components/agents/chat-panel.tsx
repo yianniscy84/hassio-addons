@@ -1,5 +1,4 @@
 import { isProposalData, isProposalToolName } from '@/lib/agent-proposals'
-import { randomUuid } from '@/lib/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ShellLogo } from '@/components/shell-logo'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
@@ -29,6 +28,7 @@ import { isVoiceRecordingSupported, type VoiceRecorderState } from '@/hooks/use-
 import { AttachmentChips } from '@/components/agents/attachment-chips'
 import { AttachmentPreviews } from '@/components/agents/attachment-previews'
 import { appendText, appendTool, coalesceRounds, settleTool, type Round } from '@/lib/agent-rounds'
+import { randomUUID } from '@/lib/random-id'
 import {
   CHAT_ATTACHMENT_ACCEPT,
   addAttachments,
@@ -340,7 +340,7 @@ export function ChatPanel({ agent, conversationId, onConversationCreated, focusS
     // can ask the backend to generate a real title from the LLM after
     // streaming completes successfully.
     const startedFresh = !conversationId
-    const localId = randomUuid()
+    const localId = randomUUID()
     setPendingUser({
       id: 'pending-user-' + localId, text: trimmed,
       attachments: files.map((a) => ({ id: a.id, name: a.file.name, kind: a.kind, size: a.file.size })),

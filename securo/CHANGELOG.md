@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.29.0-ha
+
+- Sync with upstream Securo v0.29.0 (from v0.27.0, including v0.28.0)
+- Upstream: Holdings dividend/interest Income tab, dashboard month-ahead balance line, locale-aware form amount entry, loan remaining installments, card bill credits, and `pyjwt`/`cryptography 50` migration
+- Upstream: Merged `randomUUID` HTTP LAN fallback (`@/lib/random-id`); retired `patches/securo/0004-frontend-agent-chat-http-random-uuid.patch`
+- Addon: Preserved `fastembed` exclusion for Alpine musl, regenerated `uv.lock`, and re-applied Enable Banking fixes (`0002`, `0003`)
+
 ## 0.27.0-ha1
 
 - App: Add `randomUuid()` fallback (`crypto.getRandomValues`) in `frontend/src/lib/utils.ts` and use it in `chat-panel.tsx` and `chat-attachments.ts` (`patches/securo/0004-frontend-agent-chat-http-random-uuid.patch`) so agent chat works over plain HTTP LAN URLs (e.g. `http://homeassistant.local:8080`) where `crypto.randomUUID` is unavailable

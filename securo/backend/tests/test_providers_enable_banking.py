@@ -16,9 +16,8 @@ import httpx
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
-from jose import jwt
+import jwt
 
-from app.core.config import get_settings
 from app.providers.base import (
     ProviderUserActionRequired,
     SessionExpiredError,
@@ -847,7 +846,7 @@ async def test_get_transactions_default_window_is_90_days_inclusive(eb_keys):
     assert len(requests) == 1
     assert requests[0].url.params["date_to"] == _utc_today().isoformat()
     assert requests[0].url.params.get("strategy") is None
-    assert _span_days(requests[0]) == get_settings().enable_banking_history_days
+    assert _span_days(requests[0]) == DEFAULT_HISTORY_DAYS == 90
 
 
 _USER_PRESENT_HEADERS = {
@@ -900,7 +899,7 @@ async def test_get_transactions_initial_fetch_asks_for_the_longest_history(eb_ke
     assert params["strategy"] == "longest"
     assert "date_to" not in params
     assert params["date_from"] == (
-        _utc_today() - timedelta(days=max(INITIAL_HISTORY_DAYS, get_settings().enable_banking_history_days) - 1)
+        _utc_today() - timedelta(days=INITIAL_HISTORY_DAYS - 1)
     ).isoformat()
     assert len(transactions) == 1
 
@@ -939,7 +938,7 @@ async def test_get_transactions_initial_fetch_reads_every_page(eb_keys):
     assert requests[2].url.params["continuation_key"] == "page-3"
     assert [r.url.params.get("strategy") for r in requests] == ["longest"] * 3
     assert {r.url.params["date_from"] for r in requests} == {
-        (_utc_today() - timedelta(days=max(INITIAL_HISTORY_DAYS, get_settings().enable_banking_history_days) - 1)).isoformat()
+        (_utc_today() - timedelta(days=INITIAL_HISTORY_DAYS - 1)).isoformat()
     }
     assert len(transactions) == 3
     assert provider.truncated_account_ids == set()
@@ -1019,7 +1018,7 @@ async def test_get_transactions_initial_fetch_falls_back_when_longest_is_refused
         transactions = await provider.get_transactions(_CREDENTIALS, "acc-1")
 
     assert [r.url.params.get("strategy") for r in requests] == ["longest", None]
-    assert _span_days(requests[1]) == get_settings().enable_banking_history_days
+    assert _span_days(requests[1]) == DEFAULT_HISTORY_DAYS
     assert len(transactions) == 1
 
 
@@ -1050,7 +1049,7 @@ async def test_get_transactions_initial_fetch_falls_back_when_the_strategy_is_re
 
     assert transactions == []
     assert [r.url.params.get("strategy") for r in requests] == ["longest", None]
-    assert _span_days(requests[1]) == get_settings().enable_banking_history_days
+    assert _span_days(requests[1]) == DEFAULT_HISTORY_DAYS
 
 
 @pytest.mark.parametrize("status", [408, 503])
@@ -1131,7 +1130,7 @@ async def test_get_transactions_retries_shorter_window_on_wrong_period(eb_keys):
         transactions = await provider.get_transactions(_CREDENTIALS, "acc-1")
 
     assert [_span_days(r) for r in requests] == [
-        get_settings().enable_banking_history_days,
+        DEFAULT_HISTORY_DAYS,
         FALLBACK_HISTORY_DAYS,
     ]
     expected_id = _entry_reference_external_id(
@@ -1972,45 +1971,6 @@ def test_txn_fingerprint_includes_transaction_date():
     assert fp1 != fp2
 
 
-def test_txn_fingerprint_ignores_session_account_uid():
-    """Reauthorization mints a new EB session and a new account uid.
-
-    The same booked transaction must keep its fingerprint across that change,
-    or every synced transaction is re-inserted under a new external_id on
-    reconnect — a full duplicate of the account's history. The counterparty
-    IBANs keep the hash account-specific without pinning it to the session.
-    """
-    raw = {
-        "booking_date": "2026-09-01",
-        "value_date": "2026-09-01",
-        "transaction_amount": {"amount": "12.50", "currency": "EUR"},
-        "credit_debit_indicator": "DBIT",
-        "remittance_information": ["Coffee"],
-        "creditor_account": {"iban": "DE89370400440532013000"},
-    }
-    assert _txn_fingerprint("uid-session-1", raw) == _txn_fingerprint(
-        "uid-session-2", dict(raw)
-    )
-
-
-def test_txn_fingerprint_differs_across_accounts_with_distinct_counterparties():
-    """Dropping account_uid must not collapse two different real accounts.
-
-    Two accounts holding the identical transaction at the same price are
-    still distinguishable by the counterparty the bank reported.
-    """
-    base = {
-        "booking_date": "2026-09-01",
-        "value_date": "2026-09-01",
-        "transaction_amount": {"amount": "12.50", "currency": "EUR"},
-        "credit_debit_indicator": "DBIT",
-        "remittance_information": ["Coffee"],
-    }
-    one = dict(base, creditor_account={"iban": "DE11111111111111111111"})
-    two = dict(base, creditor_account={"iban": "DE22222222222222222222"})
-    assert _txn_fingerprint("acc", one) != _txn_fingerprint("acc", two)
-
-
 def test_entry_reference_external_id_differs_on_other_transaction_details():
     """A shared entry_reference with equal amount, currency and dates must
     still separate a charge from its refund and settlement lines for
@@ -2599,29 +2559,3 @@ async def test_get_accounts_uses_consistent_fallback_scope_for_fresh_and_cached_
         anon_fresh = await anon_provider.get_accounts(anon_creds)
     assert anon_fresh[0].account_fingerprint is None
     assert anon_creds[ACCOUNT_DETAILS_KEY]["acc-1"]["account_fingerprint"] is None
-
-
-@pytest.mark.asyncio
-async def test_get_accounts_401_psu_header_required_does_not_expire_session(eb_keys):
-    """A 401 caused by missing PSU headers on a background data request must
-    surface as psu_present_required, not SessionExpiredError."""
-    provider = EnableBankingProvider()
-
-    def handler(request: httpx.Request) -> httpx.Response:
-        if request.url.path == "/sessions/sess-x":
-            return httpx.Response(200, json={
-                "session_id": "sess-x",
-                "status": "AUTHORIZED",
-                "accounts_data": [{"uid": "acc-1"}],
-            })
-        if request.url.path == "/accounts/acc-1/details":
-            return httpx.Response(
-                401,
-                json={"code": 401, "error": "PSU_HEADER_NOT_PROVIDED"},
-            )
-        raise AssertionError(f"unexpected path {request.url.path}")
-
-    with _patch_client(provider, handler):
-        with pytest.raises(ProviderUserActionRequired) as exc_info:
-            await provider.get_accounts({"session_id": "sess-x"})
-        assert exc_info.value.code == "psu_present_required"

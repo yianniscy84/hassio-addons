@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import re
 import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -28,17 +29,18 @@ def free_host_port() -> int:
         return int(s.getsockname()[1])
 
 
-def detect_port(config_path: Path) -> int | None:
+def detect_endpoint(config_path: Path) -> tuple[str, int] | None:
     data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
     webui = str(data.get("webui") or "")
+    scheme = "https" if webui.lower().startswith("https://") else "http"
     m = re.search(r"\[PORT:(\d+)\]", webui)
     if m:
-        return int(m.group(1))
+        return scheme, int(m.group(1))
     ports = data.get("ports") or {}
     for key in ports:
         m = re.match(r"(\d+)", str(key))
         if m:
-            return int(m.group(1))
+            return scheme, int(m.group(1))
     return None
 
 
@@ -50,11 +52,12 @@ def discover_addons() -> list[str]:
     return addons
 
 
-def check_http(port: int) -> int | None:
-    url = f"http://127.0.0.1:{port}/"
+def check_http(port: int, scheme: str = "http") -> int | None:
+    url = f"{scheme}://127.0.0.1:{port}/"
     req = urllib.request.Request(url, method="GET")
+    ctx = ssl._create_unverified_context() if scheme == "https" else None
     try:
-        with urllib.request.urlopen(req, timeout=3) as resp:
+        with urllib.request.urlopen(req, timeout=3, context=ctx) as resp:
             return int(resp.status)
     except urllib.error.HTTPError as exc:
         return int(exc.code)
@@ -84,7 +87,8 @@ def smoke_test_addon(slug: str, build: bool, prune: bool, timeout_s: int) -> tup
         if build_proc.returncode != 0:
             return False, f"docker build failed (exit {build_proc.returncode})"
 
-    container_port = detect_port(cfg_path)
+    endpoint = detect_endpoint(cfg_path)
+    scheme, container_port = endpoint if endpoint else ("http", None)
     host_port = free_host_port() if container_port else None
 
     run_cmd(["docker", "rm", "-f", container_name])
@@ -110,7 +114,7 @@ def smoke_test_addon(slug: str, build: bool, prune: bool, timeout_s: int) -> tup
             if not running:
                 break
             if host_port:
-                http_code = check_http(host_port)
+                http_code = check_http(host_port, scheme)
                 if http_code is not None:
                     break
             else:

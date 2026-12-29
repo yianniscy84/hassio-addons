@@ -17,6 +17,7 @@ const api = vi.hoisted(() => ({
   categoryGroups: { list: vi.fn() },
   accounts: { list: vi.fn() },
   currencies: { list: vi.fn() },
+  payees: { list: vi.fn().mockResolvedValue([]) },
   recurring: {
     list: vi.fn(),
     create: vi.fn(),
@@ -64,6 +65,8 @@ const rent: RecurringTransaction = {
   holiday_calendar: null,
   grace_days: 0,
   match_keywords: null,
+  payee_id: null,
+  follow_last_amount: false,
   amount_tolerance_percent: 0,
   start_date: '2026-01-01',
   end_date: null,
@@ -207,6 +210,22 @@ describe('Duplicating a recurring record', () => {
     })
   })
 
+  it('keeps the expected payee and amount following', async () => {
+    api.recurring.list.mockResolvedValue([{ ...salary, payee_id: 'payee-1', follow_last_amount: true }])
+    api.accounts.list.mockResolvedValue([{ id: 'acct-1', name: 'Checking' }])
+    api.recurring.create.mockResolvedValue({ ...salary, id: 'rt-copy' })
+    const { user } = renderWithProviders(<RecurringPage />, { route: '/recurring' })
+
+    await screen.findByText('Salary')
+    await user.click(within(row('Salary')).getByRole('button', { name: t('recurring.duplicateAction') }))
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: t('common.save') }))
+
+    expect(api.recurring.create.mock.calls[0][0]).toMatchObject({
+      payee_id: 'payee-1',
+      follow_last_amount: true,
+    })
+  })
+
   it('keeps the due day a monthly bill had from its start date', async () => {
     const mid: RecurringTransaction = {
       ...salary, id: 'rt-mid', description: 'Insurance', type: 'debit', business_day: null,
@@ -313,5 +332,46 @@ describe('A recurring record on a closed account', () => {
     await waitFor(() => expect(accountField).toHaveTextContent('Checking'))
     expect(await options()).toHaveLength(openAccounts.length)
     expect(api.accounts.list).not.toHaveBeenCalledWith(true)
+  })
+})
+
+describe('The list on a phone (board task #1023)', () => {
+  // jsdom applies no CSS, so these read the classes that hide each part:
+  // below md the frequency and next date columns are hidden, below sm the
+  // status column, and the name cell carries them instead.
+  const ended: RecurringTransaction = { ...rent, id: 'rt-ended', description: 'Gym', is_active: false }
+
+  it('shows the frequency and next date under the name below md', async () => {
+    api.recurring.list.mockResolvedValue([rent])
+    renderWithProviders(<RecurringPage />, { route: '/recurring' })
+
+    await screen.findByText('Rent')
+    const nameCell = within(row('Rent')).getAllByRole('cell')[0]
+    const nextDate = new Date('2027-01-01T00:00:00').toLocaleDateString('en-US')
+    const under = within(nameCell).getByText(nextDate).closest('div')
+    expect(under).toHaveClass('md:hidden')
+    expect(within(under as HTMLElement).getByText(t('recurring.monthly'))).toBeInTheDocument()
+    // Frequency and date stack on their own lines; the date never breaks.
+    expect(under).toHaveClass('flex-col')
+    expect(within(nameCell).getByText(nextDate)).toHaveClass('whitespace-nowrap')
+    expect(within(nameCell).queryByText('·')).not.toBeInTheDocument()
+    expect(within(nameCell).queryByText(t('recurring.inactive'))).not.toBeInTheDocument()
+  })
+
+  it('marks an inactive record under its name below sm', async () => {
+    api.recurring.list.mockResolvedValue([rent, ended])
+    renderWithProviders(<RecurringPage />, { route: '/recurring' })
+
+    await screen.findByText('Gym')
+    const nameCell = within(row('Gym')).getAllByRole('cell')[0]
+    const badge = within(nameCell).getByText(t('recurring.inactive'))
+    expect(badge).toHaveClass('sm:hidden')
+    // text-foreground on bg-muted clears 4.5:1 in both themes (DESIGN.md).
+    expect(badge).toHaveClass('text-foreground')
+    expect(badge).not.toHaveClass('text-muted-foreground')
+    // The status column, shown from sm up, keeps its own label.
+    const statusCells = within(row('Gym')).getAllByText(t('recurring.inactive'))
+    expect(statusCells).toHaveLength(2)
+    for (const label of statusCells) expect(label).toHaveClass('text-foreground')
   })
 })

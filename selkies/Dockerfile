@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/selkies-project/selkies/desktop:2.3.0-ubuntu26.04
+ARG BUILD_FROM=ghcr.io/selkies-project/selkies/desktop:2.3.2-ubuntu26.04
 
 # ============================================================================
 # Runtime — based on official Selkies Desktop image (Ubuntu 26.04)
@@ -22,7 +22,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
          chmod +x /usr/bin/with-contenv; \
        fi
 
-ARG BUILD_VERSION=2.3.0-ha
+ARG BUILD_VERSION=2.3.2-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \
