@@ -1,4 +1,4 @@
-ARG BUILD_FROM=diegosouzapw/omniroute:latest
+ARG BUILD_FROM=diegosouzapw/omniroute:3.8.56
 
 # ============================================================================
 # Runtime — based on the official OmniRoute image
@@ -25,7 +25,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
     && cp /usr/local/lib/with-contenv-stub /usr/bin/with-contenv \
     && chmod +x /usr/bin/with-contenv
 
-ARG BUILD_VERSION=3.8.55-ha2
+ARG BUILD_VERSION=3.8.56-ha
 ARG BUILD_ARCH=amd64
 
 LABEL \

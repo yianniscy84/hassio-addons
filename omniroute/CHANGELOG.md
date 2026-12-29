@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.8.56-ha
+
+- Sync with upstream OmniRoute v3.8.56 (from v3.8.55)
+- Pin `BUILD_FROM` to `diegosouzapw/omniroute:3.8.56` instead of `:latest` for reproducible builds
+- Upstream: API key group model rules now also apply to combos, `/v1/search`, `/v1/web/fetch`, and other `/v1` routes
+
 ## 3.8.55-ha2
 
 - Fix: Stop overriding empty `initial_password` with `"omniroute"` in `run.sh` so upstream's `CHANGEME` default matches the login screen

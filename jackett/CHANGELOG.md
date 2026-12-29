@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.350-ha
+
+- Sync with upstream Jackett `v0.25.350` (from `v0.25.212`)
+
 ## 0.25.212-ha
 
 - Sync with upstream Jackett `v0.25.212` (from `v0.25.176`)

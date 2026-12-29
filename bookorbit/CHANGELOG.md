@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.14.0-ha
+
+- Sync with upstream BookOrbit v3.14.0 (`ghcr.io/bookorbit/bookorbit:3.14.0`)
+- Upstream: Adds Discover page for books beyond your library (Audible/Goodreads suggestions)
+
 ## 3.13.0-ha
 
 - Sync with upstream BookOrbit v3.13.0 (`ghcr.io/bookorbit/bookorbit:3.13.0`)

@@ -3,7 +3,7 @@ description: >-
   Self-hosted library management and reading platform for ebooks, PDFs,
   audiobooks, and comics with EPUB/PDF/CBZ readers, Kobo/KOReader sync,
   and OPDS support.
-version: "3.13.0-ha"
+version: "3.14.0-ha"
 slug: "bookorbit"
 init: false
 arch:

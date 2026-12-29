@@ -5,8 +5,8 @@ ARG BUILD_FROM=alpine:3.21
 # ============================================================================
 FROM ${BUILD_FROM}
 
-ARG PROWLARR_VERSION=3.1.0.5799
-ARG BUILD_VERSION=3.1.0.5799-ha
+ARG PROWLARR_VERSION=3.2.1.5871
+ARG BUILD_VERSION=3.2.1.5871-ha
 ARG BUILD_ARCH=amd64
 
 ENV XDG_CONFIG_HOME="/data/xdg"

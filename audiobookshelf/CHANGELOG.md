@@ -1,5 +1,11 @@
 # Changelog — Audiobookshelf Add-on
 
+## 3.0.1-ha
+
+- Sync with upstream Audiobookshelf v3.0.1 (`ghcr.io/advplyr/audiobookshelf:3.0.1`)
+- Breaking (upstream v3.0.0): Legacy auth tokens removed; server now uses the new React web client (`audiobookshelf-client-react` v1.1.0)
+- Fix (upstream v3.0.1): Server startup crash writing router base path
+
 ## 2.39.0-ha
 
 - Sync with upstream Audiobookshelf v2.39.0 (`ghcr.io/advplyr/audiobookshelf:2.39.0`)

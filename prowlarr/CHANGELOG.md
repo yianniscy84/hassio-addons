@@ -1,5 +1,9 @@
 # Changelog — Prowlarr Add-on
 
+## 3.2.1.5871-ha
+
+- Sync with upstream Prowlarr `v3.2.1.5871` (`linux-musl-core` on Alpine 3.21)
+
 ## 3.1.0.5799-ha
 
 - Initial release of the Prowlarr Home Assistant OS add-on.

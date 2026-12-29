@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1-ha
+
+- Sync with upstream Shelfmark v1.9.1 (`ghcr.io/calibrain/shelfmark:v1.9.1`)
+
 ## 1.8.0-ha
 
 - Initial release of the Shelfmark Home Assistant OS app.
