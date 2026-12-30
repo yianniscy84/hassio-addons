@@ -1,0 +1,30 @@
+configuration:
+  folder:
+    name: Notes Folder
+    description: >-
+      Path containing your plain Markdown (.md) notes (default /data/space).
+      Point this at /share/obsidian or another /share folder to open an existing Obsidian vault.
+  user:
+    name: Username
+    description: >-
+      Optional username for basic authentication. Leave empty together with Password to disable authentication.
+  password:
+    name: Password
+    description: >-
+      Optional password for basic authentication. Required when Username is set.
+  read_only:
+    name: Read-Only Mode
+    description: >-
+      Prevent edits and allow browsing notes only.
+  index_page:
+    name: Index Page
+    description: >-
+      Default page opened when visiting the root URL (default "index").
+  url_prefix:
+    name: URL Prefix
+    description: >-
+      Optional path prefix when hosting SilverBullet behind a reverse proxy (for example "/notes").
+  timezone:
+    name: Timezone
+    description: >-
+      Optional IANA timezone for dates and logs (for example "Europe/Athens").

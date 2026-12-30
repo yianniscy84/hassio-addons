@@ -2,7 +2,7 @@ name: "SilverBullet"
 description: >-
   Lightweight, browser-based Markdown workspace and note-taking server that works
   directly on plain .md files with wikilinks, backlinks, search, and Space Lua.
-version: "3.0.1-ha"
+version: "3.0.1-ha1"
 slug: "silverbullet"
 init: false
 arch:

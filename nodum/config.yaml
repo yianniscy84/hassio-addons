@@ -3,7 +3,7 @@ description: >-
   Open-source, web-based knowledge base with Obsidian-style linked Markdown
   notes, backlinks, canvas, publishing, real-time collaboration, and a
   WebGL2 knowledge graph.
-version: "3.11.0-ha"
+version: "3.11.0-ha1"
 slug: "nodum"
 init: false
 arch:

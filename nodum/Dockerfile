@@ -1,6 +1,6 @@
 ARG BUILD_FROM=python:3.14-slim-bookworm
 ARG NODUM_VERSION=v3.11.0
-ARG BUILD_VERSION=3.11.0-ha
+ARG BUILD_VERSION=3.11.0-ha1
 ARG BUILD_ARCH=amd64
 
 # ============================================================================

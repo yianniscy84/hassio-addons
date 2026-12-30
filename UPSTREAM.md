@@ -143,7 +143,7 @@ The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd6
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `silverbullet/` | 3.0.1 | 3.0.1-ha | 2026-12-30 |
+| `silverbullet/` | 3.0.1 | 3.0.1-ha1 | 2026-12-30 |
 
 The silverbullet app packages the official `silverbulletmd/silverbullet` server release binaries on Alpine 3.21 (`amd64`, `aarch64`, `armv7`). Bump `SILVERBULLET_VERSION` + `BUILD_VERSION` in `silverbullet/Dockerfile` (and `version` in `silverbullet/config.yaml`, plus `silverbullet/updater.json`) to update.
 
@@ -151,7 +151,7 @@ The silverbullet app packages the official `silverbulletmd/silverbullet` server 
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `nodum/` | v3.11.0 | 3.11.0-ha | 2026-12-30 |
+| `nodum/` | v3.11.0 | 3.11.0-ha1 | 2026-12-30 |
 
 The nodum app builds `nodummd/nodum` from source into a single all-in-one container (`amd64` + `aarch64`) bundling PostgreSQL + `pgvector`, dual Redis 7 instances, MinIO (`ghcr.io/coollabsio/minio`), FastAPI, Celery worker/beat, Next.js standalone, and Nginx. Bump `NODUM_VERSION` + `BUILD_VERSION` in `nodum/Dockerfile` (and `version` in `nodum/config.yaml`, plus `nodum/updater.json`) to update.
 

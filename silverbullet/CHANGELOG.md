@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.1-ha1
+
+- Add `translations/en.yaml` for user-friendly option labels and descriptions in the Home Assistant OS UI.
+
 ## 3.0.1-ha
 
 - Initial Home Assistant add-on release packaging SilverBullet `3.0.1` (`amd64`, `aarch64`, `armv7`).

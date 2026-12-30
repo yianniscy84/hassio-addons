@@ -1,0 +1,68 @@
+configuration:
+  public_url:
+    name: Public URL
+    description: >-
+      External base URL used for CORS, links, and attachment URLs
+      (for example "http://homeassistant.local:8088" or "https://nodum.example.com").
+      Defaults to http://localhost:8088 when empty.
+  email_verification_required:
+    name: Require Email Verification
+    description: >-
+      Require a 6-digit email OTP code on new signups.
+      Only enable after configuring SMTP credentials below.
+  email_providers:
+    name: Email Providers
+    description: >-
+      Comma-separated email provider failover chain (default "smtp").
+  email_from_address:
+    name: Email From Address
+    description: >-
+      Sender address used for verification and system emails (default "noreply@localhost").
+  email_from_name:
+    name: Email From Name
+    description: >-
+      Sender display name used for verification and system emails (default "Nodum").
+  smtp_host:
+    name: SMTP Host
+    description: >-
+      Optional SMTP relay hostname for sending email.
+  smtp_port:
+    name: SMTP Port
+    description: >-
+      SMTP server port (default 587).
+  smtp_username:
+    name: SMTP Username
+    description: >-
+      Optional username for authenticating with the SMTP server.
+  smtp_password:
+    name: SMTP Password
+    description: >-
+      Optional password for authenticating with the SMTP server.
+  smtp_starttls:
+    name: SMTP STARTTLS
+    description: >-
+      Enable STARTTLS encryption for SMTP connections.
+  smtp_use_ssl:
+    name: SMTP Implicit SSL/TLS
+    description: >-
+      Enable implicit SSL/TLS (typically port 465) for SMTP connections.
+  api_workers:
+    name: API Workers
+    description: >-
+      Number of Uvicorn backend worker processes (1 to 8, default 2).
+  celery_concurrency:
+    name: Celery Concurrency
+    description: >-
+      Number of concurrent background task worker processes (1 to 8, default 2).
+  log_level:
+    name: Log Level
+    description: >-
+      Logging verbosity for the backend API and Celery workers (default INFO).
+  ai_allow_private_base_urls:
+    name: Allow Private AI URLs
+    description: >-
+      Allow bring-your-own-key AI endpoints on private LAN addresses (for example a local Ollama server).
+  timezone:
+    name: Timezone
+    description: >-
+      Optional IANA timezone for logs and scheduled tasks (for example "Europe/Athens").
