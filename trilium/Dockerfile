@@ -26,7 +26,7 @@ RUN if ! command -v with-contenv >/dev/null 2>&1; then \
       chmod +x /usr/bin/with-contenv; \
     fi
 
-ARG BUILD_VERSION=0.109.0-ha
+ARG BUILD_VERSION=0.109.0-ha1
 ARG BUILD_ARCH=amd64
 
 LABEL \
@@ -44,7 +44,7 @@ RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
 ENV TRILIUM_DATA_DIR=/data/trilium-data
 
 RUN mkdir -p "${TRILIUM_DATA_DIR}" \
-    && echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":"","TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED":false,"TRILIUM_SECURITY_SQL_CONSOLE_ENABLED":false}' > /data/options.json \
+    && echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":"","backend_scripting_enabled":false,"sql_console_enabled":false}' > /data/options.json \
     && chown -R 1000:1000 "${TRILIUM_DATA_DIR}"
 
 EXPOSE 8080

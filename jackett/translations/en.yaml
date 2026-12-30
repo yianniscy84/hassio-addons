@@ -1,0 +1,13 @@
+configuration:
+  log_requests:
+    name: Log HTTP Requests
+    description: Enable detailed HTTP request logging in Jackett.
+  tracing:
+    name: Enable Tracing
+    description: Enable verbose trace-level logging for troubleshooting indexers.
+  ignore_ssl_errors:
+    name: Ignore SSL Errors
+    description: Allow connections to trackers with invalid or self-signed TLS certificates.
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for container logs (for example "Europe/Athens").

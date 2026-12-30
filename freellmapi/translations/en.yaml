@@ -1,0 +1,13 @@
+configuration:
+  encryption_key:
+    name: Encryption Key
+    description: Optional AES-256 key for encrypting stored provider API keys. Leave empty to auto-generate and persist in /data.
+  proxy_url:
+    name: Outbound Proxy URL
+    description: Optional HTTP/HTTPS proxy URL for outbound LLM provider requests.
+  declarative_config:
+    name: Declarative Config Path
+    description: Optional path to a declarative FreeLLMAPI configuration file.
+  retention_days:
+    name: Log Retention (days)
+    description: Number of days to retain request and usage logs (default 90).

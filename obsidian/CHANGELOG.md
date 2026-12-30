@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.2-ls159-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 1.16.2-ls159-ha
 
 - Sync with upstream linuxserver/obsidian `v1.16.2-ls159` (`lscr.io/linuxserver/obsidian:v1.16.2-ls159`)

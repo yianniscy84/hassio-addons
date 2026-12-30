@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.91-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 0.16.91-ha
 
 - Sync with upstream FreeLLMAPI v0.16.91 (from v0.16.77)

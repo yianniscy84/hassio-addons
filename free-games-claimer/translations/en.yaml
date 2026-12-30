@@ -1,0 +1,253 @@
+configuration:
+  run_once:
+    name: Run once and exit
+    description: >-
+      When enabled, runs a single claiming pass and stops the container.
+      Keep disabled to use the built-in scheduler and keep noVNC online.
+  run_on_startup:
+    name: Run on startup
+    description: >-
+      Start a claiming pass immediately when the add-on starts.
+  scheduler_hours:
+    name: Scheduler interval (hours)
+    description: >-
+      How often to run automatically, counted from startup. Set to 0 to disable interval runs.
+  scheduler_fixed_times:
+    name: Fixed daily run times
+    description: >-
+      Optional comma-separated 24-hour times (for example "17:00,21:30").
+  scheduler_timezone:
+    name: Scheduler timezone
+    description: >-
+      Optional IANA timezone for fixed daily run times (for example "Europe/Athens").
+  timezone:
+    name: Container timezone
+    description: >-
+      Optional IANA timezone for logs and browser clock (for example "Europe/Athens").
+  vnc_password:
+    name: noVNC / VNC password
+    description: >-
+      Password required to view and control the remote browser. Leave empty for no password (not recommended on untrusted networks).
+  vnc_url:
+    name: Public noVNC URL
+    description: >-
+      Full public URL used for noVNC links inside notifications (for example "https://fgc.example.com"), replacing localhost:7080.
+  width:
+    name: Virtual display width
+    description: >-
+      Browser screen width in pixels (default 1280).
+  height:
+    name: Virtual display height
+    description: >-
+      Browser screen height in pixels (default 720).
+  show_browser:
+    name: Show browser
+    description: >-
+      Display the Chrome/Chromium window inside noVNC. Disable to run headless (hides manual login and captcha prompts).
+  notify:
+    name: Apprise notification URLs
+    description: >-
+      Optional comma-separated Apprise URLs (for example "tgram://token/chat_id,ntfy://topic").
+  discord_webhook:
+    name: Discord webhook URL
+    description: >-
+      Optional Discord webhook URL for claim summaries and alerts.
+  notify_skip_stores:
+    name: Silence notifications for stores
+    description: >-
+      Comma-separated store names to keep quiet while they still run (for example "aliexpress").
+  steam:
+    name: Steam
+    description: Claim free-to-keep Steam games.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Steam in scheduled runs.
+      username:
+        name: Username
+        description: Optional Steam account username for automatic login.
+      password:
+        name: Password
+        description: Optional Steam account password.
+  epic:
+    name: Epic Games
+    description: Claim weekly free games on the Epic Games Store.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Epic Games in scheduled runs.
+      email:
+        name: Email
+        description: Optional Epic Games account email.
+      password:
+        name: Password
+        description: Optional Epic Games account password.
+      otp_key:
+        name: 2FA authenticator secret
+        description: Optional TOTP manual entry key for automatic 2FA codes.
+      otp_codes:
+        name: 2FA backup recovery codes
+        description: Optional comma-separated recovery codes used after otp_key.
+      parental_pin:
+        name: Parental controls PIN
+        description: Optional PIN if Parental Controls are enabled.
+      mobile:
+        name: Claim mobile freebies
+        description: Also claim Epic's weekly free mobile game.
+      mobile_platforms:
+        name: Mobile platforms
+        description: Comma-separated platforms to claim (for example "android,ios").
+  prime:
+    name: Prime Gaming (Amazon)
+    description: Claim monthly free games and codes from Amazon Prime Gaming.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Prime Gaming in scheduled runs.
+      email:
+        name: Email
+        description: Optional Amazon account email.
+      password:
+        name: Password
+        description: Optional Amazon account password.
+      otp_key:
+        name: 2FA authenticator secret
+        description: Optional TOTP manual entry key for automatic 2FA codes.
+  gog:
+    name: GOG
+    description: Claim GOG giveaways and redeem GOG codes from Prime Gaming.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include GOG in scheduled runs.
+      email:
+        name: Email
+        description: Optional GOG account email.
+      password:
+        name: Password
+        description: Optional GOG account password.
+      otp_key:
+        name: 2FA authenticator secret
+        description: Optional TOTP manual entry key for automatic 2FA codes.
+      newsletter:
+        name: Keep GOG newsletter
+        description: Keep newsletter enabled after claiming (false automatically unsubscribes).
+  legacy:
+    name: Legacy Games
+    description: Redeem Legacy Games codes from Prime Gaming.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Legacy Games code redemption.
+      email:
+        name: Email
+        description: Optional Legacy Games account email.
+      password:
+        name: Password
+        description: Optional Legacy Games account password.
+  microsoft:
+    name: Microsoft Store
+    description: Redeem Prime Gaming Microsoft codes and free Microsoft games.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Microsoft Store in scheduled runs.
+      email:
+        name: Email
+        description: Optional Microsoft account email.
+      password:
+        name: Password
+        description: Optional Microsoft account password.
+      otp_key:
+        name: 2FA authenticator secret
+        description: Optional TOTP manual entry key for automatic 2FA codes.
+  ubisoft:
+    name: Ubisoft
+    description: Claim free Ubisoft Connect game giveaways.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Ubisoft in scheduled runs.
+      email:
+        name: Email
+        description: Optional Ubisoft account email.
+      password:
+        name: Password
+        description: Optional Ubisoft account password.
+      otp_key:
+        name: 2FA authenticator secret
+        description: Optional TOTP manual entry key for automatic 2FA codes.
+  aliexpress:
+    name: AliExpress
+    description: Daily AliExpress coin check-in.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include AliExpress check-in in scheduled runs.
+      email:
+        name: Email
+        description: Optional AliExpress account email.
+      password:
+        name: Password
+        description: Optional AliExpress account password.
+      min_coins:
+        name: Minimum coins threshold
+        description: Wait and retry if fewer coins than this appear (default 2).
+  unity:
+    name: Unity Asset Store
+    description: Claim weekly free assets on the Unity Asset Store.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Unity Asset Store in scheduled runs.
+      email:
+        name: Email
+        description: Optional Unity account email.
+      password:
+        name: Password
+        description: Optional Unity account password.
+  fab:
+    name: Fab (Epic)
+    description: Claim free assets on Fab using your Epic Games account.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Fab in scheduled runs.
+  itchio:
+    name: Itch.io
+    description: Claim free games on Itch.io (sign in via noVNC).
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Itch.io in scheduled runs.
+  fanatical:
+    name: Fanatical
+    description: Claim free Steam keys from Fanatical giveaways.
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Fanatical in scheduled runs.
+      email:
+        name: Email
+        description: Optional Fanatical account email.
+      password:
+        name: Password
+        description: Optional Fanatical account password.
+  indiegala:
+    name: IndieGala
+    description: Claim free games on IndieGala (sign in via noVNC).
+    fields:
+      enabled:
+        name: Enabled
+        description: Include IndieGala in scheduled runs.
+  alienware:
+    name: Alienware Arena
+    description: Claim giveaways on Alienware Arena (sign in via noVNC).
+    fields:
+      enabled:
+        name: Enabled
+        description: Include Alienware Arena in scheduled runs.
+  env_vars:
+    name: Extra environment variables
+    description: >-
+      Optional list of name/value pairs passed through to the container for any other upstream setting.

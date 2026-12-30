@@ -1,0 +1,16 @@
+configuration:
+  vault_dir:
+    name: Vault Directory
+    description: Path where plain Markdown (.md) Obsidian vaults are stored (default /share/obsidian).
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for the desktop session (for example "Europe/Athens").
+  custom_user:
+    name: Desktop Username
+    description: Username used for Selkies web desktop authentication (default obsidian).
+  password:
+    name: Desktop Password
+    description: Password for the Selkies web desktop. Change this from the default before exposing on your network.
+  disable_dev_shm_usage:
+    name: Disable /dev/shm Usage
+    description: Pass --disable-dev-shm-usage to Electron/Chromium to avoid crashes under HAOS's 64MB /dev/shm limit.

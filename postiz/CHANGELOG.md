@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.31.0-ha1
+
+- Mask `x_api_key` as a `password?` field in `config.yaml`.
+
 ## 2.31.0-ha
 
 - Sync with upstream Postiz v2.31.0 (from v2.30.0)

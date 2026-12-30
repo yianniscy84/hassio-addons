@@ -1,5 +1,9 @@
 # Changelog — Audiobookshelf Add-on
 
+## 3.0.1-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 3.0.1-ha
 
 - Sync with upstream Audiobookshelf v3.0.1 (`ghcr.io/advplyr/audiobookshelf:3.0.1`)

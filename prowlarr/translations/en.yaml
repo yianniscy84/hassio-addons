@@ -1,0 +1,10 @@
+configuration:
+  url_base:
+    name: URL Base Path
+    description: Optional URL base path when serving Prowlarr behind a reverse proxy (leave empty for root path).
+  log_level:
+    name: Log Level
+    description: Logging verbosity (trace, debug, info, warn, error, or fatal).
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for container logs (for example "Europe/Athens").

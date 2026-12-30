@@ -3,7 +3,7 @@ description: >-
   Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG,
   Microsoft, Ubisoft, and more using Chrome/Chromium with a browser-based noVNC
   interface and built-in scheduler.
-version: "1.18-ha"
+version: "1.18-ha1"
 slug: "free-games-claimer"
 init: false
 arch:
@@ -28,7 +28,6 @@ backup: cold
 stage: stable
 
 options:
-  stores: "steam,epic,prime,gog"
   run_once: false
   run_on_startup: true
   scheduler_hours: 12
@@ -38,13 +37,52 @@ options:
   vnc_password: ""
   width: 1280
   height: 720
-  show: true
+  show_browser: true
   notify: ""
   discord_webhook: ""
+  steam:
+    enabled: true
+    username: ""
+    password: ""
+  epic:
+    enabled: true
+    email: ""
+    password: ""
+    otp_key: ""
+    parental_pin: ""
+  prime:
+    enabled: true
+    email: ""
+    password: ""
+    otp_key: ""
+  gog:
+    enabled: true
+    email: ""
+    password: ""
+    otp_key: ""
+  legacy:
+    enabled: false
+  microsoft:
+    enabled: false
+  ubisoft:
+    enabled: false
+  aliexpress:
+    enabled: false
+  unity:
+    enabled: false
+  fab:
+    enabled: false
+  itchio:
+    enabled: false
+  fanatical:
+    enabled: false
+  indiegala:
+    enabled: false
+  alienware:
+    enabled: false
   env_vars: []
 
 schema:
-  stores: str
   run_once: bool
   run_on_startup: bool
   scheduler_hours: int(0,)
@@ -52,11 +90,72 @@ schema:
   scheduler_timezone: str?
   timezone: str?
   vnc_password: password?
+  vnc_url: str?
   width: int(640,)
   height: int(480,)
-  show: bool
+  show_browser: bool
   notify: str?
   discord_webhook: password?
+  notify_skip_stores: str?
+  steam:
+    enabled: bool
+    username: str?
+    password: password?
+  epic:
+    enabled: bool
+    email: str?
+    password: password?
+    otp_key: password?
+    otp_codes: password?
+    parental_pin: password?
+    mobile: bool?
+    mobile_platforms: str?
+  prime:
+    enabled: bool
+    email: str?
+    password: password?
+    otp_key: password?
+  gog:
+    enabled: bool
+    email: str?
+    password: password?
+    otp_key: password?
+    newsletter: bool?
+  legacy:
+    enabled: bool
+    email: str?
+    password: password?
+  microsoft:
+    enabled: bool
+    email: str?
+    password: password?
+    otp_key: password?
+  ubisoft:
+    enabled: bool
+    email: str?
+    password: password?
+    otp_key: password?
+  aliexpress:
+    enabled: bool
+    email: str?
+    password: password?
+    min_coins: int(0,)?
+  unity:
+    enabled: bool
+    email: str?
+    password: password?
+  fab:
+    enabled: bool
+  itchio:
+    enabled: bool
+  fanatical:
+    enabled: bool
+    email: str?
+    password: password?
+  indiegala:
+    enabled: bool
+  alienware:
+    enabled: bool
   env_vars:
     - name: match(^[A-Za-z0-9_]+$)
       value: str?

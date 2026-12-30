@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29.0-ha1
+
+- Mask `secret_key`, `db_password`, `pluggy_client_secret`, and `oidc_client_secret` as `password` fields, and add 15 missing entries to `translations/en.yaml`.
+
 ## 0.29.0-ha
 
 - Sync with upstream Securo v0.29.0 (from v0.27.0, including v0.28.0)

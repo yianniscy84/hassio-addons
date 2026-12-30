@@ -10,12 +10,12 @@ configuration:
     name: External PostgreSQL Database URL
     description: >-
       PostgreSQL connection string for an external server, e.g.
-      postgresql://user:password@host:5432/postiz — leave empty to use the
+      postgresql://user:password@host:5432/postiz. Leave empty to use the
       bundled PostgreSQL database stored in /data/postgres.
   redis_url:
     name: External Redis URL
     description: >-
-      Redis connection URL for an external server, e.g. redis://host:6379 —
+      Redis connection URL for an external server, e.g. redis://host:6379.
       leave empty to use the bundled in-container Redis server.
   disable_registration:
     name: Disable Registration

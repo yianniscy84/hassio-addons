@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 1.6.0-ha
 
 - Sync with upstream Shoutrrr v1.6.0 (from v1.5.9)

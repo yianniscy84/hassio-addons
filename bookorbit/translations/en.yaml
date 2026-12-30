@@ -1,0 +1,19 @@
+configuration:
+  app_url:
+    name: Application URL
+    description: Optional public URL where BookOrbit is reachable (used for links and callbacks).
+  books_path:
+    name: Books Directory
+    description: Path where library files are stored (default /data/books).
+  database_url:
+    name: External Database URL
+    description: Optional PostgreSQL connection URL. Leave empty to use the bundled PostgreSQL instance.
+  setup_bootstrap_token:
+    name: Setup Bootstrap Token
+    description: Optional token protecting initial administrator setup.
+  disable_local_auth:
+    name: Disable Local Authentication
+    description: Disable username/password sign-in (enable only after configuring an external identity provider).
+  log_level:
+    name: Log Level
+    description: Logging verbosity (debug, info, warn, or error).

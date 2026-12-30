@@ -2,7 +2,7 @@ name: "Obsidian"
 description: >-
   Self-hosted Obsidian desktop workspace streamed to your browser via Selkies
   with plain Markdown (.md) vaults, HAOS backups, and external sync support.
-version: "1.16.2-ls159-ha"
+version: "1.16.2-ls159-ha1"
 slug: "obsidian"
 init: false
 arch:

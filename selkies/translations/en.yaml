@@ -1,0 +1,25 @@
+configuration:
+  basic_auth_user:
+    name: Desktop Username
+    description: Username for Selkies web desktop authentication (default ubuntu).
+  password:
+    name: Desktop Password
+    description: Password for Selkies web desktop authentication. Change this from the default before exposing on your network.
+  enable_https:
+    name: Enable HTTPS
+    description: Serve the Selkies web desktop over HTTPS using a self-signed certificate (recommended).
+  mode:
+    name: Streaming Mode
+    description: Video transport protocol (websockets works best through firewalls; webrtc offers lower latency on LAN).
+  enable_dual_mode:
+    name: Enable Dual Mode
+    description: Allow switching between WebSockets and WebRTC inside the Selkies UI.
+  wayland:
+    name: Use Wayland
+    description: Run the desktop session with Wayland instead of X11 (experimental).
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for the desktop session (for example "Europe/Athens").
+  disable_dev_shm_usage:
+    name: Disable /dev/shm Usage
+    description: Apply --disable-dev-shm-usage for Chromium-based browsers to avoid crashes under HAOS's 64MB /dev/shm limit.

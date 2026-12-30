@@ -1,0 +1,88 @@
+configuration:
+  app_url:
+    name: Application URL
+    description: Public URL where Shoutrrr is accessed (used for OAuth callbacks, cookies, and generated links).
+  app_key:
+    name: Application Key
+    description: Laravel APP_KEY used for encryption. Leave empty to auto-generate and persist in /data.
+  log_level:
+    name: Log Level
+    description: Application logging verbosity (debug, info, notice, warning, or error).
+  registrations_enabled:
+    name: Allow New Registrations
+    description: Allow new users to create accounts on this Shoutrrr instance.
+  trusted_proxies:
+    name: Trusted Proxies
+    description: Reverse proxy IP addresses or CIDRs trusted for forwarded headers (for example "*").
+  queue_workers:
+    name: Queue Workers
+    description: Number of background queue worker processes (1 to 4).
+  mail_enabled:
+    name: Enable SMTP Mail
+    description: Enable outgoing email for invitations and notifications.
+  mail_host:
+    name: SMTP Host
+    description: Hostname or IP address of your SMTP server.
+  mail_port:
+    name: SMTP Port
+    description: SMTP port (commonly 587 for TLS or 465 for SSL).
+  mail_username:
+    name: SMTP Username
+    description: Username for SMTP authentication.
+  mail_password:
+    name: SMTP Password
+    description: Password for SMTP authentication.
+  mail_encryption:
+    name: SMTP Encryption
+    description: Encryption mode for SMTP connections (tls, ssl, or none).
+  mail_from_address:
+    name: SMTP From Address
+    description: Sender email address for outgoing messages.
+  mail_from_name:
+    name: SMTP From Name
+    description: Display name for outgoing emails (default Shoutrrr).
+  x_client_id:
+    name: X (Twitter) Client ID
+    description: OAuth client ID for connecting X accounts.
+  x_client_secret:
+    name: X (Twitter) Client Secret
+    description: OAuth client secret for connecting X accounts.
+  linkedin_client_id:
+    name: LinkedIn Client ID
+    description: OAuth client ID for connecting personal LinkedIn profiles.
+  linkedin_client_secret:
+    name: LinkedIn Client Secret
+    description: OAuth client secret for connecting personal LinkedIn profiles.
+  linkedin_pages_client_id:
+    name: LinkedIn Pages Client ID
+    description: OAuth client ID for connecting LinkedIn company pages.
+  linkedin_pages_client_secret:
+    name: LinkedIn Pages Client Secret
+    description: OAuth client secret for connecting LinkedIn company pages.
+  facebook_client_id:
+    name: Facebook Client ID
+    description: OAuth app ID for connecting Facebook Pages.
+  facebook_client_secret:
+    name: Facebook Client Secret
+    description: OAuth app secret for connecting Facebook Pages.
+  threads_client_id:
+    name: Threads Client ID
+    description: OAuth app ID for connecting Threads accounts.
+  threads_client_secret:
+    name: Threads Client Secret
+    description: OAuth app secret for connecting Threads accounts.
+  google_client_id:
+    name: Google Client ID
+    description: OAuth client ID for Google sign-in or integrations.
+  google_client_secret:
+    name: Google Client Secret
+    description: OAuth client secret for Google sign-in or integrations.
+  metrics_enabled:
+    name: Enable Metrics
+    description: Collect and display post and follower analytics where supported by the platform API.
+  engagement_enabled:
+    name: Enable Engagement Inbox
+    description: Enable the replies and engagement inbox where supported by the platform API.
+  messages_enabled:
+    name: Enable Direct Messages
+    description: Enable direct message features where supported by the platform API.

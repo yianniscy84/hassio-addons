@@ -1,0 +1,16 @@
+configuration:
+  router_base_path:
+    name: Router Base Path
+    description: Optional URL subpath when serving Audiobookshelf behind a reverse proxy (leave empty for root path).
+  allow_iframe:
+    name: Allow Iframe Embedding
+    description: Allow embedding the Audiobookshelf web UI inside iframes.
+  backup_path:
+    name: Backup Directory
+    description: Path where Audiobookshelf stores its internal backups (default /data/backups).
+  log_level:
+    name: Log Level
+    description: Logging verbosity (debug, info, warn, or error).
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for logs and scheduled tasks (for example "Europe/Athens").

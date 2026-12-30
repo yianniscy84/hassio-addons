@@ -2,7 +2,7 @@ name: "Postiz"
 description: >-
   Open-source social media scheduling, analytics, and automation platform
   with AI agent capabilities and Model Context Protocol (MCP) integrations.
-version: "2.31.0-ha"
+version: "2.31.0-ha1"
 slug: "postiz"
 init: false
 arch:
@@ -73,7 +73,7 @@ schema:
   cloudflare_secret_access_key: password?
   cloudflare_bucketname: str?
   cloudflare_bucket_url: str?
-  x_api_key: str?
+  x_api_key: password?
   x_api_secret: password?
   linkedin_client_id: str?
   linkedin_client_secret: password?

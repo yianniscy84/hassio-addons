@@ -85,4 +85,49 @@ configuration:
     description: API key for the OpenAI-compatible endpoint, if required.
   agents_embedding_provider:
     name: Embedding Provider
-    description: Knowledge-base embeddings. Use ollama, openai, or openai_compatible — native (fastembed) is unavailable on Alpine.
+    description: Knowledge-base embeddings. Use ollama, openai, or openai_compatible (native fastembed is unavailable on Alpine).
+  bank_sync_min_interval_hours:
+    name: Bank Sync Minimum Interval (hours)
+    description: Minimum number of hours between automatic bank sync runs.
+  enable_banking_oauth_redirect_uri:
+    name: Enable Banking OAuth Redirect URI
+    description: Explicit OAuth callback URL for Enable Banking (leave empty to derive from Frontend URL).
+  enable_banking_private_key_file:
+    name: Enable Banking Private Key File
+    description: Path to the PEM private key file used for Enable Banking JWT signing.
+  fx_sync_mode:
+    name: FX Sync Mode
+    description: Foreign exchange rate sync mode (for example on_demand).
+  oidc_admin_roles:
+    name: OIDC Admin Roles
+    description: Comma-separated role or group names granted administrator access.
+  oidc_auto_register:
+    name: OIDC Auto-Register Users
+    description: Automatically create a Securo user account on first OIDC login.
+  oidc_existing_user_link_mode:
+    name: OIDC Existing User Link Mode
+    description: Policy for linking OIDC logins to existing local accounts (disabled, verified_email, or email).
+  oidc_redirect_uri:
+    name: OIDC Redirect URI
+    description: Explicit OIDC callback URL (leave empty to derive from Frontend URL).
+  oidc_require_verified_email:
+    name: OIDC Require Verified Email
+    description: Reject OIDC logins unless the provider marks the email address as verified.
+  oidc_roles_claim:
+    name: OIDC Roles Claim
+    description: Token claim name containing user roles or groups (default groups).
+  oidc_scopes:
+    name: OIDC Scopes
+    description: Space-separated OpenID Connect scopes requested during sign-in (default "openid email profile").
+  oidc_sync_roles:
+    name: OIDC Sync Roles
+    description: Keep user roles synchronized with the OIDC roles claim on every login.
+  oidc_workspace_role_map:
+    name: OIDC Workspace Role Map
+    description: Optional mapping from OIDC groups to Securo workspace roles.
+  simplefin_api_url:
+    name: SimpleFIN API URL
+    description: Base URL for the SimpleFIN Bridge API.
+  trusted_proxy_hops:
+    name: Trusted Proxy Hops
+    description: Number of reverse proxy hops in front of Securo for forwarded IP/protocol headers.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.38.0-ha1
+
+- Fix YAML syntax error in `translations/en.yaml` (`smtp_from_name` description).
+
 All notable changes to the Vaultwarden Home Assistant add-on will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),

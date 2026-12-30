@@ -2,7 +2,7 @@ name: "Portainer"
 description: >-
   Docker container management GUI for inspecting containers, images, volumes,
   networks, logs, and disk usage on your Home Assistant OS host.
-version: "2.45.6-ha"
+version: "2.45.6-ha1"
 slug: "portainer"
 init: false
 arch:

@@ -1,0 +1,22 @@
+configuration:
+  ingest_dir:
+    name: Books Output Directory
+    description: Directory where downloaded ebooks and audiobooks are saved (default /data/books).
+  search_mode:
+    name: Search Mode
+    description: Default search mode in the web UI (universal or direct).
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for container logs (for example "Europe/Athens").
+  puid:
+    name: User ID (PUID)
+    description: Optional UID for ownership of downloaded files (0 runs as default).
+  pgid:
+    name: Group ID (PGID)
+    description: Optional GID for ownership of downloaded files (0 runs as default).
+  api_key:
+    name: API Key
+    description: Optional API key for protecting programmatic access to Shelfmark.
+  use_cf_bypass:
+    name: Enable Cloudflare Bypass
+    description: Use the built-in Chromium/SeleniumBase bypasser for Cloudflare-protected sources.

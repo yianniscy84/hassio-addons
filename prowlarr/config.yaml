@@ -2,7 +2,7 @@ name: "Prowlarr"
 description: >-
   Indexer manager and proxy built on the popular arr .net/reactjs base stack
   to integrate with your various PVR apps (Sonarr, Radarr, Lidarr, Readarr).
-version: "3.2.1.5871-ha"
+version: "3.2.1.5871-ha1"
 slug: "prowlarr"
 init: false
 arch:

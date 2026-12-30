@@ -1,0 +1,10 @@
+configuration:
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for container logs (for example "Europe/Athens").
+  log_level:
+    name: Log Level
+    description: Logging verbosity (debug, info, warn, or error).
+  http_enabled:
+    name: Enable HTTP Port
+    description: Serve the Portainer web UI on HTTP port 9000 in addition to HTTPS port 9443.

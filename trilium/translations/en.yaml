@@ -1,0 +1,22 @@
+configuration:
+  instance_name:
+    name: Instance Name
+    description: Optional display name shown in the Trilium interface.
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for logs and scheduled tasks (for example "Europe/Athens").
+  log_retention_days:
+    name: Log Retention (days)
+    description: Number of days to keep Trilium server logs (1 to 3650, default 90).
+  read_only:
+    name: Read-Only Mode
+    description: Disable editing and run Trilium in read-only mode.
+  trusted_reverse_proxy:
+    name: Trusted Reverse Proxy
+    description: Express trust proxy setting such as loopback, linklocal, uniquelocal, an IP, or CIDR.
+  backend_scripting_enabled:
+    name: Enable Backend Scripting
+    description: Allow executing backend JavaScript code notes (keep disabled unless trusted).
+  sql_console_enabled:
+    name: Enable SQL Console
+    description: Allow running raw SQL queries against the database from the UI (keep disabled unless needed).

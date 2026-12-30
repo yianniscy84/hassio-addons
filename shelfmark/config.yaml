@@ -3,7 +3,7 @@ description: >-
   Self-hosted ebook and audiobook search and download manager with web UI,
   universal metadata search, direct downloads with built-in Cloudflare bypass,
   and Prowlarr/Jackett/download client integrations.
-version: "1.9.1-ha"
+version: "1.9.1-ha1"
 slug: "shelfmark"
 init: false
 arch:

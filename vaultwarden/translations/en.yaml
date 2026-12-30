@@ -66,7 +66,7 @@ configuration:
       Sender email address for outgoing messages (e.g. vault@example.com).
   smtp_from_name:
     name: SMTP Sender Name
-    description: Display name for outgoing emails (default: Vaultwarden).
+    description: "Display name for outgoing emails (default: Vaultwarden)."
   smtp_port:
     name: SMTP Port
     description: SMTP port (usually 587 for STARTTLS, 465 for TLS, or 25).

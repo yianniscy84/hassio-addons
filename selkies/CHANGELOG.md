@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 2.3.2-ha
 
 - Sync with upstream Selkies `2.3.2` (`ghcr.io/selkies-project/selkies/desktop:2.3.2-ubuntu26.04`)

@@ -10,7 +10,7 @@ DATA_DIR=/data/trilium-data
 
 # Seed default options if missing (standalone / non-HA testing)
 if [ ! -f "${CONFIG_PATH}" ]; then
-    echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":"","TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED":false,"TRILIUM_SECURITY_SQL_CONSOLE_ENABLED":false}' > "${CONFIG_PATH}"
+    echo '{"instance_name":"","timezone":"","log_retention_days":90,"read_only":false,"trusted_reverse_proxy":"","backend_scripting_enabled":false,"sql_console_enabled":false}' > "${CONFIG_PATH}"
 fi
 
 # ----------------------------------------------------------------------------
@@ -21,8 +21,8 @@ TIMEZONE_OPT=$(bashio::config 'timezone')
 LOG_RETENTION_DAYS=$(bashio::config 'log_retention_days')
 READ_ONLY=$(bashio::config 'read_only')
 TRUSTED_REVERSE_PROXY=$(bashio::config 'trusted_reverse_proxy')
-SEC_BACKEND_SCRIPTING=$(bashio::config 'TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED')
-SEC_SQL_CONSOLE=$(bashio::config 'TRILIUM_SECURITY_SQL_CONSOLE_ENABLED')
+SEC_BACKEND_SCRIPTING=$(bashio::config 'backend_scripting_enabled')
+SEC_SQL_CONSOLE=$(bashio::config 'sql_console_enabled')
 
 # Defaults when running outside the HA supervisor (the stub returns '' for missing keys)
 [ -n "${LOG_RETENTION_DAYS}" ] || LOG_RETENTION_DAYS=90

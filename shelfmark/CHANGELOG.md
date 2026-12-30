@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 1.9.1-ha
 
 - Sync with upstream Shelfmark v1.9.1 (`ghcr.io/calibrain/shelfmark:v1.9.1`)

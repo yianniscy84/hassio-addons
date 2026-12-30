@@ -2,7 +2,7 @@ name: "Selkies"
 description: >-
   Low-latency HTML5 remote Linux desktop streamed to your browser via Selkies
   (WebSockets & WebRTC) with persistent home storage and built-in app runner.
-version: "2.3.2-ha"
+version: "2.3.2-ha1"
 slug: "selkies"
 init: false
 arch:

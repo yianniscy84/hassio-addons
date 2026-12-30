@@ -1,5 +1,9 @@
 # Changelog — Trilium Add-on
 
+## 0.109.0-ha1
+
+- Breaking change: renamed `TRILIUM_SECURITY_BACKEND_SCRIPTING_ENABLED` to `backend_scripting_enabled` and `TRILIUM_SECURITY_SQL_CONSOLE_ENABLED` to `sql_console_enabled`; added `translations/en.yaml`.
+
 ## 0.109.0-ha
 
 - Sync with upstream TriliumNext v0.109.0 (`triliumnext/trilium:v0.109.0`)

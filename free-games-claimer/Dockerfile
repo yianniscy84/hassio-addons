@@ -15,7 +15,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
          chmod +x /usr/bin/with-contenv; \
        fi
 
-ARG BUILD_VERSION=1.18-ha
+ARG BUILD_VERSION=1.18-ha1
 ARG BUILD_ARCH=amd64
 
 LABEL \
@@ -32,7 +32,7 @@ RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
 RUN rm -rf /fgc/data \
     && mkdir -p /data/fgc/browser /data/fgc/screenshots \
     && ln -s /data/fgc /fgc/data \
-    && echo '{"stores":"steam,epic,prime,gog","run_once":false,"run_on_startup":true,"scheduler_hours":12,"scheduler_fixed_times":"","scheduler_timezone":"","timezone":"","vnc_password":"","width":1280,"height":720,"show":true,"notify":"","discord_webhook":"","env_vars":[]}' > /data/options.json
+    && echo '{"run_once":false,"run_on_startup":true,"scheduler_hours":12,"scheduler_fixed_times":"","scheduler_timezone":"","timezone":"","vnc_password":"","width":1280,"height":720,"show_browser":true,"notify":"","discord_webhook":"","steam":{"enabled":true},"epic":{"enabled":true},"prime":{"enabled":true},"gog":{"enabled":true},"env_vars":[]}' > /data/options.json
 
 EXPOSE 7080 5900
 

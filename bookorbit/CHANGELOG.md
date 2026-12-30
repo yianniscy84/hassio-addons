@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.14.0-ha1
+
+- Add Home Assistant UI translations (`translations/en.yaml`).
+
 ## 3.14.0-ha
 
 - Sync with upstream BookOrbit v3.14.0 (`ghcr.io/bookorbit/bookorbit:3.14.0`)

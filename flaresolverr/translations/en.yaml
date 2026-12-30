@@ -1,0 +1,22 @@
+configuration:
+  log_level:
+    name: Log Level
+    description: Logging verbosity (debug, info, warning, or error).
+  log_html:
+    name: Log HTML Bodies
+    description: Include fetched HTML page bodies in debug logs (noisy, use only when troubleshooting).
+  disable_media:
+    name: Disable Media Loading
+    description: Block images, CSS, and fonts in headless Chromium to speed up requests.
+  browser_wait_timeout:
+    name: Browser Wait Timeout (seconds)
+    description: Seconds to wait for the browser after solving a challenge (default 1).
+  test_url:
+    name: Startup Test URL
+    description: URL requested during FlareSolverr's startup self-test.
+  proxy_url:
+    name: Outbound Proxy URL
+    description: Optional HTTP/SOCKS proxy URL used by Chromium for outbound requests.
+  timezone:
+    name: Timezone
+    description: Optional IANA timezone for container logs (for example "Europe/Athens").

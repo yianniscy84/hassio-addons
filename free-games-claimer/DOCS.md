@@ -12,11 +12,10 @@ This add-on runs [P-Adamiec/Free-Games-Claimer-Remaster](https://github.com/P-Ad
 
 > **Set `vnc_password` if your LAN is untrusted.** When `vnc_password` is left empty, anyone who can reach port `7080` or `5900` can view and interact with the signed-in browser session.
 
-## Configuration Options
+## General Options
 
 | Option | Default | Description |
 | :--- | :--- | :--- |
-| `stores` | `"steam,epic,prime,gog"` | Comma-separated list of stores to claim (`steam`, `epic`, `prime`, `gog`, `microsoft`, `ubisoft`, `aliexpress`, `legacy`, `fab`, `unity`, etc.). |
 | `run_once` | `false` | When `true`, runs one claim pass (`--once`) and exits. Keep `false` to use the built-in scheduler and keep noVNC online. |
 | `run_on_startup` | `true` | Run a claiming pass immediately when the add-on starts. |
 | `scheduler_hours` | `12` | Interval in hours between runs (`0` disables interval runs). |
@@ -24,15 +23,40 @@ This add-on runs [P-Adamiec/Free-Games-Claimer-Remaster](https://github.com/P-Ad
 | `scheduler_timezone` | `""` | Optional IANA timezone for `scheduler_fixed_times` (e.g. `"Europe/Athens"`). |
 | `timezone` | `""` | Optional container timezone (`TZ`). |
 | `vnc_password` | `""` | Password for noVNC/VNC access. Leave empty for no password. |
+| `vnc_url` | *(optional)* | Full public URL for noVNC links inside notifications (e.g. `https://fgc.example.com`), replacing `localhost:7080`. |
 | `width` / `height` | `1280` / `720` | Virtual display resolution for Chrome/Chromium. |
-| `show` | `true` | Show the browser window inside VNC (`false` runs headless). |
+| `show_browser` | `true` | Show the browser window inside noVNC (`false` runs headless). |
 | `notify` | `""` | Comma-separated Apprise URLs (e.g. `tgram://...`, `ntfy://...`). |
 | `discord_webhook` | `""` | Optional Discord webhook URL for claim summaries and alerts. |
-| `env_vars` | `[]` | List of `{name, value}` pairs passed through as environment variables (for example `EG_EMAIL`, `EG_PASSWORD`, `EG_OTP_KEY`, `PG_EMAIL`, `GOG_EMAIL`, `STEAM_USERNAME`). |
+| `notify_skip_stores` | *(optional)* | Comma-separated store names to silence in notifications while still running them (e.g. `aliexpress`). |
+| `env_vars` | `[]` | List of `{name, value}` pairs passed through as environment variables for any other upstream setting. |
+
+## Stores & Credentials
+
+Each store has its own section in the Configuration UI with an `enabled` toggle and optional credentials. Leave credentials blank if you prefer signing in once via noVNC.
+
+| Store Section | Default | Credential Fields |
+| :--- | :--- | :--- |
+| `steam` | `true` | `username`, `password` |
+| `epic` | `true` | `email`, `password`, `otp_key`, `otp_codes` *(opt)*, `parental_pin`, `mobile` *(opt)*, `mobile_platforms` *(opt)* |
+| `prime` | `true` | `email`, `password`, `otp_key` |
+| `gog` | `true` | `email`, `password`, `otp_key`, `newsletter` *(opt)* |
+| `legacy` | `false` | `email`, `password` |
+| `microsoft` | `false` | `email`, `password`, `otp_key` |
+| `ubisoft` | `false` | `email`, `password`, `otp_key` |
+| `aliexpress` | `false` | `email`, `password`, `min_coins` *(opt)* |
+| `unity` | `false` | `email`, `password` |
+| `fab` | `false` | *(uses your Epic login)* |
+| `itchio` | `false` | *(sign in via noVNC)* |
+| `fanatical` | `false` | `email`, `password` |
+| `indiegala` | `false` | *(sign in via noVNC)* |
+| `alienware` | `false` | *(sign in via noVNC)* |
+
+GamerPower runs automatically on every pass and forwards finds to whichever stores above are enabled.
 
 ### Optional `config.env` File
 
-If you prefer managing credentials in a file, create `/data/fgc/config.env` inside the container. It is automatically sourced on startup before add-on options are exported.
+If you prefer managing credentials in a file, create `/data/fgc/config.env` inside the container. It is automatically sourced on startup before add-on options are exported (non-empty add-on options take precedence).
 
 ## First-Time Login
 
