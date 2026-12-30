@@ -28,6 +28,10 @@ configuration:
     name: noVNC / VNC password
     description: >-
       Password required to view and control the remote browser. Leave empty for no password (not recommended on untrusted networks).
+  vnc_login_timeout:
+    name: Login timeout (seconds)
+    description: >-
+      Seconds to wait during a manual sign-in, 2FA, or captcha step in noVNC before skipping that store (default 180).
   vnc_url:
     name: Public noVNC URL
     description: >-

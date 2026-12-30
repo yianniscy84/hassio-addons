@@ -23,6 +23,7 @@ This add-on runs [P-Adamiec/Free-Games-Claimer-Remaster](https://github.com/P-Ad
 | `scheduler_timezone` | `""` | Optional IANA timezone for `scheduler_fixed_times` (e.g. `"Europe/Athens"`). |
 | `timezone` | `""` | Optional container timezone (`TZ`). |
 | `vnc_password` | `""` | Password for noVNC/VNC access. Leave empty for no password. |
+| `vnc_login_timeout` | *(optional)* | Seconds to wait during manual login, 2FA, or captcha in noVNC before skipping a store (default `180`). |
 | `vnc_url` | *(optional)* | Full public URL for noVNC links inside notifications (e.g. `https://fgc.example.com`), replacing `localhost:7080`. |
 | `width` / `height` | `1280` / `720` | Virtual display resolution for Chrome/Chromium. |
 | `show_browser` | `true` | Show the browser window inside noVNC (`false` runs headless). |

@@ -41,6 +41,7 @@ SCHEDULER_FIXED_TIMES_OPT=$(bashio::config 'scheduler_fixed_times')
 SCHEDULER_TIMEZONE_OPT=$(bashio::config 'scheduler_timezone')
 TIMEZONE_OPT=$(bashio::config 'timezone')
 VNC_PASSWORD_OPT=$(bashio::config 'vnc_password')
+VNC_LOGIN_TIMEOUT_OPT=$(bashio::config 'vnc_login_timeout')
 VNC_URL_OPT=$(bashio::config 'vnc_url')
 WIDTH_OPT=$(bashio::config 'width')
 HEIGHT_OPT=$(bashio::config 'height')
@@ -71,6 +72,7 @@ fi
 [ -n "${SCHEDULER_TIMEZONE_OPT}" ] && export SCHEDULER_TIMEZONE="${SCHEDULER_TIMEZONE_OPT}"
 [ -n "${TIMEZONE_OPT}" ] && export TZ="${TIMEZONE_OPT}"
 [ -n "${VNC_PASSWORD_OPT}" ] && export VNC_PASSWORD="${VNC_PASSWORD_OPT}"
+[ -n "${VNC_LOGIN_TIMEOUT_OPT}" ] && export VNC_LOGIN_TIMEOUT="${VNC_LOGIN_TIMEOUT_OPT}"
 [ -n "${VNC_URL_OPT}" ] && export VNC_URL="${VNC_URL_OPT}"
 [ -n "${NOTIFY_OPT}" ] && export NOTIFY="${NOTIFY_OPT}"
 [ -n "${DISCORD_WEBHOOK_OPT}" ] && export DISCORD_WEBHOOK="${DISCORD_WEBHOOK_OPT}"

@@ -15,7 +15,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
          chmod +x /usr/bin/with-contenv; \
        fi
 
-ARG BUILD_VERSION=1.18-ha1
+ARG BUILD_VERSION=1.18-ha2
 ARG BUILD_ARCH=amd64
 
 LABEL \

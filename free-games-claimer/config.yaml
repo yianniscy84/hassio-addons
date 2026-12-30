@@ -3,7 +3,7 @@ description: >-
   Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG,
   Microsoft, Ubisoft, and more using Chrome/Chromium with a browser-based noVNC
   interface and built-in scheduler.
-version: "1.18-ha1"
+version: "1.18-ha2"
 slug: "free-games-claimer"
 init: false
 arch:
@@ -90,6 +90,7 @@ schema:
   scheduler_timezone: str?
   timezone: str?
   vnc_password: password?
+  vnc_login_timeout: int(30,)?
   vnc_url: str?
   width: int(640,)
   height: int(480,)
@@ -157,5 +158,5 @@ schema:
   alienware:
     enabled: bool
   env_vars:
-    - name: match(^[A-Za-z0-9_]+$)
+    - name: str
       value: str?
