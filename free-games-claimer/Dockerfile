@@ -15,7 +15,7 @@ RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-st
          chmod +x /usr/bin/with-contenv; \
        fi
 
-ARG BUILD_VERSION=1.18-ha2
+ARG BUILD_VERSION=1.18-ha3
 ARG BUILD_ARCH=amd64
 
 LABEL \
@@ -26,6 +26,13 @@ LABEL \
 # Copy add-on entry script
 COPY run.sh /run.sh
 RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
+
+# Backport fix for upstream issue #116 (Steam _is_logged_in failing open and
+# aborting VNC_LOGIN_TIMEOUT early when neither #account_pulldown nor /login/
+# is present on the page). Remove once upstream v1.20 stable is released.
+RUN grep -q "return { loggedIn: true, user: '' };" /fgc/src/stores/steam.py \
+    && sed -i "s/return { loggedIn: true, user: '' };/return { loggedIn: false, user: '' };/" /fgc/src/stores/steam.py \
+    && grep -q "return { loggedIn: false, user: '' };" /fgc/src/stores/steam.py
 
 # Persist /fgc/data under /data/fgc for HAOS backups and seed default options.json
 # for standalone Docker smoke tests (HA OS Supervisor overwrites /data/options.json).

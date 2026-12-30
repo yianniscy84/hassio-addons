@@ -159,7 +159,7 @@ The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` im
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `free-games-claimer/` | v1.18 | 1.18-ha2 | 2026-12-30 |
+| `free-games-claimer/` | v1.18 | 1.18-ha3 | 2026-12-30 |
 
 The free-games-claimer app wraps the pre-built `ghcr.io/p-adamiec/free-games-claimer-remaster` image (`amd64` + `aarch64`, Debian Trixie). Bump `BUILD_FROM` + `BUILD_VERSION` in `free-games-claimer/Dockerfile` (and `version` in `free-games-claimer/config.yaml`, plus `free-games-claimer/updater.json`) to update.
 

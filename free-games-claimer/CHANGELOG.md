@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18-ha3
+
+- Backport fail-closed Steam login check fix for upstream issue #116 so `VNC_LOGIN_TIMEOUT` holds properly instead of falsely reporting `Signed in as: unknown`.
+
 ## 1.18-ha2
 
 - Added optional `vnc_login_timeout` (`VNC_LOGIN_TIMEOUT`) schema field (minimum `30` seconds, upstream default `180`) with UI translation.

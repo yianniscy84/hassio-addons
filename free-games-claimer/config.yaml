@@ -3,7 +3,7 @@ description: >-
   Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG,
   Microsoft, Ubisoft, and more using Chrome/Chromium with a browser-based noVNC
   interface and built-in scheduler.
-version: "1.18-ha2"
+version: "1.18-ha3"
 slug: "free-games-claimer"
 init: false
 arch:
