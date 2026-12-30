@@ -1,0 +1,61 @@
+name: "Nodum"
+description: >-
+  Open-source, web-based knowledge base with Obsidian-style linked Markdown
+  notes, backlinks, canvas, publishing, real-time collaboration, and a
+  WebGL2 knowledge graph.
+version: "3.11.0-ha"
+slug: "nodum"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ports:
+  8088/tcp: 8088
+ports_description:
+  8088/tcp: "Nodum web interface, API, and attachment proxy"
+host_network: false
+apparmor: true
+ingress: false
+webui: "http://[HOST]:[PORT:8088]/"
+panel_icon: mdi:graph-outline
+panel_title: "Nodum"
+backup: hot
+stage: experimental
+
+options:
+  public_url: ""
+  email_verification_required: false
+  email_providers: "smtp"
+  email_from_address: "noreply@localhost"
+  email_from_name: "Nodum"
+  smtp_host: ""
+  smtp_port: 587
+  smtp_username: ""
+  smtp_password: ""
+  smtp_starttls: true
+  smtp_use_ssl: false
+  api_workers: 2
+  celery_concurrency: 2
+  log_level: "INFO"
+  ai_allow_private_base_urls: false
+  timezone: ""
+
+schema:
+  public_url: str
+  email_verification_required: bool
+  email_providers: str
+  email_from_address: str
+  email_from_name: str
+  smtp_host: str
+  smtp_port: port
+  smtp_username: str
+  smtp_password: password
+  smtp_starttls: bool
+  smtp_use_ssl: bool
+  api_workers: int(1,8)
+  celery_concurrency: int(1,8)
+  log_level: list(DEBUG|INFO|WARNING|ERROR)
+  ai_allow_private_base_urls: bool
+  timezone: str

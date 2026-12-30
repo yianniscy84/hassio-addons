@@ -36,6 +36,8 @@ ADDONS = {
     "jackett": "Jackett/Jackett",
     "flaresolverr": "FlareSolverr/FlareSolverr",
     "obsidian": "linuxserver/docker-obsidian",
+    "silverbullet": "silverbulletmd/silverbullet",
+    "nodum": "nodummd/nodum",
     "portainer": "portainer/portainer",
     "selkies": "selkies-project/selkies",
     "free-games-claimer": "P-Adamiec/Free-Games-Claimer-Remaster",

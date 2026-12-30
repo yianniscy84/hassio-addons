@@ -1,0 +1,45 @@
+name: "SilverBullet"
+description: >-
+  Lightweight, browser-based Markdown workspace and note-taking server that works
+  directly on plain .md files with wikilinks, backlinks, search, and Space Lua.
+version: "3.0.1-ha"
+slug: "silverbullet"
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: application
+boot: auto
+ports:
+  3005/tcp: 3005
+ports_description:
+  3005/tcp: "SilverBullet web interface"
+host_network: false
+apparmor: true
+ingress: false
+webui: "http://[HOST]:[PORT:3005]/"
+panel_icon: mdi:note-edit-outline
+panel_title: "SilverBullet"
+backup: hot
+stage: stable
+map:
+  - share:rw
+
+options:
+  folder: "/data/space"
+  user: ""
+  password: ""
+  read_only: false
+  index_page: "index"
+  url_prefix: ""
+  timezone: ""
+
+schema:
+  folder: str
+  user: str
+  password: password
+  read_only: bool
+  index_page: str
+  url_prefix: str
+  timezone: str

@@ -63,6 +63,8 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Jackett**](jackett/) | ![Jackett Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fjackett%2Fconfig.yaml&color=brightgreen&style=flat-square) | API support for torrent trackers, translating queries into tracker-specific HTTP queries and returning Torznab results. |
 | [**FlareSolverr**](flaresolverr/) | ![FlareSolverr Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fflaresolverr%2Fconfig.yaml&color=brightgreen&style=flat-square) | Proxy server to bypass Cloudflare and DDoS-GUARD protection using headless Chromium for Jackett, Prowlarr, and Shelfmark. |
 | [**Obsidian**](obsidian/) | ![Obsidian Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fobsidian%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted Obsidian desktop workspace streamed to your browser via Selkies with plain Markdown (.md) vaults and external sync support. |
+| [**SilverBullet**](silverbullet/) | ![SilverBullet Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fsilverbullet%2Fconfig.yaml&color=brightgreen&style=flat-square) | Lightweight browser-based Markdown workspace that reads and writes plain `.md` files with wikilinks, backlinks, search, and Space Lua. |
+| [**Nodum**](nodum/) | ![Nodum Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fnodum%2Fconfig.yaml&color=brightgreen&style=flat-square) | Web-based Obsidian-style knowledge base with linked Markdown notes, backlinks, canvas, collaboration, and a WebGL2 knowledge graph. |
 | [**Portainer**](portainer/) | ![Portainer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fportainer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Docker container management GUI for inspecting containers, images, volumes, networks, logs, and disk usage on HAOS. |
 | [**Selkies**](selkies/) | ![Selkies Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fselkies%2Fconfig.yaml&color=brightgreen&style=flat-square) | Low-latency HTML5 remote Linux desktop streamed via WebSockets/WebRTC with persistent home storage and built-in app runner. |
 | [**Free Games Claimer**](free-games-claimer/) | ![Free Games Claimer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ffree-games-claimer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG, and more with noVNC and a built-in scheduler. |
@@ -332,6 +334,38 @@ Click the button below to add this repository directly to your Home Assistant in
 - **MCP / Local REST API Ready**: Exposes port `27124` alongside the Selkies HTTPS web desktop (`3003`).
 
 > Upstream project: [linuxserver/docker-obsidian](https://github.com/linuxserver/docker-obsidian) | [Documentation](obsidian/DOCS.md)
+
+---
+
+### [SilverBullet](silverbullet/)
+
+<p align="center">
+  <img src="silverbullet/icon.png" alt="SilverBullet Logo" width="90">
+</p>
+
+**SilverBullet** is a lightweight, browser-based Markdown workspace and personal wiki that operates directly on plain `.md` files on disk.
+
+- **Plain Markdown Folder**: Defaults to `/data/space` (or point `folder` at `/share/obsidian` to edit an existing Obsidian vault).
+- **Obsidian-Style Linking**: Supports `[[wikilinks]]`, backlinks, instant search, plugins, and Space Lua queries.
+- **Direct Host Port**: Exposes `3005` (mapped to container port `3000`, optional authentication and read-only mode).
+
+> Upstream project: [silverbulletmd/silverbullet](https://github.com/silverbulletmd/silverbullet) | [Documentation](silverbullet/DOCS.md)
+
+---
+
+### [Nodum](nodum/)
+
+<p align="center">
+  <img src="nodum/icon.png" alt="Nodum Logo" width="90">
+</p>
+
+**Nodum** is an open-source, web-based knowledge base with Obsidian-style linked Markdown notes, backlinks, canvas, publishing, real-time collaboration, and a WebGL2 knowledge graph.
+
+- **All-in-One Container**: Bundles PostgreSQL 16 + `pgvector`, dual Redis 7 instances, MinIO S3 storage, FastAPI, Celery worker/beat, Next.js standalone, and Nginx.
+- **Auto-Generated Secrets**: Generates and persists strong credentials under `/data/secrets.env` on first boot.
+- **Direct Host Port**: Exposes `8088` (mapped to container port `80`).
+
+> Upstream project: [nodummd/nodum](https://github.com/nodummd/nodum) | [Documentation](nodum/DOCS.md)
 
 ---
 

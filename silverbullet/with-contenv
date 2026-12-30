@@ -1,0 +1,3 @@
+#!/bin/bash
+# Stub for s6-overlay's with-contenv.
+BASH_ENV=/usr/local/lib/bashio_stub.sh exec bash "$2"

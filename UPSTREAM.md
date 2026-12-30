@@ -139,6 +139,22 @@ The flaresolverr app wraps the pre-built `ghcr.io/flaresolverr/flaresolverr` ima
 
 The obsidian app wraps the pre-built `lscr.io/linuxserver/obsidian` image (`amd64` + `aarch64`, Debian Trixie + Selkies). Bump `BUILD_FROM` + `BUILD_VERSION` in `obsidian/Dockerfile` (and `version` in `obsidian/config.yaml`, plus `obsidian/updater.json`) to update.
 
+### SilverBullet (silverbulletmd/silverbullet)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `silverbullet/` | 3.0.1 | 3.0.1-ha | 2026-12-30 |
+
+The silverbullet app packages the official `silverbulletmd/silverbullet` server release binaries on Alpine 3.21 (`amd64`, `aarch64`, `armv7`). Bump `SILVERBULLET_VERSION` + `BUILD_VERSION` in `silverbullet/Dockerfile` (and `version` in `silverbullet/config.yaml`, plus `silverbullet/updater.json`) to update.
+
+### Nodum (nodummd/nodum)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `nodum/` | v3.11.0 | 3.11.0-ha | 2026-12-30 |
+
+The nodum app builds `nodummd/nodum` from source into a single all-in-one container (`amd64` + `aarch64`) bundling PostgreSQL + `pgvector`, dual Redis 7 instances, MinIO (`ghcr.io/coollabsio/minio`), FastAPI, Celery worker/beat, Next.js standalone, and Nginx. Bump `NODUM_VERSION` + `BUILD_VERSION` in `nodum/Dockerfile` (and `version` in `nodum/config.yaml`, plus `nodum/updater.json`) to update.
+
 ### Portainer (portainer/portainer)
 
 | App | Upstream Version | App Version | Last Synced |
@@ -206,6 +222,8 @@ When syncing Securo from upstream:
 - https://github.com/TriliumNext/Trilium
 - https://github.com/bookorbit/bookorbit
 - https://github.com/linuxserver/docker-obsidian
+- https://github.com/silverbulletmd/silverbullet
+- https://github.com/nodummd/nodum
 - https://github.com/portainer/portainer
 - https://github.com/P-Adamiec/Free-Games-Claimer-Remaster
 
