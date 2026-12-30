@@ -1,0 +1,39 @@
+ARG BUILD_FROM=ghcr.io/p-adamiec/free-games-claimer-remaster:v1.18
+
+# ============================================================================
+# Runtime - based on official Free Games Claimer Remaster image (Debian Trixie)
+# ============================================================================
+FROM ${BUILD_FROM}
+
+# Stubs for bashio + with-contenv (the upstream image is not built on a
+# Home Assistant base image, so neither is available natively).
+COPY bashio_stub.sh /usr/local/lib/bashio_stub.sh
+COPY with-contenv   /usr/local/lib/with-contenv-stub
+RUN sed -i 's/\r//' /usr/local/lib/bashio_stub.sh /usr/local/lib/with-contenv-stub \
+    && if [ ! -e /usr/bin/with-contenv ]; then \
+         cp /usr/local/lib/with-contenv-stub /usr/bin/with-contenv; \
+         chmod +x /usr/bin/with-contenv; \
+       fi
+
+ARG BUILD_VERSION=1.18-ha
+ARG BUILD_ARCH=amd64
+
+LABEL \
+    io.hass.version="${BUILD_VERSION}" \
+    io.hass.type="app" \
+    io.hass.arch="${BUILD_ARCH}"
+
+# Copy add-on entry script
+COPY run.sh /run.sh
+RUN sed -i 's/\r//' /run.sh && chmod a+x /run.sh
+
+# Persist /fgc/data under /data/fgc for HAOS backups and seed default options.json
+# for standalone Docker smoke tests (HA OS Supervisor overwrites /data/options.json).
+RUN rm -rf /fgc/data \
+    && mkdir -p /data/fgc/browser /data/fgc/screenshots \
+    && ln -s /data/fgc /fgc/data \
+    && echo '{"stores":"steam,epic,prime,gog","run_once":false,"run_on_startup":true,"scheduler_hours":12,"scheduler_fixed_times":"","scheduler_timezone":"","timezone":"","vnc_password":"","width":1280,"height":720,"show":true,"notify":"","discord_webhook":"","env_vars":[]}' > /data/options.json
+
+EXPOSE 7080 5900
+
+ENTRYPOINT ["/run.sh"]

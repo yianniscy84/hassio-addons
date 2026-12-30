@@ -155,6 +155,14 @@ The portainer app packages `portainer/portainer-ce` onto Alpine 3.21 (`amd64`, `
 
 The selkies app wraps the pre-built `ghcr.io/selkies-project/selkies/desktop` image (`amd64` + `aarch64`, Ubuntu 26.04). Bump `BUILD_FROM` + `BUILD_VERSION` in `selkies/Dockerfile` (and `version` in `selkies/config.yaml`, plus `selkies/updater.json`) to update.
 
+### Free Games Claimer (P-Adamiec/Free-Games-Claimer-Remaster)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `free-games-claimer/` | v1.18 | 1.18-ha | 2026-12-30 |
+
+The free-games-claimer app wraps the pre-built `ghcr.io/p-adamiec/free-games-claimer-remaster` image (`amd64` + `aarch64`, Debian Trixie). Bump `BUILD_FROM` + `BUILD_VERSION` in `free-games-claimer/Dockerfile` (and `version` in `free-games-claimer/config.yaml`, plus `free-games-claimer/updater.json`) to update.
+
 ## Active Patches & Upstream PRs
 
 ### Securo
@@ -199,6 +207,7 @@ When syncing Securo from upstream:
 - https://github.com/bookorbit/bookorbit
 - https://github.com/linuxserver/docker-obsidian
 - https://github.com/portainer/portainer
+- https://github.com/P-Adamiec/Free-Games-Claimer-Remaster
 
 ## Sync Notes
 
@@ -282,3 +291,11 @@ When syncing Securo from upstream:
 - Bundles PostgreSQL 18 + `postgresql18-contrib` + `postgresql-pgvector` on Alpine 3.24 in `/data/postgres` (or uses external `database_url`)
 - `run.sh` sets `BOOKORBIT_FIX_PERMISSIONS=false` so upstream `entrypoint.sh` does not `chown -R` `/data/postgres`
 - On update: bump `BUILD_FROM` + `BUILD_VERSION` in `bookorbit/Dockerfile`, `version` in `bookorbit/config.yaml`, and `updater.json`
+
+### Free Games Claimer
+
+- Uses the pre-built `ghcr.io/p-adamiec/free-games-claimer-remaster` image (pinned `v<version>` tag, amd64 + aarch64, Debian Trixie)
+- Symlinks `/fgc/data` -> `/data/fgc` so Chromium profiles, `fgc.db`, screenshots, and optional `config.env` persist under `/data`
+- Defaults `NOTIFY_UPDATES=false` so upstream does not prompt users to run `docker compose pull`
+- Direct host ports: `7080` (noVNC) and `5900` (VNC), `ingress: false`
+- On update: bump `BUILD_FROM` + `BUILD_VERSION` in `free-games-claimer/Dockerfile`, `version` in `free-games-claimer/config.yaml`, and `free-games-claimer/updater.json`

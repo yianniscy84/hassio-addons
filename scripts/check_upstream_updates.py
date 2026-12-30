@@ -38,6 +38,7 @@ ADDONS = {
     "obsidian": "linuxserver/docker-obsidian",
     "portainer": "portainer/portainer",
     "selkies": "selkies-project/selkies",
+    "free-games-claimer": "P-Adamiec/Free-Games-Claimer-Remaster",
 }
 
 

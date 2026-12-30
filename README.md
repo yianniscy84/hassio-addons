@@ -65,6 +65,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Obsidian**](obsidian/) | ![Obsidian Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fobsidian%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted Obsidian desktop workspace streamed to your browser via Selkies with plain Markdown (.md) vaults and external sync support. |
 | [**Portainer**](portainer/) | ![Portainer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fportainer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Docker container management GUI for inspecting containers, images, volumes, networks, logs, and disk usage on HAOS. |
 | [**Selkies**](selkies/) | ![Selkies Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fselkies%2Fconfig.yaml&color=brightgreen&style=flat-square) | Low-latency HTML5 remote Linux desktop streamed via WebSockets/WebRTC with persistent home storage and built-in app runner. |
+| [**Free Games Claimer**](free-games-claimer/) | ![Free Games Claimer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ffree-games-claimer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG, and more with noVNC and a built-in scheduler. |
 
 ---
 
@@ -366,12 +367,28 @@ Click the button below to add this repository directly to your Home Assistant in
 
 ---
 
+### [Free Games Claimer](free-games-claimer/)
+
+<p align="center">
+  <img src="free-games-claimer/icon.png" alt="Free Games Claimer Logo" width="90">
+</p>
+
+**Free Games Claimer** runs [P-Adamiec/Free-Games-Claimer-Remaster](https://github.com/P-Adamiec/Free-Games-Claimer-Remaster) to automatically claim free games across Steam, Epic Games, Prime Gaming, GOG, Microsoft, Ubisoft, and more.
+
+- **Built-in Scheduler**: Runs automatically on startup and every 12 hours by default (also supports fixed daily run times).
+- **Browser-Based noVNC UI**: Complete logins, 2FA, and captchas directly at port `7080`.
+- **Persistent `/data` Storage**: Browser profiles, claim history (`fgc.db`), screenshots, and optional `config.env` persist under `/data/fgc`.
+
+> Upstream project: [P-Adamiec/Free-Games-Claimer-Remaster](https://github.com/P-Adamiec/Free-Games-Claimer-Remaster) | [Documentation](free-games-claimer/DOCS.md)
+
+---
+
 
 ## 🛠️ Support & Troubleshooting
 
 If you encounter issues or have suggestions:
 
-1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md) / [Obsidian Docs](obsidian/DOCS.md) / [Portainer Docs](portainer/DOCS.md) / [Selkies Docs](selkies/DOCS.md)).
+1. **Check Documentation**: Review the add-on specific `DOCS.md` ([Securo Docs](securo/DOCS.md) / [OmniRoute Docs](omniroute/DOCS.md) / [Memos Docs](memos/DOCS.md) / [Blinko Docs](blinko/DOCS.md) / [FreeLLMAPI Docs](freellmapi/DOCS.md) / [Shoutrrr Docs](shoutrrr/DOCS.md) / [Postiz Docs](postiz/DOCS.md) / [Trilium Docs](trilium/DOCS.md) / [BookOrbit Docs](bookorbit/DOCS.md) / [Prowlarr Docs](prowlarr/DOCS.md) / [Shelfmark Docs](shelfmark/DOCS.md) / [Jackett Docs](jackett/DOCS.md) / [FlareSolverr Docs](flaresolverr/DOCS.md) / [Obsidian Docs](obsidian/DOCS.md) / [Portainer Docs](portainer/DOCS.md) / [Selkies Docs](selkies/DOCS.md) / [Free Games Claimer Docs](free-games-claimer/DOCS.md)).
 2. **Review Add-on Logs**: Open the add-on in Home Assistant and check the **Log** tab for error traces.
 3. **Open an Issue**: Submit a report on [GitHub Issues](https://github.com/yianniscy84/hassio-addons/issues). Please include:
    - Home Assistant OS / Core version

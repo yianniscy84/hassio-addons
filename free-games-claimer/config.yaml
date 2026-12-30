@@ -1,0 +1,62 @@
+name: "Free Games Claimer"
+description: >-
+  Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG,
+  Microsoft, Ubisoft, and more using Chrome/Chromium with a browser-based noVNC
+  interface and built-in scheduler.
+version: "1.18-ha"
+slug: "free-games-claimer"
+init: false
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+ingress: false
+ports:
+  7080/tcp: 7080
+  5900/tcp: 5900
+ports_description:
+  7080/tcp: "noVNC web interface"
+  5900/tcp: "VNC server (optional)"
+host_network: false
+apparmor: true
+webui: "http://[HOST]:[PORT:7080]/"
+panel_icon: mdi:gamepad-variant
+panel_title: "Free Games Claimer"
+url: "https://github.com/P-Adamiec/Free-Games-Claimer-Remaster"
+backup: cold
+stage: stable
+
+options:
+  stores: "steam,epic,prime,gog"
+  run_once: false
+  run_on_startup: true
+  scheduler_hours: 12
+  scheduler_fixed_times: ""
+  scheduler_timezone: ""
+  timezone: ""
+  vnc_password: ""
+  width: 1280
+  height: 720
+  show: true
+  notify: ""
+  discord_webhook: ""
+  env_vars: []
+
+schema:
+  stores: str
+  run_once: bool
+  run_on_startup: bool
+  scheduler_hours: int(0,)
+  scheduler_fixed_times: str?
+  scheduler_timezone: str?
+  timezone: str?
+  vnc_password: password?
+  width: int(640,)
+  height: int(480,)
+  show: bool
+  notify: str?
+  discord_webhook: password?
+  env_vars:
+    - name: match(^[A-Za-z0-9_]+$)
+      value: str?
