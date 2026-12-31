@@ -1,6 +1,6 @@
 ARG BUILD_FROM=python:3.12-alpine
-ARG RHYOLITE_VERSION=v0.3.3
-ARG BUILD_VERSION=0.3.3-ha
+ARG RHYOLITE_VERSION=v0.3.7
+ARG BUILD_VERSION=0.3.7-ha
 ARG BUILD_ARCH=amd64
 
 # Stage 1: Clone pinned upstream source

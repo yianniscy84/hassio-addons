@@ -44,28 +44,9 @@ if [ -z "${AUTH_SECRET:-}" ]; then
     fi
 fi
 
-# Ensure target vault directory exists and seed sample vault on first boot
+# Ensure target vault directory exists (sample vault is created on demand during onboarding)
 if [ -n "${VAULTS_DIR:-}" ]; then
     mkdir -p "${VAULTS_DIR}"
-    if [ -z "$(find "${VAULTS_DIR}" -mindepth 1 -maxdepth 1 -type d ! -name '.*' 2>/dev/null)" ]; then
-        if [ -d "/app/sample_vault" ]; then
-            cp -r /app/sample_vault "${VAULTS_DIR}/Sample"
-            bashio::log.info "Seeded sample vault at ${VAULTS_DIR}/Sample"
-        else
-            mkdir -p "${VAULTS_DIR}/Default"
-            if [ ! -f "${VAULTS_DIR}/Default/Welcome.md" ]; then
-                cat > "${VAULTS_DIR}/Default/Welcome.md" << 'EOF'
-# Welcome to Rhyolite
-
-Your self-hosted Markdown vault is ready.
-
-- Create notes with **Ctrl+K** or the sidebar toolbar.
-- Use `[[wikilinks]]`, `#tags`, and `- [ ]` tasks.
-- Switch or create additional vaults from the dropdown at the bottom of the sidebar.
-EOF
-            fi
-        fi
-    fi
     bashio::log.info "Starting Rhyolite in multi-vault mode (${VAULTS_DIR})"
 else
     export VAULT_DIR="${VAULT_DIR:-/data/vault}"

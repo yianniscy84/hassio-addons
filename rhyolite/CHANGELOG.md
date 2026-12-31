@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.7-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.3.3` to `v0.3.7`.
+- **On-demand sample vault (`v0.3.6`):** Removed startup auto-seeding of `Sample` from `run.sh`; the sample vault is now created on demand via onboarding (`POST /api/vaults/sample`) while keeping `/app/sample_vault` in the image.
+- **v0.3.4 to v0.3.7 highlights:** Per-vault permissions (`Hidden`, `Read only`, `Read & write`), per-user active vault tracking, sample vault onboarding modal, redesigned auth brand panel, complete English/Greek i18n, Greek dropdown fix, read-only settings lock, `lucide-react` `1.98.0`, and upstream conversion to a pure Docker repo (HAOS packaging remains here).
+
 ## 0.3.3-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.2.2` to `v0.3.3`.
