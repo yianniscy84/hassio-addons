@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.3.7` to `v0.4.0`.
+- **v0.3.8 to v0.4.0 highlights:** Vault Info & Maintenance tab, expandable Mermaid diagram viewer (`DiagramLightbox`), per-vault ignored folders, vault nicknames, mount-point guard, create sample vault button, reorganized Settings with search and Trash tab, split device/vault preferences, CodeMirror font/line-spacing/line-number fixes, dark theme divider and gutter styling, `POST /api/vaults/sample` empty-body fix, and CI/test fixes.
+
 ## 0.3.7-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.3.3` to `v0.3.7`.
