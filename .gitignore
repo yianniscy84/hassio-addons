@@ -3,3 +3,5 @@
 .freebuff/
 ./ruff_cache
 ./github
+__pycache__/
+*.py[cod]

@@ -1,0 +1,46 @@
+name: "Rhyolite"
+description: >-
+  Lightweight, self-hosted, browser-based Markdown knowledge base for plain-file
+  Obsidian vaults. Supports nested folders, live preview, wikilinks, backlinks,
+  tasks, tags, full-text search, multi-vault switching, and graph view.
+version: "0.2.1-ha"
+slug: "rhyolite"
+init: false
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: application
+boot: auto
+ingress: false
+ports:
+  8090/tcp: 8090
+ports_description:
+  8090/tcp: "Rhyolite web interface"
+host_network: false
+map:
+  - share:rw
+apparmor: true
+webui: "http://[HOST]:[PORT:8090]/"
+panel_icon: mdi:notebook-outline
+panel_title: "Rhyolite"
+backup: hot
+stage: experimental
+
+options:
+  vaults_dir: "/share/rhyolite"
+  vault_dir: ""
+  auth_username: ""
+  auth_password: ""
+  auth_secret: ""
+  auth_cookie_secure: false
+  read_only: false
+
+schema:
+  vaults_dir: str
+  vault_dir: str?
+  auth_username: str
+  auth_password: password
+  auth_secret: password
+  auth_cookie_secure: bool
+  read_only: bool

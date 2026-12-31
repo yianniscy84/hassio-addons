@@ -65,6 +65,7 @@ If any of these add-ons save you time, solve a headache, or make your setup a li
 | [**Obsidian**](obsidian/) | ![Obsidian Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fobsidian%2Fconfig.yaml&color=brightgreen&style=flat-square) | Self-hosted Obsidian desktop workspace streamed to your browser via Selkies with plain Markdown (.md) vaults and external sync support. |
 | [**SilverBullet**](silverbullet/) | ![SilverBullet Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fsilverbullet%2Fconfig.yaml&color=brightgreen&style=flat-square) | Lightweight browser-based Markdown workspace that reads and writes plain `.md` files with wikilinks, backlinks, search, and Space Lua. |
 | [**Nodum**](nodum/) | ![Nodum Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fnodum%2Fconfig.yaml&color=brightgreen&style=flat-square) | Web-based Obsidian-style knowledge base with linked Markdown notes, backlinks, canvas, collaboration, and a WebGL2 knowledge graph. |
+| [**Rhyolite**](rhyolite/) | ![Rhyolite Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Frhyolite%2Fconfig.yaml&color=brightgreen&style=flat-square) | Lightweight browser-based Markdown knowledge base for plain-file Obsidian vaults with nested folders, wikilinks, backlinks, tasks, multi-vault switching, and graph view. |
 | [**Portainer**](portainer/) | ![Portainer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fportainer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Docker container management GUI for inspecting containers, images, volumes, networks, logs, and disk usage on HAOS. |
 | [**Selkies**](selkies/) | ![Selkies Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Fselkies%2Fconfig.yaml&color=brightgreen&style=flat-square) | Low-latency HTML5 remote Linux desktop streamed via WebSockets/WebRTC with persistent home storage and built-in app runner. |
 | [**Free Games Claimer**](free-games-claimer/) | ![Free Games Claimer Version](https://img.shields.io/badge/dynamic/yaml?label=&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2Fyianniscy84%2Fhassio-addons%2Fmain%2Ffree-games-claimer%2Fconfig.yaml&color=brightgreen&style=flat-square) | Automatically claims free games across Steam, Epic Games, Prime Gaming, GOG, and more with noVNC and a built-in scheduler. |
@@ -366,6 +367,22 @@ Click the button below to add this repository directly to your Home Assistant in
 - **Direct Host Port**: Exposes `8088` (mapped to container port `80`).
 
 > Upstream project: [nodummd/nodum](https://github.com/nodummd/nodum) | [Documentation](nodum/DOCS.md)
+
+---
+
+### [Rhyolite](rhyolite/)
+
+<p align="center">
+  <img src="rhyolite/icon.png" alt="Rhyolite Logo" width="90">
+</p>
+
+**Rhyolite** is a lightweight, self-hosted, browser-based Markdown knowledge base designed as a plain-file sibling to Obsidian.
+
+- **Plain Markdown Vaults**: Multi-vault mode (`/share/rhyolite`) or single-vault override (`/share/obsidian`) with nested folders, live preview, `[[wikilinks]]`, backlinks, tasks, tags, and graph view.
+- **Minimal Alpine Footprint**: FastAPI + React/Vite SPA on `python:3.12-alpine` with zero database or VNC overhead.
+- **Direct Host Port**: Exposes `8090` (optional login auth, auto-persisted signing secret, and read-only mode).
+
+> Upstream project: [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) | [Documentation](rhyolite/DOCS.md)
 
 ---
 

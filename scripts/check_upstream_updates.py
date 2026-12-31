@@ -38,6 +38,7 @@ ADDONS = {
     "obsidian": "linuxserver/docker-obsidian",
     "silverbullet": "silverbulletmd/silverbullet",
     "nodum": "nodummd/nodum",
+    "rhyolite": "yianniscy84/rhyolite",
     "portainer": "portainer/portainer",
     "selkies": "selkies-project/selkies",
     "free-games-claimer": "P-Adamiec/Free-Games-Claimer-Remaster",

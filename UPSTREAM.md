@@ -155,6 +155,14 @@ The silverbullet app packages the official `silverbulletmd/silverbullet` server 
 
 The nodum app builds `nodummd/nodum` from source into a single all-in-one container (`amd64` + `aarch64`) bundling PostgreSQL + `pgvector`, dual Redis 7 instances, MinIO (`ghcr.io/coollabsio/minio`), FastAPI, Celery worker/beat, Next.js standalone, and Nginx. Bump `NODUM_VERSION` + `BUILD_VERSION` in `nodum/Dockerfile` (and `version` in `nodum/config.yaml`, plus `nodum/updater.json`) to update.
 
+### Rhyolite (yianniscy84/rhyolite)
+
+| App | Upstream Version | App Version | Last Synced |
+|-----|-----------------|-------------|-------------|
+| `rhyolite/` | v0.2.1 | 0.2.1-ha | 2026-12-31 |
+
+The rhyolite app builds `yianniscy84/rhyolite` from source (`amd64`, `aarch64`, `armv7`) into a minimal `python:3.12-alpine` + FastAPI container serving the built React/Vite frontend on port `8090`. Bump `RHYOLITE_VERSION` + `BUILD_VERSION` in `rhyolite/Dockerfile` (and `version` in `rhyolite/config.yaml`, plus `rhyolite/updater.json`) to update.
+
 ### Portainer (portainer/portainer)
 
 | App | Upstream Version | App Version | Last Synced |
@@ -224,6 +232,7 @@ When syncing Securo from upstream:
 - https://github.com/linuxserver/docker-obsidian
 - https://github.com/silverbulletmd/silverbullet
 - https://github.com/nodummd/nodum
+- https://github.com/yianniscy84/rhyolite
 - https://github.com/portainer/portainer
 - https://github.com/P-Adamiec/Free-Games-Claimer-Remaster
 

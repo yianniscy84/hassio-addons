@@ -1,0 +1,34 @@
+configuration:
+  vaults_dir:
+    name: Vaults Directory
+    description: >-
+      Parent folder containing one or more Markdown vaults (each subfolder is
+      selectable in the UI). Default is /share/rhyolite.
+  vault_dir:
+    name: Single Vault Directory (optional)
+    description: >-
+      If set (for example /share/obsidian), Rhyolite opens this single folder
+      directly instead of scanning subfolders under Vaults Directory.
+  auth_username:
+    name: Username
+    description: >-
+      Enables the login page when set together with Password. Leave empty to
+      disable authentication on trusted LANs.
+  auth_password:
+    name: Password
+    description: Password required to sign in when Username is set.
+  auth_secret:
+    name: Session Secret
+    description: >-
+      Secret key used to sign session cookies. Leave empty to auto-generate and
+      persist under /data/auth_secret.
+  auth_cookie_secure:
+    name: Secure Session Cookie
+    description: >-
+      Enable when serving Rhyolite behind HTTPS (reverse proxy / TLS). Keep
+      false for plain HTTP LAN access.
+  read_only:
+    name: Read-Only Mode
+    description: >-
+      Block all note, folder, upload, rename, and settings writes (returns HTTP
+      403) and disable editing controls in the UI.
