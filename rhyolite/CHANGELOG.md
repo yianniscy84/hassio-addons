@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.0` to `v0.4.1`.
+- **v0.4.1 highlights:** Visual theme gallery with segmented Light/Dark/System switcher, enhanced Markdown editor toolbar with image picker and resize presets, two-way split scroll sync, visible editing cursor, embed link fix, serialized save queue, WCAG 2.2 AA accessibility fixes (`useFocusTrap`, focus rings, skip link, live regions), orphaned attachment detection and single/batch move-to-trash, non-blocking coalesced reindex, root URL retention, main-screen version badge, and missing English/Greek translations including theme palette names.
+
 ## 0.4.0-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.3.7` to `v0.4.0`.
