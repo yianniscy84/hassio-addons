@@ -9,14 +9,6 @@ configuration:
     description: >-
       If set (for example /share/obsidian), Rhyolite opens this single folder
       directly instead of scanning subfolders under Vaults Directory.
-  auth_username:
-    name: Username
-    description: >-
-      Enables the login page when set together with Password. Leave empty to
-      disable authentication on trusted LANs.
-  auth_password:
-    name: Password
-    description: Password required to sign in when Username is set.
   auth_secret:
     name: Session Secret
     description: >-

@@ -1,6 +1,6 @@
 ARG BUILD_FROM=python:3.12-alpine
-ARG RHYOLITE_VERSION=v0.2.2
-ARG BUILD_VERSION=0.2.2-ha
+ARG RHYOLITE_VERSION=v0.3.3
+ARG BUILD_VERSION=0.3.3-ha
 ARG BUILD_ARCH=amd64
 
 # Stage 1: Clone pinned upstream source
@@ -39,6 +39,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
 COPY --from=src /src/backend/app ./app
+COPY --from=src /src/sample_vault ./sample_vault
 COPY --from=frontend-builder /build/frontend/dist ./static
 
 # Stubs for bashio + with-contenv (the upstream base image is not an HA base image).
@@ -61,7 +62,7 @@ RUN sed -i 's/\r$//' /run.sh && chmod a+x /run.sh
 # Seed default options.json for local (non-HA) smoke tests.
 # In HA OS the supervisor overwrites /data/options.json on start.
 RUN mkdir -p /data/vault /share/rhyolite \
-    && echo '{"vaults_dir":"/share/rhyolite","vault_dir":"","auth_username":"","auth_password":"","auth_secret":"","auth_cookie_secure":false,"read_only":false}' \
+    && echo '{"vaults_dir":"/share/rhyolite","vault_dir":"","auth_secret":"","auth_cookie_secure":false,"read_only":false}' \
        > /data/options.json
 
 EXPOSE 8090

@@ -19,12 +19,10 @@ Lightweight, self-hosted, browser-based Markdown knowledge base designed as a pl
 | :--- | :--- | :--- |
 | `vaults_dir` | `/share/rhyolite` | Parent directory for multi-vault discovery |
 | `vault_dir` | `""` | Optional single-vault path override (e.g. `/share/obsidian`) |
-| `auth_username` | `""` | Enables login page when set with `auth_password` |
-| `auth_password` | `""` | Password for login authentication |
 | `auth_secret` | `""` | Cookie signing secret (auto-generated and persisted under `/data/auth_secret` when empty) |
 | `auth_cookie_secure` | `false` | Set `true` when behind HTTPS |
 | `read_only` | `false` | Disable all write operations and editing UI |
 
 ## Security Note
 
-If you expose Rhyolite outside your trusted LAN (via Nginx Proxy Manager, Cloudflare Tunnel, etc.), set both `auth_username` and `auth_password`, and enable `auth_cookie_secure: true` for HTTPS.
+Authentication and multi-user accounts (`admin`/`member` roles with optional per-user vault directories) are configured directly in the Rhyolite UI and persisted in `/data/auth.json`. If you expose Rhyolite outside your trusted LAN (via Nginx Proxy Manager, Cloudflare Tunnel, etc.), create an admin account in Settings and enable `auth_cookie_secure: true` for HTTPS.

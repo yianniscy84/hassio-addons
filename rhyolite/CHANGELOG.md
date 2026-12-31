@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.2.2` to `v0.3.3`.
+- **In-app authentication & multi-user roles (`3f2f0dc`):** Removed `auth_username` and `auth_password` add-on options. Users, scrypt-hashed passwords, `admin`/`member` roles, and optional per-user vault directories are now configured inside the UI and persisted in `/data/auth.json`. `auth_secret` is always auto-generated and persisted under `/data/auth_secret` when left empty.
+- **Sample vault seeding:** Copies upstream `sample_vault` into `/app/sample_vault` and seeds `${VAULTS_DIR}/Sample` on first boot (falling back to `Default/Welcome.md`).
+- **v0.3.0 to v0.3.3 highlights:** Calendar, trash, export, search, tasks, product tour, PWA, CI, full-screen/modal Settings, Backup tab, zip import, i18n, shared UI primitives, compact top bar, hide attachments toggle, decluttered sidebar with edge collapse handles, and pinned Python dependencies.
+
 ## 0.2.2-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) to `v0.2.2`.
