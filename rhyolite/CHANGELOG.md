@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.1` to `v0.4.2`.
+- **v0.4.2 highlights:** Multi-select in the file tree (`Ctrl`/`Shift`-click with batch Move/Trash), searchable **Move to...** folder picker (`Ctrl+Shift+M`), right-click context menus on sidebar rows (inline hover icons removed) and open tabs, drop sidebar items into the editor as wikilinks, external `.md`/image drag-and-drop import, move undo toast with collision choices, drag hover auto-expand, tab reordering and `Ctrl+Shift+T` reopen, clickable breadcrumbs, Recent notes in Quick Switcher, note menu copy actions, distraction-free focus mode (`Ctrl+Shift+F`), keyboard shortcut help (`?` / `Ctrl+/`), unsaved indicator, last saved time and vault health counts in the status bar, create note from broken link, trash retention cleanup with preview, template-aware orphan check, and complete English/Greek translations.
+
 ## 0.4.1-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.0` to `v0.4.1`.
