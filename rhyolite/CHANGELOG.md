@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.3` to `v0.4.4`.
+- **v0.4.4 highlights:** Reorganized Settings (General, Notes & Files, File Tree) with section cards and "This device" label on Default view mode; optional folder notes (`Projects/Projects.md`) with hide and auto-create options; open existing folder as vault in place with optional `VAULT_OPEN_ROOTS` restriction; closing a vault now removes it cleanly while keeping files on disk (`.rhyolite-vaults.json`); YAML frontmatter properties editor in the Inspector with alias resolution in wikilinks, autocomplete, and Quick Switcher; immediate Default view mode switching.
+
 ## 0.4.3-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.2` to `v0.4.3`.
