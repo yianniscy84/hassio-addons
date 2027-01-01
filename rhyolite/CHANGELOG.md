@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.2` to `v0.4.3`.
+- **v0.4.3 highlights:** Interactive table editor with in-place editing, sorting, row and column controls, CSV/TSV paste, a table toolbar, and auto-format on save; heading shortcuts (`Ctrl+Alt+1` to `Ctrl+Alt+6` and `Ctrl+Alt+0`) with H5/H6 and shortcut hints; cleaner sidebar with larger segmented navigation tabs, no Files toolbar, richer folder and empty-area context menus, and empty-vault create tiles; faster file moves and indexing; editor rendering, autosave, live disk update, vault access, and UI fixes.
+
 ## 0.4.2-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.1` to `v0.4.2`.
