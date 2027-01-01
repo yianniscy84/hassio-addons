@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.30.0-ha
+
+- Sync with upstream Securo v0.30.0 (from v0.29.0)
+- Upstream: Brazilian electronic service invoice (NFS-e) support (off by default via `FISCAL_DOCUMENTS_ENABLED=true`), stock split suggestions, link multiple credits to a holding at once, plugin release notes/changelog preview before update, plugin notifications with per-type muting, plugin reports access to holdings/trades, asset classes & allocation targets API, native app OIDC redirect URI support, and 8 new Alembic migrations (176 to 183)
+- Upstream: Deleted synced transactions stay deleted, withdrawn bank holdings remain open at last known value, market prices kept on trading day, Pluggy dates normalized to Brazil timezone, and credit card bill accuracy improvements
+- Addon: Preserved `fastembed` exclusion for Alpine musl, regenerated `uv.lock`, and re-applied Enable Banking patches (`0002`, `0003`)
+
 ## 0.29.0-ha1
 
 - Mask `secret_key`, `db_password`, `pluggy_client_secret`, and `oidc_client_secret` as `password` fields, and add 15 missing entries to `translations/en.yaml`.
