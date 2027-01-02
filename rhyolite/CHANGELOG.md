@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.4` to `v0.4.5`.
+- **v0.4.5 highlights:** Dedicated Vault Management tab and clearer Settings scope split (This Device / Vault / Access) with split Account & Security tabs; Graph View and Calendar as first-class tabs with Obsidian-style collapsible drawer (`Filters` with `path:`/`-path:`/`tag:` queries, `Groups`, `Display`, `Forces`) and `mtime`-based Timelapse playback; collapsible Local Graph panel docked in the right Inspector sidebar; Obsidian-style inline Properties editor in Preview/Split views with type icons and URL links; callout picker and collapsible callouts, footnotes with back-link jumps, `[[#Heading]]` scrolling, Format Markdown command, and opt-in Outline drag-to-reorder; Duplicate action in the note context menu; polished grouped SVG table editor toolbar with inline sort icons, visual alignment, and fixed sort toggle; removed 30 unused English/Greek translation keys.
+
 ## 0.4.4-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.3` to `v0.4.4`.
