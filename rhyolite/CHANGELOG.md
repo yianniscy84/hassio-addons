@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.5.0` to `v0.6.0`.
+- **v0.6.0 highlights:** JSON Canvas (`.canvas`) creator, viewer, and editor (text cards, Markdown note preview cards with collapsed YAML properties, images, links, groups, arrows, drag-to-connect ports, Undo/Redo, fit-to-view on load, and right-click context menu); matching vertical control rails on Canvas and Graph with floating options drawer; inline PDF tabs with Open and Download controls; searchable vault folder picker modal across all 5 Settings folder inputs; auto-hide Inspector on Canvas, Calendar, Graph, and PDF views; Local Graph expand opens directly in Local scope; active `.canvas`/`.pdf` highlight in File Tree; isolated note scrolling inside Canvas cards; frontmatter parsing fix for mid-body `---` blocks; URL sync for `.canvas` and `.pdf` tabs.
+
 ## 0.5.0-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.5` to `v0.5.0`.
