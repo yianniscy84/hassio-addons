@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0-ha
+
+- Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.5` to `v0.5.0`.
+- **v0.5.0 highlights:** Saved searches with case/whole-word/date filters and expandable backlink context; Global Search & Replace modal with line diff preview; Tag Rename & Merge across frontmatter and body; template variables (`{{date}}`, `{{time}}`, `{{title}}`, `{{folder}}`, `{{prompt:Field}}`) and `/template` picker; redesigned Calendar view with day navigation; inline PDF embed viewer (`?inline=1`); Quick Capture modal (`Ctrl+Shift+C`); collapsible inline Properties card; Typewriter mode, collapsible Markdown headings, HTML-to-Markdown paste, SHA-256 attachment deduplication, and opt-in PNG-to-WebP compression; batch WebP Image Converter in Settings; redesigned Appearance settings (Color mode inline with `Contrast` icon, Slate/Midnight/Plum surfaces, custom hex surface and accent pickers); Reindex vault confirmation toast; themed CodeMirror Find/Replace bar; major codebase modularization across backend and frontend.
+
 ## 0.4.5-ha
 
 - Bump upstream [yianniscy84/rhyolite](https://github.com/yianniscy84/rhyolite) from `v0.4.4` to `v0.4.5`.

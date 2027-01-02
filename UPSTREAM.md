@@ -159,7 +159,7 @@ The nodum app builds `nodummd/nodum` from source into a single all-in-one contai
 
 | App | Upstream Version | App Version | Last Synced |
 |-----|-----------------|-------------|-------------|
-| `rhyolite/` | v0.4.5 | 0.4.5-ha | 2027-01-02 |
+| `rhyolite/` | v0.5.0 | 0.5.0-ha | 2027-01-02 |
 
 The rhyolite app builds `yianniscy84/rhyolite` from source (`amd64`, `aarch64`, `armv7`) into a minimal `python:3.12-alpine` + FastAPI container serving the built React/Vite frontend on port `8090`. Bump `RHYOLITE_VERSION` + `BUILD_VERSION` in `rhyolite/Dockerfile` (and `version` in `rhyolite/config.yaml`, plus `rhyolite/updater.json`) to update.
 
